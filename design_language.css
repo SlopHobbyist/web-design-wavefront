@@ -428,6 +428,9 @@
   --scrollbar-size:        10px;
   --scrollbar-thumb-size:  6px;
   --scrollbar-min-thumb:   28px;
+  /* How far the thumb's touch target reaches in over the content on a coarse
+     pointer, beyond the gutter it is drawn in. Only while the bar is up. */
+  --scrollbar-touch-reach: 18px;
   /* Neutral, not accented: a scrollbar reports position, and the accent is
      reserved for things that carry state. Hover is the one value that cannot
      be shared between the themes — going lighter is what reads as "raised"
@@ -450,18 +453,31 @@
    step away from the page, the field is still a step away from the card,
    focus is still a step further, hairlines are still rare.
 
-   Two things genuinely change rather than invert. The accent drops to -60,
-   because #2196F3 on white is 3.1:1 and fails as text. And the status hues
-   darken, for the same reason — #E57373 and #81C784 are dark-theme tints and
-   are unreadable on a pale wash of themselves. */
+   Two things genuinely change rather than invert. The accent drops two
+   rungs, because #2196F3 on white is 3.1:1 and fails as text. And the status
+   hues darken, for the same reason — #E57373 and #81C784 are dark-theme tints
+   and are unreadable on a pale wash of themselves.
+
+   The light accent is ONE blue in three weights, the same split the dark
+   block makes: #1E88E5 is the identity (a switch, a focus ring, the hover of
+   a filled button), #1976D2 is the ground white text sits on (4.6:1), and
+   #155FB5 is accent text (4.8:1 even on the top rung). An earlier version
+   used a desaturated navy for the ground and a brighter blue for the
+   identity, and the filled button and the switch beside it read as two
+   different brands.
+
+   The fills are deliberately light. The ladder only has to be told apart
+   from itself; the previous steps (#E1E5E9, #D3D9DE) were dark enough that
+   a field, a settings list or a hero block read as a slab of dirty gray
+   rather than as a plane one step back from the card. */
 :root[data-theme="light"],
 :root[data-theme="light"] ::backdrop {
-  --color-primary:          var(--accent-60);
-  --color-primary-hover:    var(--accent-70);
-  --color-primary-strong:   var(--accent-70);
-  --color-primary-soft:     #e3f1fc;
-  --color-primary-ground:   #0f6099;
-  --color-primary-text:     #0f6099;
+  --color-primary:          #1e88e5;
+  --color-primary-hover:    #1565c0;
+  --color-primary-strong:   #1565c0;
+  --color-primary-soft:     #e3f0fd;
+  --color-primary-ground:   #1976d2;
+  --color-primary-text:     #155fb5;
   --color-on-primary:       #ffffff;
 
   --color-secondary:        #535c65;
@@ -469,7 +485,7 @@
   /* Lighter, like every other filled hover — the -strong step goes the other
      way and is kept for text, where a light theme needs the darker value. */
   --color-secondary-hover:  #697480;
-  --color-secondary-soft:   #e7eaec;
+  --color-secondary-soft:   #eceff2;
   --color-on-secondary:     #ffffff;
 
   /* A light theme's foreground fill is near-black, which a shade cannot
@@ -491,18 +507,23 @@
   --color-on-success:   #ffffff;
   --color-success-soft: #e7f3e8;
   --color-success-hover: #2f8534;
-  --color-info:         #0f6099;
+  --color-info:         #155fb5;
   --color-on-info:      #ffffff;
-  --color-info-soft:    #e3f1fc;
+  --color-info-soft:    #e3f0fd;
 
   /* The same ladder, reflected. White is the card; the page is the gray it
-     sits on; a field steps back off the card; focus steps back once more. */
-  --color-background:       #edeff1;
+     sits on; a field steps back off the card; focus steps back once more.
+
+     The page sits BETWEEN the first two rungs, the way it does in the dark
+     block (#181A1B < #1E2021 < #232628), not level with the second. With the
+     page and step 2 one shade apart, a sunken stage or a field placed
+     straight on the page painted the page's own color and was not there. */
+  --color-background:       #edf0f3;
 
   --step-1: #ffffff;
-  --step-2: #eceff1;
-  --step-3: #e1e5e9;
-  --step-4: #d3d9de;
+  --step-2: #f5f7f9;
+  --step-3: #e9ecf0;
+  --step-4: #dfe3e8;
 
   --color-surface:          var(--step-1);
   --color-surface-sunken:   var(--step-2);
@@ -516,14 +537,14 @@
      counterpart: it has to clear 4.5:1 on the top rung, not only on white. */
   --color-on-surface-faint: #575f66;
 
-  --color-divider:       #e0e4e7;
-  --color-border:        #e0e4e7;
-  --color-border-strong: #ccd2d7;
-  --color-border-loud:   #aeb6bd;
+  --color-divider:       #e3e6ea;
+  --color-border:        #e3e6ea;
+  --color-border-strong: #d0d5db;
+  --color-border-loud:   #aab2ba;
   --color-scrim:         rgba(16, 24, 32, .45);
 
   --rgb-on-surface: 26, 29, 31;
-  --rgb-primary:    27, 126, 204;
+  --rgb-primary:    30, 136, 229;
   --rgb-surface:    255, 255, 255;
 
   /* A dark overlay on a light ground reads far stronger than a light overlay
@@ -536,9 +557,12 @@
   --state-press-shade:  .16;
   --state-selected: .09;
 
-  /* Hover darkens here, where on the dark theme it lightens. Both directions
+  /* The dark theme's thumb is a slab on white. A light theme's thumb only
+     has to be findable, the way every platform's light scrollbar is.
+     Hover darkens here, where on the dark theme it lightens. Both directions
      mean the same thing — more contrast against the ground under it. */
-  --scrollbar-thumb-hover: var(--neutral-60);
+  --scrollbar-thumb:       #b4bcc4;
+  --scrollbar-thumb-hover: #8c959e;
 
   /* Shadows have to be re-stated, not inherited: the dark values are 35–60%
      black, which on a white card reads as soot rather than as elevation. */
@@ -557,17 +581,17 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --color-primary:          var(--accent-60);
-    --color-primary-hover:    var(--accent-70);
-    --color-primary-strong:   var(--accent-70);
-    --color-primary-soft:     #e3f1fc;
-    --color-primary-ground:   #0f6099;
-    --color-primary-text:     #0f6099;
+    --color-primary:          #1e88e5;
+    --color-primary-hover:    #1565c0;
+    --color-primary-strong:   #1565c0;
+    --color-primary-soft:     #e3f0fd;
+    --color-primary-ground:   #1976d2;
+    --color-primary-text:     #155fb5;
     --color-on-primary:       #ffffff;
     --color-secondary:        #535c65;
     --color-secondary-strong: #32373d;
     --color-secondary-hover:  #697480;
-    --color-secondary-soft:   #e7eaec;
+    --color-secondary-soft:   #eceff2;
     --color-on-secondary:     #ffffff;
     --color-neutral-hover:    #363c42;
     --color-danger:       #bd2424;
@@ -583,14 +607,14 @@
     --color-on-success:   #ffffff;
     --color-success-soft: #e7f3e8;
     --color-success-hover: #2f8534;
-    --color-info:         #0f6099;
+    --color-info:         #155fb5;
     --color-on-info:      #ffffff;
-    --color-info-soft:    #e3f1fc;
-    --color-background:       #edeff1;
+    --color-info-soft:    #e3f0fd;
+    --color-background:       #edf0f3;
     --step-1: #ffffff;
-    --step-2: #eceff1;
-    --step-3: #e1e5e9;
-    --step-4: #d3d9de;
+    --step-2: #f5f7f9;
+    --step-3: #e9ecf0;
+    --step-4: #dfe3e8;
     --color-surface:          var(--step-1);
     --color-surface-sunken:   var(--step-2);
     --color-surface-hover:    var(--step-3);
@@ -599,20 +623,21 @@
     --color-on-surface:       #1a1d1f;
     --color-on-surface-muted: #474d52;
     --color-on-surface-faint: #575f66;
-    --color-divider:       #e0e4e7;
-    --color-border:        #e0e4e7;
-    --color-border-strong: #ccd2d7;
-    --color-border-loud:   #aeb6bd;
+    --color-divider:       #e3e6ea;
+    --color-border:        #e3e6ea;
+    --color-border-strong: #d0d5db;
+    --color-border-loud:   #aab2ba;
     --color-scrim:         rgba(16, 24, 32, .45);
     --rgb-on-surface: 26, 29, 31;
-    --rgb-primary:    27, 126, 204;
+    --rgb-primary:    30, 136, 229;
     --rgb-surface:    255, 255, 255;
     --state-hover:    .045;
     --state-focus:    .09;
     --state-pressed:  .085;
     --state-press-shade:  .16;
     --state-selected: .09;
-    --scrollbar-thumb-hover: var(--neutral-60);
+    --scrollbar-thumb:       #b4bcc4;
+    --scrollbar-thumb-hover: #8c959e;
     --shadow-1:  0 1px 2px rgba(16,24,32,.08), 0 2px 8px rgba(16,24,32,.06);
     --shadow-2:  var(--shadow-1);
     --shadow-3:  var(--shadow-1);
@@ -794,54 +819,99 @@ html {
 }
 .scrollbar-page { z-index: var(--layer-scrollbar-page); }
 
-.scrollbar-thumb {
-  position: absolute;
-  border-radius: var(--radius-pill);
-  background-color: var(--scrollbar-thumb);
-  transition: background-color var(--duration-fast) var(--ease-standard);
-}
-/* The thumb FILLS the gutter and is only drawn narrower, which is not the
-   same thing as being narrower. The difference is the hit area, and it is
-   the whole reason this is a transparent border rather than a width.
+/* The thumb FILLS the gutter, and the pill you see is drawn inside it by
+   ::before. Two separate reasons, and both are worth keeping.
 
-   A 6px thumb centered in a 10px gutter leaves two dead pixels down each
-   side. The pair on the outer side is the expensive mistake: that is the
-   edge of the window, and on a maximized window the edge of the screen,
-   which is the one target a pointer can be thrown at without aiming because
-   it cannot overshoot it. Landing there has to mean grabbing the thumb. With
-   a narrow thumb it meant hitting the track and paging instead — a thrown
-   pointer did the one thing the gesture was not asking for.
+   The hit area. A 6px thumb centered in a 10px gutter leaves two dead
+   pixels down each side. The pair on the outer side is the expensive
+   mistake: that is the edge of the window, and on a maximized window the
+   edge of the screen, which is the one target a pointer can be thrown at
+   without aiming because it cannot overshoot it. Landing there has to mean
+   grabbing the thumb. With a narrow thumb it meant hitting the track and
+   paging instead — a thrown pointer did the one thing the gesture was not
+   asking for. So the element is the full gutter wide, and every pixel of the
+   gutter drags it. Do not put a width on it.
 
-   So the element spans the full gutter, the background is clipped to the
-   padding box, and the transparent border carries the inset. The drawn bar
-   is identical; every pixel of the gutter now drags it. This is also what
-   the native ::-webkit-scrollbar-thumb rule here used to do, for the same
-   reason. --scrollbar-inset is derived rather than authored so that retuning
-   either token keeps the thumb centered. */
+   The shape. This used to be one element with a transparent border holding
+   the inset and the background clipped to the padding box. A border-radius
+   is measured on the BORDER box, though, and the clipped background takes
+   the inner radius — the outer one less the border — so with a border on
+   two sides only, the ends came out as ellipses, three pixels across and
+   five deep, rather than the semicircles a capsule is supposed to end in.
+   A separate box exactly the drawn size gets a radius of half its width,
+   and its ends are true half-circles at any thumb size.
+
+   --scrollbar-inset is derived rather than authored so that retuning either
+   token keeps the pill centered. It is also taken off both ENDS of the pill,
+   so the thumb never touches the top or bottom of its track. */
 .scrollbar-thumb {
   --scrollbar-inset: calc((var(--scrollbar-size) - var(--scrollbar-thumb-size)) / 2);
-  background-clip: padding-box;
+  position: absolute;
 }
-.scrollbar-y > .scrollbar-thumb {
-  inset-inline: 0;
-  border-inline: var(--scrollbar-inset) solid transparent;
-}
-.scrollbar-x > .scrollbar-thumb {
-  inset-block: 0;
-  border-block: var(--scrollbar-inset) solid transparent;
+.scrollbar-y > .scrollbar-thumb { inset-inline: 0; }
+.scrollbar-x > .scrollbar-thumb { inset-block: 0; }
+.scrollbar-thumb::before {
+  content: '';
+  position: absolute;
+  inset: var(--scrollbar-inset);
+  border-radius: var(--radius-pill);
+  background-color: var(--scrollbar-thumb);
+  /* Resting: see .is-awake below. The fade out is slower than the fade in,
+     so a bar that comes up reads as an answer and one that goes reads as
+     nothing in particular. */
+  opacity: 0;
+  transition: opacity var(--duration-slower) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard);
 }
 
-.scrollbar:hover > .scrollbar-thumb { background-color: var(--scrollbar-thumb-hover); }
+/* A bar is only drawn while there is something for it to report: just after
+   a scroll, when the pointer has just arrived over its scroller, when the
+   scroller has just appeared, and for as long as the pointer is on the bar or
+   dragging it. The behavior sets .is-awake and takes it off again after a
+   short rest; :hover and .is-dragging hold it up on their own. The gutter is
+   reserved either way, so a bar coming and going moves nothing.
+
+   data-scrollbar="visible" on a scroller, or on anything above it up to
+   <html>, keeps its bar up permanently. */
+.scrollbar.is-awake > .scrollbar-thumb::before,
+.scrollbar:hover > .scrollbar-thumb::before,
+.scrollbar.is-dragging > .scrollbar-thumb::before {
+  opacity: 1;
+  transition-duration: var(--duration-instant), var(--duration-fast);
+}
+
+.scrollbar:hover > .scrollbar-thumb::before { background-color: var(--scrollbar-thumb-hover); }
 /* Pressed is darker, the way every pressed control in this language is
    darker: a black wash laid over whatever color the thumb is already
    wearing, so the direction cannot flip with the theme. See the note on
    --state-press-shade. The class stays on for the whole drag, including the
    stretches where the pointer has left the bar. */
-.scrollbar.is-dragging > .scrollbar-thumb {
+.scrollbar.is-dragging > .scrollbar-thumb::before {
   background-color: var(--scrollbar-thumb-hover);
   background-image: linear-gradient(rgba(0, 0, 0, var(--state-press-shade)),
                                     rgba(0, 0, 0, var(--state-press-shade)));
 }
+
+/* Touch. Nobody aims at a scrollbar with a finger while it is resting — the
+   content is what a finger scrolls — so on a coarse pointer the gutter stops
+   taking touches altogether and hands them to the scroller underneath it,
+   which is what a swipe starting at the very edge of a phone expects. Once a
+   scroll has brought the bar up, the thumb takes touches again, and through
+   a target wider than it is drawn: the extra reaches in over the content
+   edge, not out past the window, and only exists while the bar is showing. */
+@media (pointer: coarse) {
+  .scrollbar { pointer-events: none; }
+  .scrollbar.is-awake > .scrollbar-thumb,
+  .scrollbar.is-dragging > .scrollbar-thumb { pointer-events: auto; touch-action: none; }
+  .scrollbar-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .scrollbar-y > .scrollbar-thumb::after { inset-inline-start: calc(-1 * var(--scrollbar-touch-reach)); }
+  .scrollbar-x > .scrollbar-thumb::after { inset-block-start: calc(-1 * var(--scrollbar-touch-reach)); }
+}
+
 /* A drag that starts on the thumb must not also start a selection in the
    text the thumb is sitting next to. */
 body.is-scrollbar-dragging { user-select: none; }
@@ -2863,6 +2933,20 @@ hr {
 }
 .drawer[data-open="true"] { transform: translateX(0); }
 .drawer-end { left: auto; right: 0; transform: translateX(101%); }
+/* Closed, a drawer is parked just off the edge of the window, and its
+   shadow is not: 36px of blur reached back in over the page and left a gray
+   smear down the left edge of every page in the kit, most visibly on a light
+   ground. So a closed drawer has no shadow and is not rendered at all once
+   it has finished sliding away — which also takes its links out of the tab
+   order, where a drawer nobody can see had no business being. Opening
+   reverses both at once (no delay), so trapFocus() can focus into it. */
+.drawer:not(.drawer-docked):not([data-open="true"]) {
+  box-shadow: none;
+  visibility: hidden;
+  transition: transform var(--duration-slow) var(--ease-standard),
+              box-shadow var(--duration-slow) var(--ease-standard),
+              visibility 0s linear var(--duration-slow);
+}
 /* Permanently docked variant for wide viewports. */
 /* Docked, it is no longer floating, so the shadow goes and the fill does the
    separating — the same trade the rest of the language makes. */
@@ -5064,6 +5148,70 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   cursor: not-allowed;
 }
 
+/* --- Week picker ---------------------------------------------------------- */
+/* A month of whole weeks. The row is the target, so the hover and the
+   selection fill the whole row: what lights up under the pointer is exactly
+   the week that will be chosen. The week number gets its own column ahead of
+   Monday, set in the faint text the weekday letters use, and turns accent
+   when its ISO year is not the year on show — the New Year rows, where a
+   week at the bottom of December is week 1 of the year after. */
+.week-picker { width: 19.5rem; }
+.week-picker-head,
+.week-picker-row {
+  display: grid;
+  grid-template-columns: 2.25rem repeat(7, 1fr);
+  align-items: center;
+}
+.week-picker-head {
+  padding-block: var(--space-1);
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-surface-faint);
+  text-align: center;
+}
+.week-picker-rows { display: flex; flex-direction: column; gap: 2px; }
+.week-picker-row {
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--type-body-2-size);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+.week-picker-row:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); }
+.week-picker-row:active { background: rgba(0, 0, 0, var(--state-press-shade)); }
+.week-picker-number {
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-surface-faint);
+}
+.week-picker-number.is-other-year { color: var(--color-primary-text); }
+.week-picker-day.is-outside { color: var(--color-on-surface-faint); }
+/* Today is accent text, the same mark the date picker uses. */
+.week-picker-day.is-today { color: var(--color-primary-text); font-weight: var(--weight-semi); }
+/* The current week, when it is not the one chosen: a tint, no fill. */
+.week-picker-row.is-current { background: var(--color-primary-soft); }
+.week-picker-row.is-selected,
+.week-picker-row.is-selected:hover {
+  background: var(--color-primary-ground);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-semi);
+}
+.week-picker-row.is-selected .week-picker-number,
+.week-picker-row.is-selected .week-picker-day { color: inherit; }
+.week-picker-row:disabled {
+  opacity: var(--opacity-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+
 /* --- Color picker --------------------------------------------------------- */
 /* The trigger is a swatch rather than a glyph: a color field's value is an
    appearance, so showing it is more use than naming the action that changes
@@ -5414,7 +5562,50 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   background: rgba(var(--rgb-primary), var(--state-selected));
 }
 .sortable-item-text { flex: 1 1 auto; min-width: 0; }
+
+/* Lists in a data-reorder-group. Rows cross between them, so an emptied list
+   has to stay a target: the same dashed well as an emptied board column, for
+   the same reason — the last row out must not take the target with it.
+   data-empty is kept current by the behavior; :empty alone misses a list
+   whose markup still holds whitespace. */
+.sortable-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.sortable-group-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-overline-size);
+  font-weight: var(--type-overline-weight);
+  letter-spacing: var(--type-overline-track);
+  text-transform: var(--type-overline-transform);
+  color: var(--color-on-surface-muted);
+}
+.sortable[data-reorder-group] { min-height: 56px; border-radius: var(--radius-sm); }
+.sortable[data-empty="true"]::after {
+  content: attr(data-empty-text);
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-on-surface-faint);
+  font-size: var(--type-caption-size);
+}
+/* The whole list is where the row will land — empty, or past its last row
+   with nothing to draw a line against. A tint, because a list is a block,
+   and a block is answered by fill in this language. */
+.sortable.is-drop-target {
+  background: rgba(var(--rgb-primary), var(--state-selected));
+  box-shadow: 0 0 0 var(--border-width-strong) var(--color-primary);
+}
+.sortable.is-drop-target[data-empty="true"]::after { border-color: transparent; }
+/* While a row from the group is in the air, an empty list's well picks up
+   the accent: somewhere it could go, before the pointer gets there. */
+.sortable.is-receiving[data-empty="true"]:not(.is-drop-target)::after { border-color: var(--color-primary); }
 .sortable-position {
+  white-space: nowrap;
   font-size: var(--type-caption-size);
   color: var(--color-on-surface-faint);
   font-variant-numeric: tabular-nums;
@@ -6784,6 +6975,7 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   .listbox-option.is-active,
   .time-option[aria-selected="true"],
   .calendar-day.is-selected,
+  .week-picker-row.is-selected,
   .palette-item.is-active,
   .toolbar-button[aria-pressed="true"],
   .toolbar-button[aria-checked="true"],
@@ -6807,23 +6999,19 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   .calendar-day.is-in-range { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 
   /* The thumb is a block of color, which is what this mode exists to discard,
-     so it is redrawn in system colors with a gap around it — without the
-     border it merges into any surface that happens to be ButtonText too. */
-  .scrollbar-thumb {
+     so the pill is redrawn in system colors. The gutter behind it is
+     transparent, so Canvas shows through around the pill on its own and the
+     thumb reads as a ButtonText bar on Canvas with nothing drawn to separate
+     them. It also does not rest here: a bar that fades in and out is a
+     second state to track in a mode people choose for there being fewer. */
+  .scrollbar-thumb::before {
     forced-color-adjust: none;
     background-color: ButtonText;
     background-image: none;
-    /* The inset border is deliberately left as it is: transparent, and the
-       width that holds the gutter-wide hit area open. The track behind it is
-       transparent too, so Canvas shows through the inset on its own and the
-       thumb reads as a ButtonText bar on Canvas with nothing drawn to
-       separate them. An earlier version set border-color here and it never
-       applied — .scrollbar-y > .scrollbar-thumb outranks a lone class on
-       specificity, which is easy to miss in a block this far from the rule
-       it is trying to override. */
+    opacity: 1;
   }
-  .scrollbar:hover > .scrollbar-thumb,
-  .scrollbar.is-dragging > .scrollbar-thumb {
+  .scrollbar:hover > .scrollbar-thumb::before,
+  .scrollbar.is-dragging > .scrollbar-thumb::before {
     background-color: Highlight;
     background-image: none;
   }

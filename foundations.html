@@ -444,10 +444,28 @@
             The gutter is real padding, exactly the width the native bar used to take out of the
             content box, so content keeps the width it had and switching reflowed nothing.
           </p>
+          <p class="demo-note">
+            A bar is only drawn while it has something to report. It comes up on a scroll, when the
+            pointer arrives over its scroller, and when the scroller first appears &mdash; a menu
+            opening, say &mdash; then fades after a short rest, the way every platform&rsquo;s overlay
+            bar does. Pointing at the gutter brings it back and holding the thumb keeps it. The
+            gutter stays reserved throughout, so a bar coming and going moves nothing.
+            <code class="code-inline">data-scrollbar=&quot;visible&quot;</code> on a scroller, or on
+            anything above it up to <code class="code-inline">&lt;html&gt;</code>, keeps its bar up
+            for good. A bar inside a surface that is fading out fades with it, and is gone before the
+            surface is.
+          </p>
+          <p class="demo-note">
+            On a touch screen the resting gutter takes no touches at all, so a swipe that starts at
+            the very edge still scrolls the content under it. Once a scroll has brought the bar up,
+            the thumb can be grabbed, through a target that reaches
+            <code class="code-inline">--scrollbar-touch-reach</code> in over the content beyond the
+            10px it is drawn in.
+          </p>
           <div class="demo-stage">
             <div class="demo-grid">
               <div class="stack-sm stack">
-                <span class="text-caption text-muted">Vertical &mdash; drag the thumb, or click the track</span>
+                <span class="text-caption text-muted">Vertical &mdash; point at it, drag the thumb, or click the track</span>
                 <div class="scroll-box" style="--max-height: 150px;">
                   <p>A scroller long enough to need a bar. The thumb is sized to the fraction of the
                      content that is on screen, with a floor of 28px so it stays grabbable in a very
@@ -481,6 +499,7 @@
               <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-size</code><span class="text-caption text-muted">10 &mdash; the gutter</span></div>
               <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-thumb-size</code><span class="text-caption text-muted">6 &mdash; drawn narrower than the gutter it runs in</span></div>
               <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-min-thumb</code><span class="text-caption text-muted">28 &mdash; the floor</span></div>
+              <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-touch-reach</code><span class="text-caption text-muted">18 &mdash; extra touch target over the content, only while the bar is up</span></div>
               <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-thumb</code><span class="text-caption text-muted">resting color</span></div>
               <div class="row"><code class="code-inline" style="width: 24ch;">--scrollbar-thumb-hover</code><span class="text-caption text-muted">hover; the one value the themes take in opposite directions</span></div>
             </div>

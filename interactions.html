@@ -72,6 +72,7 @@
             <li><a href="#time">Time pickers</a></li>
             <li><a href="#datetime">Date and time</a></li>
             <li><a href="#month">Month pickers</a></li>
+            <li><a href="#week">Week pickers</a></li>
             <li><a href="#color">Color pickers</a></li>
             <li><a href="#tags">Tag fields</a></li>
             <li><a href="#number">Number steppers</a></li>
@@ -630,6 +631,44 @@ new Date(2026, 9, 20);</code></pre>
           </div>
         </section>
 
+        <!-- =============================================== Week pickers -->
+        <section class="demo" id="week">
+          <div class="demo-header"><h2 class="demo-title">Week pickers</h2></div>
+          <p class="demo-note">
+            A month of whole weeks, where the row is what you pick. The number beside each row is
+            its ISO 8601 week, and that is the hard part: week 1 is the week holding the year&rsquo;s
+            first Thursday, so the last days of December can be week 1 of the next year and the
+            first days of January week 52 or 53 of the last one. A picker that counts from
+            1&nbsp;January is right eleven months of the year. A week number in accent is one whose
+            year is not the year on show.
+          </p>
+          <p class="demo-note">
+            Up and Down move a week, Page Up and Page Down four, Home and End to the first and last
+            row on show. The field takes a typed <code class="code-inline">2026-W41</code> or
+            <code class="code-inline">Week 41, 2026</code>, and submits the
+            <code class="code-inline">YYYY-Www</code> the native input would have.
+          </p>
+          <div class="demo-stage">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="wp-one">Sprint</label>
+                <input class="input" id="wp-one" type="week" value="2026-W41" data-picker>
+                <p class="field-hint">Stores <code class="code-inline">YYYY-Www</code>; shows the week and year.</p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="wp-two">Across New Year</label>
+                <input class="input" id="wp-two" type="week" value="2026-W53" data-picker>
+                <p class="field-hint">2026 has 53 weeks, and its last one ends on 3&nbsp;January 2027.</p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="wp-three">Within a range</label>
+                <input class="input" id="wp-three" type="week" value="2026-W10" min="2026-W05" max="2026-W20" data-picker>
+                <p class="field-hint"><code class="code-inline">min</code> and <code class="code-inline">max</code> carry over; weeks outside are unselectable.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ============================================== Color pickers -->
         <section class="demo" id="color">
           <div class="demo-header"><h2 class="demo-title">Color pickers</h2></div>
@@ -1097,7 +1136,8 @@ new Date(2026, 9, 20);</code></pre>
             The row you grab is the row that moves: it lifts out of the list, follows the pointer, and
             leaves a dashed gap where it came from so you can still see what you are undoing. The
             drop line stays — it marks a position <em>between</em> two rows, which the floating row
-            cannot.
+            cannot. The row is carried in the browser&rsquo;s top layer, so no container it came out
+            of can clip it, however that container is transformed or contained.
           </p>
           <div class="demo-stage">
             <div>
@@ -1218,6 +1258,61 @@ new Date(2026, 9, 20);</code></pre>
               crosses columns, so it has two scrollers to outrun rather than one. It is one piece of
               code, not two that drifted apart.
             </p>
+          </div>
+
+          <p class="demo-label mt-6">Between lists</p>
+          <p class="demo-note">
+            <code class="code-inline">data-reorder-group</code> with the same name on two or more
+            lists lets a row move between them as well as within them. The carry is the same lift;
+            what the group adds is a shared drop target, so a row can land in any list of the group,
+            including one that has been emptied. From the keyboard, Left and Right move a picked-up
+            row to the neighboring list. The list it lands in fires
+            <code class="code-inline">ui:reorder</code> with the row, both lists and the new index.
+          </p>
+          <div class="demo-stage">
+            <div class="sortable-group">
+              <div>
+                <p class="sortable-group-title">This week</p>
+                <ul class="sortable" data-reorder data-reorder-group="plan"
+                    aria-label="This week" data-empty-text="Drop a task here">
+                  <li class="sortable-item">
+                    <button class="sortable-handle" type="button"><span class="icon">drag_indicator</span></button>
+                    <span class="sortable-item-text">Ship the export fix</span>
+                    <span class="sortable-position"></span>
+                  </li>
+                  <li class="sortable-item">
+                    <button class="sortable-handle" type="button"><span class="icon">drag_indicator</span></button>
+                    <span class="sortable-item-text">Review the Q3 roadmap</span>
+                    <span class="sortable-position"></span>
+                  </li>
+                  <li class="sortable-item">
+                    <button class="sortable-handle" type="button"><span class="icon">drag_indicator</span></button>
+                    <span class="sortable-item-text">Interview two candidates</span>
+                    <span class="sortable-position"></span>
+                  </li>
+                </ul>
+                <p class="visually-hidden" data-reorder-status role="status" aria-live="polite"></p>
+              </div>
+              <div>
+                <p class="sortable-group-title">Later</p>
+                <ul class="sortable" data-reorder data-reorder-group="plan"
+                    aria-label="Later" data-empty-text="Drop a task here">
+                  <li class="sortable-item">
+                    <button class="sortable-handle" type="button"><span class="icon">drag_indicator</span></button>
+                    <span class="sortable-item-text">Rewrite the onboarding guide</span>
+                    <span class="sortable-position"></span>
+                  </li>
+                </ul>
+                <p class="visually-hidden" data-reorder-status role="status" aria-live="polite"></p>
+              </div>
+              <div>
+                <p class="sortable-group-title">Done</p>
+                <ul class="sortable" data-reorder data-reorder-group="plan"
+                    aria-label="Done" data-empty-text="Drop a task here">
+                </ul>
+                <p class="visually-hidden" data-reorder-status role="status" aria-live="polite"></p>
+              </div>
+            </div>
           </div>
 
           <p class="demo-label mt-6">Turning it off</p>

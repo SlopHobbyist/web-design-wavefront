@@ -212,6 +212,77 @@
     return value ? MONTHS[value.m] + ' ' + value.y : '';
   }
 
+  /* =============================================== ISO weeks, as a value type */
+  /* <input type="week"> stores YYYY-Www, an ISO 8601 week, and the whole
+     difficulty is that its year is not the calendar year. Week 1 is the week
+     with the year's first Thursday in it, so up to three days of early
+     January can belong to the last week of the PREVIOUS year (1 January 2027
+     is in 2026-W53), and up to three days of late December to week 1 of the
+     NEXT (29 December 2025 is in 2026-W01). A year has 52 weeks or 53. A
+     picker that counts weeks from 1 January, or labels a week with the year
+     its Monday falls in, is right most of the time and wrong every New Year,
+     which is exactly why this was left to the browser until it had this.
+
+     All of it is done in UTC on purpose — not for time zones, which a week
+     does not have, but because a local midnight can be 23 or 25 hours from
+     the next one across a DST change and the day arithmetic here is in whole
+     days. A week value round-trips through these and never touches a clock. */
+  var DAY_MS = 86400000;
+
+  function utcDay(year, month, day) { return new Date(Date.UTC(year, month, day)); }
+
+  /* The ISO week a local calendar date belongs to: { y, w }. */
+  function isoWeekOf(date) {
+    var day = utcDay(date.getFullYear(), date.getMonth(), date.getDate());
+    var weekday = (day.getUTCDay() + 6) % 7;             /* Monday = 0 */
+    /* The Thursday of the same week decides the year. */
+    var thursday = new Date(day.getTime() + (3 - weekday) * DAY_MS);
+    var year = thursday.getUTCFullYear();
+    var firstThursday = utcDay(year, 0, 4);
+    firstThursday = new Date(firstThursday.getTime() +
+      (3 - (firstThursday.getUTCDay() + 6) % 7) * DAY_MS);
+    return { y: year, w: 1 + Math.round((thursday - firstThursday) / (7 * DAY_MS)) };
+  }
+
+  /* 52 or 53. 28 December is always in the last week of its own year. */
+  function isoWeeksIn(year) { return isoWeekOf(new Date(year, 11, 28)).w; }
+
+  /* The Monday that starts an ISO week, as a local date. */
+  function isoWeekStart(value) {
+    var jan4 = utcDay(value.y, 0, 4);
+    var monday = new Date(jan4.getTime() - ((jan4.getUTCDay() + 6) % 7) * DAY_MS +
+                          (value.w - 1) * 7 * DAY_MS);
+    return new Date(monday.getUTCFullYear(), monday.getUTCMonth(), monday.getUTCDate());
+  }
+
+  /* YYYY-Www strictly, as the input type stores it, and a week that does
+     not exist in that year — 2026-W54, or W53 of a 52-week year — is
+     rejected rather than rolled into the next. */
+  function parseWeek(value) {
+    var match = /^(\d{4})-?W(\d{1,2})$/i.exec(String(value || '').trim());
+    if (!match) return null;
+    var year = Number(match[1]);
+    var week = Number(match[2]);
+    if (week < 1 || week > isoWeeksIn(year)) return null;
+    return { y: year, w: week };
+  }
+
+  /* The forms a person types, beyond the stored one: "Week 41, 2026",
+     "W41 2026", "week 41 2026". */
+  function parseWeekLoose(value) {
+    var strict = parseWeek(value);
+    if (strict) return strict;
+    var match = /^(?:week|wk|w)\s*(\d{1,2})[\s,\/]+(\d{4})$/i.exec(String(value || '').trim());
+    if (!match) return null;
+    return parseWeek(match[2] + '-W' + pad(match[1]));
+  }
+
+  function weekISO(value) { return value ? value.y + '-W' + pad(value.w) : ''; }
+
+  function formatWeek(value) { return value ? 'Week ' + value.w + ', ' + value.y : ''; }
+
+  function weekOrdinal(value) { return value.y * 100 + value.w; }
+
   /* Unique ids for the markup the pickers generate. A popover has to be
      addressed by id from its trigger, so anything built at runtime needs one
      that cannot collide with a hand-written id on the same page. */
@@ -715,7 +786,7 @@
      so it needs no proxy, but it does need the scroller to follow it.
 
      Deliberately not scrollIntoView, which scrolls every scrollable ancestor
-     up to the document rather than the one that needed it — see TODO.txt (6)
+     up to the document rather than the one that needed it — see TODO_old.txt (6)
      for the three-column panel that fought the page over this. */
   function keepInView(el) {
     if (!el) return;
@@ -742,6 +813,43 @@
     if (!scope) return true;
     var value = (scope.getAttribute('data-drag-proxy') || '').trim().toLowerCase();
     return !(value === 'off' || value === 'none' || value === 'false' || value === '0');
+  }
+
+  /* The properties the UA stylesheet sets on every [popover], which would
+     otherwise restyle the element the moment it is raised — a border, a
+     padding, Canvas and CanvasText, a scrollbar. Each is pinned inline at
+     whatever it computed to before the attribute went on, so the row in the
+     air is pixel for pixel the row that was picked up. The inline style the
+     element arrived with is put back verbatim on release, so none of this
+     outlives the drag. */
+  var POPOVER_UA = ['borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+                    'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle',
+                    'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
+                    'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+                    'color', 'backgroundColor', 'overflowX', 'overflowY'];
+
+  function raise(el) {
+    if (typeof el.showPopover !== 'function' || el.hasAttribute('popover') ||
+        el.tagName === 'DIALOG') return null;
+    var computed = window.getComputedStyle(el);
+    var pinned = {};
+    POPOVER_UA.forEach(function (name) { pinned[name] = computed[name]; });
+    try {
+      el.setAttribute('popover', 'manual');
+      POPOVER_UA.forEach(function (name) { el.style[name] = pinned[name]; });
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+      el.showPopover();
+      return { pinned: pinned };
+    } catch (error) {
+      el.removeAttribute('popover');
+      return null;
+    }
+  }
+
+  function lower(el) {
+    try { if (el.matches(':popover-open')) el.hidePopover(); } catch (error) {}
+    el.removeAttribute('popover');
   }
 
   /* lift({ element, clientX, clientY, axis, update }) -> session or null
@@ -820,6 +928,20 @@
     el.style.margin = '0';
     el.style.width = rect.width + 'px';
     el.style.height = rect.height + 'px';
+
+    /* Into the top layer, where nothing can clip it. position: fixed escapes
+       an ancestor's overflow only until some ancestor is transformed,
+       filtered or contained — then that ancestor is the containing block
+       again, and a row dragged out of it was cut off at its edge. Raising
+       the element as a manual popover puts it above everything, a dialog's
+       own backdrop included, with the viewport as its containing block,
+       while leaving it exactly where it is in the DOM: it still matches
+       every selector it matched, still inherits the surface tokens of the
+       list it came from, and keeps its focus, listeners and pointer
+       capture. Without the Popover API this falls back to anchoring to the
+       transformed ancestor, as before. */
+    var raised = raise(el);
+    if (raised) { container = null; inset.left = 0; inset.top = 0; }
 
     /* What auto-scroll acts on is whatever is under the POINTER, not what
        the element was lifted out of. On a board those are different things
@@ -925,6 +1047,7 @@
 
     function release() {
       if (gap.parentNode) gap.parentNode.removeChild(gap);
+      if (raised) lower(el);
       el.classList.remove('is-lifted');
       restore();
     }
@@ -1042,7 +1165,21 @@
 
     var SCROLLS = /^(auto|scroll)$/;
 
+    /* How long a bar stays up after the last thing that woke it: a scroll, the
+       pointer arriving over its scroller, the scroller appearing, a drag of
+       the thumb ending. Then it fades. See wake(). */
+    var REST_AFTER = 900;
+    /* How long a transition on a surface is followed frame by frame when no
+       transitionend turns up to say it finished. See follow(). */
+    var FOLLOW_FOR = 1000;
+
     var controllers = [];
+    /* Element -> controller, for the listeners that start from an event
+       target and have to find whose bar it is without walking the list. */
+    var byElement = window.WeakMap ? new window.WeakMap() : null;
+    var hovered = null;
+    var followUntil = 0;
+    var followFrame = 0;
     var selectors = null;
     /* How many selectors came out of the stylesheets themselves, as opposed
        to the handful appended unconditionally below. Zero means the sheets
@@ -1269,6 +1406,9 @@
          asked again before anything is sized to it. */
       controller.live = liveAxes(controller);
       controller.clips = clipAncestors(el);
+      controller.always = persistent(controller);
+      controller.fade = undefined;
+      paintAwake(controller);
     }
 
     /* ----------------------------------------------------------- geometry */
@@ -1345,6 +1485,9 @@
       });
       /* And let it be claimed again if it comes back. */
       delete controller.el.dataset.boundScrollbar;
+      window.clearTimeout(controller.restTimer);
+      if (byElement) byElement['delete'](controller.el);
+      if (hovered === controller) hovered = null;
       if (resize) resize.unobserve(controller.el);
       var index = controllers.indexOf(controller);
       if (index > -1) controllers.splice(index, 1);
@@ -1376,10 +1519,99 @@
       });
     }
 
+    /* How opaque the scroller really is, counting every ancestor between it
+       and wherever its bar is hosted. The bar is not a descendant of those
+       ancestors, so it does not fade with them on its own: a time picker's
+       columns faded out with their popover while their bar stayed at full
+       strength in <body>, and was still there for the length of the close
+       transition after the panel it belonged to had gone. painted() only
+       catches the end of that, when opacity reaches exactly zero.
+
+       Ancestors at or above the host are skipped, because the bar is inside
+       those and already inherits their opacity; counting them again would
+       fade it twice. Only read while something is transitioning — see
+       follow() — and cached the rest of the time. */
+    function fadeOf(controller) {
+      var stop = controller.host || document.body;
+      var value = 1;
+      var node = controller.el;
+      while (node && node !== stop && node !== document.documentElement) {
+        value *=parseFloat(window.getComputedStyle(node).opacity);
+        if (value <= 0) return 0;
+        node = node.parentElement;
+      }
+      return value;
+    }
+
+    /* ------------------------------------------------------------ resting */
+    /* The bars are not on screen all the time. A bar that is always drawn is
+       a permanent second edge down every scroller on the page, saying the
+       same thing whether or not anybody is scrolling — and on a page of
+       nested scrollers it is half a dozen of them. So a bar comes up when
+       there is something for it to report and fades once there is not, the
+       way every platform's overlay bar has behaved for a decade:
+
+         - on a scroll, from any source;
+         - when the pointer arrives over its scroller, so that a nested
+           scroller announces that it IS one before anyone has to find out
+           by accident;
+         - when the scroller first appears, which is the same announcement
+           for a menu or a picker that has just opened;
+         - and for as long as the pointer is over the bar itself or dragging
+           it, which the stylesheet handles with :hover and .is-dragging.
+
+       The gutter is still reserved either way, so resting reflows nothing
+       — see (b) above. data-scrollbar="visible" on the scroller or any
+       ancestor, up to <html>, keeps a bar permanently up for anybody who
+       wants that. */
+    function persistent(controller) {
+      var scope = controller.el.closest ? controller.el.closest('[data-scrollbar]') : null;
+      if (!scope && controller.page) scope = document.documentElement.hasAttribute('data-scrollbar')
+        ? document.documentElement : null;
+      return !!scope && scope.getAttribute('data-scrollbar') === 'visible';
+    }
+
+    function paintAwake(controller) {
+      var awake = controller.awake || controller.always;
+      Object.keys(controller.bars).forEach(function (axis) {
+        controller.bars[axis].node.classList.toggle('is-awake', !!awake);
+      });
+    }
+
+    function wake(controller) {
+      if (!controller) return;
+      controller.awake = true;
+      window.clearTimeout(controller.restTimer);
+      controller.restTimer = window.setTimeout(function () {
+        controller.awake = false;
+        paintAwake(controller);
+      }, REST_AFTER);
+      paintAwake(controller);
+    }
+
+    /* The controller whose bar an element belongs to: the element's own, or
+       its nearest scrolling ancestor's. */
+    function controllerFor(node) {
+      if (!byElement) return null;
+      while (node && node.nodeType === 1) {
+        var found = byElement.get(node);
+        if (found) return found;
+        node = node.parentElement;
+      }
+      return null;
+    }
+
     function draw(controller) {
       var el = controller.el;
       if (!el.isConnected) { release(controller); return; }
       if (!painted(el)) { hideBars(controller); return; }
+      /* A cached zero is re-read rather than trusted: it belongs to a surface
+         that was closed, and one that opens without a transition (reduced
+         motion) would otherwise never be noticed coming back. */
+      if (followFrame || controller.fade === undefined || controller.fade <= 0) {
+        controller.fade = fadeOf(controller);
+      }
+      if (controller.fade <= 0) { hideBars(controller); return; }
       var live = liveAxes(controller);
       /* An axis that started or stopped overflowing needs its gutter put in
          or taken out, which is measure()'s job, not this pass's. */
@@ -1390,6 +1622,7 @@
 
       var box = paddingBox(controller);
       var visible = visibleRect(controller, box);
+      var appeared = false;
 
       ['y', 'x'].forEach(function (axis) {
         var record = controller.bars[axis];
@@ -1402,9 +1635,15 @@
           record.node.hidden = true;
           return;
         }
+        /* Coming into view — the page loading, a menu opening, a list
+           growing long enough to scroll — is worth one look at the bar. */
+        if (record.node.hidden) appeared = true;
         record.node.hidden = false;
+        var opacity = controller.fade < 1 ? String(Math.round(controller.fade * 1000) / 1000) : '';
+        if (record.node.style.opacity !== opacity) record.node.style.opacity = opacity;
         clipTo(record.node, box, visible);
       });
+      if (appeared) wake(controller);
     }
 
     function geometry(controller, record, live, box) {
@@ -1498,6 +1737,9 @@
          position of a real scroller properly on its own, and announcing this
          as well would be reporting it twice. */
       node.setAttribute('aria-hidden', 'true');
+      /* Born hidden, so that the first draw to place it counts as the bar
+         appearing — see draw(). */
+      node.hidden = true;
 
       var thumb = document.createElement('div');
       thumb.className = 'scrollbar-thumb';
@@ -1509,6 +1751,13 @@
 
       var host = hostFor(controller);
       if (!controller.page) liftZIndex(controller, node, host);
+      /* Kept, because fadeOf() needs to know which ancestors the bar already
+         sits inside. Both bars of one scroller always share a host. */
+      controller.host = host;
+      controller.fade = undefined;
+      controller.always = persistent(controller);
+      if (controller.always) node.classList.add('is-awake');
+      else if (controller.awake) node.classList.add('is-awake');
       host.appendChild(node);
       return record;
     }
@@ -1556,6 +1805,9 @@
         node.classList.remove('is-dragging');
         document.body.classList.remove('is-scrollbar-dragging');
         if (thumb.hasPointerCapture(event.pointerId)) thumb.releasePointerCapture(event.pointerId);
+        /* Let go, the bar rests on the usual timer rather than vanishing from
+           under a pointer that may well be about to take it again. */
+        wake(controller);
       }
       on(thumb, 'pointerup', end);
       on(thumb, 'pointercancel', end);
@@ -1642,9 +1894,16 @@
         baseWidth: -1,
         size: 10,
         minThumb: 28,
-        broken: false
+        broken: false,
+        /* Resting state. See wake(). */
+        awake: false,
+        always: false,
+        restTimer: 0,
+        host: null,
+        fade: undefined
       };
       controllers.push(controller);
+      if (byElement) byElement.set(el, controller);
       measure(controller, style);
       if (resize) resize.observe(el);
       scheduleDraw();
@@ -1657,8 +1916,75 @@
       /* One listener for every scroller on the page. scroll does not bubble,
          but it is still dispatched through the capture phase, so the document
          hears all of them — including its own. */
-      on(document, 'scroll', scheduleDraw, { capture: true, passive: true });
+      on(document, 'scroll', function (event) {
+        var target = event.target;
+        if (target === document) target = document.scrollingElement || document.documentElement;
+        if (byElement) wake(byElement.get(target));
+        scheduleDraw();
+      }, { capture: true, passive: true });
       on(window, 'resize', function () { scheduleMeasure(); }, { passive: true });
+
+      /* Arriving over a scroller wakes its bar once; staying there does not
+         keep it up. The page is left out: the pointer is always over the
+         page, so for its bar this would mean always. Its bar comes up on a
+         scroll, or when the pointer reaches the bar's own gutter. */
+      on(document, 'pointerover', function (event) {
+        if (event.pointerType === 'touch') return;
+        var target = event.target;
+        if (target.closest && target.closest('.scrollbar')) return;
+        var found = controllerFor(target);
+        if (found && found.page) found = null;
+        if (found === hovered) return;
+        hovered = found;
+        if (found) wake(found);
+      }, { passive: true });
+      on(document, 'pointerout', function (event) {
+        if (!event.relatedTarget) hovered = null;
+      }, { passive: true });
+
+      /* A surface opening or closing moves and fades its scrollers without a
+         single scroll, resize or mutation to say so — the transition IS the
+         change. So a transition on anything that holds a scroller is
+         followed frame by frame until it ends, and that is the only time the
+         bars read opacity at all. This is what stopped a closed panel's bar
+         hanging on screen for the length of the panel's exit. */
+      function follow(event) {
+        var target = event.target;
+        if (!target || target.nodeType !== 1) return;
+        var holds = false;
+        for (var i = 0; i < controllers.length && !holds; i++) {
+          var candidate = controllers[i];
+          if (!candidate.page && (target === candidate.el || target.contains(candidate.el))) holds = true;
+        }
+        if (!holds) return;
+        var now = window.performance ? window.performance.now() : Date.now();
+        var ending = event.type === 'transitionend' || event.type === 'transitioncancel' ||
+                     event.type === 'animationend' || event.type === 'animationcancel';
+        followUntil = ending ? Math.max(followUntil, now + 50) : now + FOLLOW_FOR;
+        if (!followFrame) followFrame = window.requestAnimationFrame(followStep);
+      }
+      function followStep(now) {
+        /* Drawn synchronously rather than through scheduleDraw, which would
+           only land on the frame after this one and run a frame behind the
+           surface it is supposed to be tracking. */
+        controllers.slice().forEach(function (controller) {
+          if (controller.broken) return;
+          try { draw(controller); } catch (error) { controller.broken = true; }
+        });
+        if (now < followUntil) {
+          followFrame = window.requestAnimationFrame(followStep);
+        } else {
+          followFrame = 0;
+          /* One more pass with followFrame clear, so the fades it settled on
+             are the ones cached. */
+          controllers.forEach(function (controller) { controller.fade = undefined; });
+          scheduleDraw();
+        }
+      }
+      ['transitionrun', 'transitionend', 'transitioncancel',
+       'animationstart', 'animationend', 'animationcancel'].forEach(function (type) {
+        on(document, type, follow, { capture: true, passive: true });
+      });
 
       if (window.ResizeObserver) {
         resize = new window.ResizeObserver(scheduleMeasure);
@@ -2391,6 +2717,7 @@
         time: upgradeTime,
         'datetime-local': upgradeDateTime,
         month: upgradeMonth,
+        week: upgradeWeek,
         color: upgradeColor
       };
 
@@ -2596,6 +2923,24 @@
           placeholder: 'YYYY-MM'
         });
         built.pop.appendChild(el('div', null, { 'data-month-grid': '' }));
+      }
+
+      /* --- week --------------------------------------------------------- */
+      /* Last of the six to get a component, and only once the ISO week math
+         existed to back it: see isoWeekOf(). */
+      function upgradeWeek(input) {
+        var attrs = { 'data-weekpicker': '' };
+        if (input.getAttribute('min')) attrs['data-min'] = input.getAttribute('min');
+        if (input.getAttribute('max')) attrs['data-max'] = input.getAttribute('max');
+
+        var built = popoverField(input, {
+          wrapAttrs: attrs,
+          valueAttr: 'data-week-value',
+          icon: 'date_range',
+          label: 'Choose a week',
+          placeholder: 'YYYY-Www'
+        });
+        built.pop.appendChild(el('div', null, { 'data-week-grid': '' }));
       }
 
       /* --- color -------------------------------------------------------- */
@@ -3601,6 +3946,284 @@
       });
     },
 
+    /* data-weekpicker — a month of whole weeks, where the week is the thing
+       you pick. Not a date picker that rounds a day to its week afterwards:
+       the row is the target, so what is highlighted under the pointer is
+       exactly what will be chosen.
+
+       Each row is labelled with its ISO week, and that number comes from
+       isoWeekOf(), not from counting rows. The difference only shows at New
+       Year and that is the point of it: the last row of December 2025 is
+       week 1 of 2026, the first row of January 2027 is week 53 of 2026, and
+       both say so — on the row, in its accessible name, and in the value the
+       field submits. */
+    weekpicker: function (root) {
+      $$('[data-weekpicker]', root).forEach(function (wrap) {
+        if (!claim(wrap, 'WeekPicker')) return;
+        var host = $('[data-week-grid]', wrap);
+        var input = $('input:not([type="hidden"])', wrap);
+        if (!host || !input) return;
+
+        var valueField = $('input[data-week-value]', wrap);
+        var pop = wrap.querySelector('.popover');
+        var min = parseWeek(wrap.getAttribute('data-min'));
+        var max = parseWeek(wrap.getAttribute('data-max'));
+        var selected = parseWeek(valueField ? valueField.value : input.value);
+        var titleId = (wrap.id || uid('week')) + '-title';
+        /* The month on show, and the week the arrow keys move from. */
+        var view = monthOfWeek(selected || isoWeekOf(today()));
+        var cursor = selected || isoWeekOf(today());
+        var committing = false;
+
+        /* A week is shown under the month its Thursday falls in — the same
+           rule ISO uses to give a week its year. */
+        function monthOfWeek(value) {
+          var start = isoWeekStart(value);
+          return startOfMonth(new Date(start.getFullYear(), start.getMonth(), start.getDate() + 3));
+        }
+
+        function blocked(value) {
+          if (min && weekOrdinal(value) < weekOrdinal(min)) return true;
+          if (max && weekOrdinal(value) > weekOrdinal(max)) return true;
+          return false;
+        }
+
+        function sameWeek(a, b) { return !!a && !!b && a.y === b.y && a.w === b.w; }
+
+        function commit() {
+          if (valueField) {
+            valueField.value = weekISO(selected);
+            input.value = formatWeek(selected);
+          } else {
+            input.value = weekISO(selected);
+          }
+          committing = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          committing = false;
+        }
+
+        /* "5 to 11 October 2026", and across a month or a year boundary
+           "28 December 2026 to 3 January 2027". */
+        function span(start) {
+          var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+          if (start.getFullYear() !== end.getFullYear()) return formatLong(start) + ' to ' + formatLong(end);
+          if (start.getMonth() !== end.getMonth()) {
+            return start.getDate() + ' ' + MONTHS[start.getMonth()] + ' to ' + formatLong(end);
+          }
+          return start.getDate() + ' to ' + formatLong(end);
+        }
+
+        function render() {
+          host.innerHTML = '';
+          host.className = 'calendar week-picker';
+
+          var header = document.createElement('div');
+          header.className = 'calendar-header';
+          var title = document.createElement('div');
+          title.className = 'calendar-title';
+          title.id = titleId;
+          title.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+          var nav = document.createElement('div');
+          nav.className = 'calendar-nav';
+          nav.appendChild(navButton('chevron_left', 'Previous month', -1));
+          nav.appendChild(navButton('chevron_right', 'Next month', 1));
+          header.appendChild(title);
+          header.appendChild(nav);
+          host.appendChild(header);
+
+          var head = document.createElement('div');
+          head.className = 'week-picker-head';
+          head.setAttribute('aria-hidden', 'true');
+          var weekHead = document.createElement('span');
+          weekHead.className = 'week-picker-number';
+          weekHead.textContent = 'Wk';
+          head.appendChild(weekHead);
+          WEEKDAYS.forEach(function (day) {
+            var cell = document.createElement('span');
+            cell.textContent = day.short;
+            head.appendChild(cell);
+          });
+          host.appendChild(head);
+
+          var list = document.createElement('div');
+          list.className = 'week-picker-rows';
+          list.setAttribute('role', 'listbox');
+          list.setAttribute('aria-labelledby', titleId);
+
+          /* Every week with a day in the month on show, Monday first. */
+          var first = new Date(view.getFullYear(), view.getMonth(), 1);
+          var monday = new Date(first.getFullYear(), first.getMonth(), 1 - (first.getDay() + 6) % 7);
+          var rows = [];
+          while (monday <= new Date(view.getFullYear(), view.getMonth() + 1, 0)) {
+            var row = weekRow(isoWeekOf(monday), new Date(monday.getTime()));
+            rows.push(row);
+            list.appendChild(row);
+            monday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
+          }
+          /* One tab stop for the list. If the cursor week is not in this
+             month, the first row that can be chosen takes it. */
+          if (!rows.some(function (row) { return row.tabIndex === 0; })) {
+            var enabled = rows.filter(function (row) { return !row.disabled; })[0];
+            if (enabled) enabled.tabIndex = 0;
+          }
+          host.appendChild(list);
+
+          var footer = document.createElement('div');
+          footer.className = 'calendar-footer';
+          footer.appendChild(textButton('This week', function () {
+            var now = isoWeekOf(today());
+            if (blocked(now)) return;
+            view = monthOfWeek(now);
+            cursor = now;
+            pick(now);
+          }));
+          footer.appendChild(textButton('Clear', function () {
+            selected = null;
+            commit();
+            render();
+          }));
+          host.appendChild(footer);
+        }
+
+        function weekRow(value, start) {
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'week-picker-row';
+          row.setAttribute('role', 'option');
+          row.dataset.week = weekISO(value);
+          row.setAttribute('aria-label', formatWeek(value) + ', ' + span(start));
+          var isSelected = sameWeek(value, selected);
+          row.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) row.classList.add('is-selected');
+          if (sameWeek(value, isoWeekOf(today()))) row.classList.add('is-current');
+          if (blocked(value)) {
+            row.disabled = true;
+            row.setAttribute('aria-disabled', 'true');
+          }
+          row.tabIndex = sameWeek(value, cursor) && !row.disabled ? 0 : -1;
+
+          var number = document.createElement('span');
+          number.className = 'week-picker-number';
+          number.textContent = String(value.w);
+          /* A week whose ISO year is not the year on show — the New Year
+             rows — is marked, so that week 1 at the bottom of December is
+             never read as the week that starts the year being looked at. */
+          if (value.y !== view.getFullYear()) {
+            number.classList.add('is-other-year');
+            number.title = formatWeek(value);
+          }
+          row.appendChild(number);
+
+          for (var i = 0; i < 7; i++) {
+            var day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+            var cell = document.createElement('span');
+            cell.className = 'week-picker-day';
+            if (day.getMonth() !== view.getMonth()) cell.classList.add('is-outside');
+            if (same(day, today())) cell.classList.add('is-today');
+            cell.textContent = String(day.getDate());
+            row.appendChild(cell);
+          }
+
+          on(row, 'click', function () { cursor = value; pick(value); });
+          on(row, 'keydown', function (event) { onKey(event, value); });
+          return row;
+        }
+
+        function shiftWeek(value, weeks) {
+          var start = isoWeekStart(value);
+          return isoWeekOf(new Date(start.getFullYear(), start.getMonth(), start.getDate() + weeks * 7));
+        }
+
+        function onKey(event, value) {
+          var next = null;
+          if (event.key === 'ArrowUp') next = shiftWeek(value, -1);
+          else if (event.key === 'ArrowDown') next = shiftWeek(value, 1);
+          else if (event.key === 'PageUp') next = shiftWeek(value, -4);
+          else if (event.key === 'PageDown') next = shiftWeek(value, 4);
+          else if (event.key === 'Home' || event.key === 'End') {
+            var rows = $$('.week-picker-row', host);
+            var edge = event.key === 'Home' ? rows[0] : rows[rows.length - 1];
+            if (edge) next = parseWeek(edge.dataset.week);
+          }
+          if (!next) return;
+          event.preventDefault();
+          moveCursor(next);
+        }
+
+        function moveCursor(value) {
+          cursor = value;
+          var month = monthOfWeek(value);
+          /* Stay on the month on show while the week is still drawn in it,
+             so stepping onto a shared week does not flip the month. */
+          if (!$('[data-week="' + weekISO(value) + '"]', host)) view = month;
+          render();
+          var row = $('[data-week="' + weekISO(value) + '"]', host);
+          if (row) { row.tabIndex = 0; row.focus(); }
+        }
+
+        function navButton(icon, label, delta) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'button button-icon button-icon-sm';
+          button.setAttribute('aria-label', label);
+          var glyph = document.createElement('span');
+          glyph.className = 'icon icon-sm';
+          glyph.textContent = icon;
+          button.appendChild(glyph);
+          on(button, 'click', function () { view = addMonths(view, delta); render(); });
+          return button;
+        }
+
+        function textButton(label, action) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'button button-text button-sm';
+          button.textContent = label;
+          on(button, 'click', action);
+          return button;
+        }
+
+        function pick(value) {
+          if (blocked(value)) return;
+          selected = value;
+          commit();
+          render();
+          if (pop) closePopover(pop);
+        }
+
+        /* A typed week is accepted on change, in the stored form or the way
+           people write it. Anything else is left showing as it was typed
+           rather than silently replaced. */
+        on(input, 'change', function () {
+          if (committing) return;
+          var typed = parseWeekLoose(input.value);
+          if (typed && !blocked(typed)) {
+            selected = typed;
+            cursor = typed;
+            view = monthOfWeek(typed);
+            commit();
+          } else if (!input.value) {
+            selected = null;
+            commit();
+          }
+          render();
+        });
+
+        if (pop) {
+          on(pop, 'ui:open', function () {
+            cursor = selected || isoWeekOf(today());
+            view = monthOfWeek(cursor);
+            render();
+            var focusable = $('.week-picker-row[tabindex="0"]', host);
+            if (focusable) focusable.focus();
+          });
+        }
+
+        render();
+        commit();
+      });
+    },
+
     /* data-colorpicker — the kit's replacement for <input type="color">,
        whose panel is the operating system's dialog and the one surface in a
        page that no stylesheet has ever been able to touch.
@@ -4286,171 +4909,335 @@
     /* data-reorder makes a .sortable list draggable by pointer and movable by
        keyboard from the handle, which is the only path that works without a
        mouse. Pointer events rather than HTML5 drag-and-drop, because the
-       latter does nothing on touch. */
+       latter does nothing on touch.
+
+       data-reorder-group="name" on two or more lists lets rows move between
+       them as well as within them. That is a question of WHERE a row may
+       land — a shared drop target — and has nothing to do with how the row
+       is carried, so the lift is untouched by it: the same session carries a
+       row across lists that carries it down one. The board crosses columns
+       because one behavior owns every column; a group is the same idea for
+       lists that do not share a parent and may not even be near each other.
+
+       Every list in a group:
+         - is a drop target while any of its rows are in the air, including
+           when it is empty — an emptied list keeps a dashed well, or the last
+           row out of it takes the target with it;
+         - is reached from the keyboard with the inline arrow keys while a row
+           is picked up: Left and Right (flipped right to left) move the row
+           to the previous or next list in the group, at the same position or
+           as near to it as that list allows;
+         - fires ui:reorder on the list a row lands in, with { item, from, to,
+           index } in detail, for an application to persist the move. */
     reorder: function (root) {
+      function itemsOf(list) {
+        return $$('.sortable-item', list).filter(function (item) {
+          return item.closest('[data-reorder]') === list;
+        });
+      }
+
+      function groupOf(list) {
+        var name = list.getAttribute('data-reorder-group');
+        if (!name) return [list];
+        return $$('[data-reorder]', document).filter(function (other) {
+          return other.getAttribute('data-reorder-group') === name;
+        });
+      }
+
+      function label(item) {
+        var text = $('.sortable-item-text', item);
+        return (text ? text.textContent : item.textContent).trim().split('\n')[0];
+      }
+
+      function listName(list) {
+        return list.getAttribute('aria-label') || list.getAttribute('data-reorder-label') || '';
+      }
+
+      function renumber(list) {
+        var rows = itemsOf(list);
+        rows.forEach(function (item, index) {
+          var slot = $('.sortable-position', item);
+          if (slot) slot.textContent = (index + 1) + ' of ' + rows.length;
+          var handle = $('.sortable-handle', item);
+          if (handle) {
+            handle.setAttribute('aria-label',
+              'Reorder ' + label(item) + ', position ' + (index + 1) + ' of ' + rows.length +
+              (listName(list) ? ', in ' + listName(list) : ''));
+          }
+        });
+        list.setAttribute('data-empty', rows.length ? 'false' : 'true');
+      }
+
+      function announce(list, message) {
+        var live = $('[data-reorder-status]', list.parentNode || list);
+        if (live) live.textContent = message;
+      }
+
+      function landed(item, from, to) {
+        renumber(from);
+        if (to !== from) renumber(to);
+        var where = to !== from && listName(to) ? listName(to) + ', ' : '';
+        announce(to, label(item) + ' moved to ' + where + 'position ' + (itemsOf(to).indexOf(item) + 1));
+        to.dispatchEvent(new CustomEvent('ui:reorder', {
+          bubbles: true,
+          detail: { item: item, from: from, to: to, index: itemsOf(to).indexOf(item) }
+        }));
+      }
+
+      /* One row in the air at a time, across every list in the kit. A second
+         finger landing on another handle would otherwise take over and strand
+         the first row with nothing left holding a reference to it. */
+      var dragging = null;
+
       $$('[data-reorder]', root).forEach(function (list) {
         if (!claim(list, 'Reorder')) return;
-        var live = $('[data-reorder-status]', list.parentNode || list);
-        var dragging = null;
+        itemsOf(list).forEach(wire);
+        renumber(list);
+        /* A row that arrives from elsewhere — an application adding one, say —
+           has to be wired too. claim() keeps a row that is already wired from
+           being wired twice, which is what a row carried in from another list
+           in the group is. */
+        if (window.MutationObserver) {
+          new window.MutationObserver(function () {
+            itemsOf(list).forEach(wire);
+          }).observe(list, { childList: true });
+        }
+      });
+
+      function wire(item) {
+        var handle = $('.sortable-handle', item) || item;
+        if (!claim(handle, 'ReorderHandle')) return;
+
+        handle.setAttribute('role', 'button');
+        handle.setAttribute('tabindex', '0');
+        handle.setAttribute('aria-roledescription', 'reorder handle');
+
         var session = null;
+        var origin = null;
+        var lists = [];
 
-        function items() { return $$('.sortable-item', list); }
+        /* Read at the moment it is needed, never captured: a row in a group
+           does not stay in the list that wired it. */
+        function home() { return item.closest('[data-reorder]'); }
 
-        function renumber() {
-          items().forEach(function (item, index) {
-            var slot = $('.sortable-position', item);
-            if (slot) slot.textContent = (index + 1) + ' of ' + items().length;
-            var handle = $('.sortable-handle', item);
-            if (handle) {
-              handle.setAttribute('aria-label',
-                'Reorder ' + label(item) + ', position ' + (index + 1) + ' of ' + items().length);
-            }
-          });
-        }
-
-        function label(item) {
-          var text = $('.sortable-item-text', item);
-          return (text ? text.textContent : item.textContent).trim().split('\n')[0];
-        }
-
-        function announce(message) {
-          if (live) live.textContent = message;
-        }
-
-        /* --- pointer dragging ----------------------------------------- */
-        items().forEach(wire);
-
-        function wire(item) {
-          var handle = $('.sortable-handle', item) || item;
-          if (!claim(handle, 'ReorderHandle')) return;
-
-          handle.setAttribute('role', 'button');
-          handle.setAttribute('tabindex', '0');
-          handle.setAttribute('aria-roledescription', 'reorder handle');
-
-          /* Where the row would land, from a pointer position rather than
-             from an event: auto-scroll moves the list under a pointer that is
-             standing still, so this has to be callable with no event to hand
-             — which is what the lift passes it as `update`. */
-          function hintAt(x, y) {
-            var over = items().find(function (other) {
-              if (other === item) return false;
-              var rect = other.getBoundingClientRect();
-              return y >= rect.top && y <= rect.bottom;
-            });
-            items().forEach(function (other) {
+        function clearHints() {
+          lists.forEach(function (list) {
+            list.classList.remove('is-drop-target');
+            itemsOf(list).forEach(function (other) {
               other.classList.remove('is-over', 'is-over-below');
             });
-            if (!over) return;
-            var rect = over.getBoundingClientRect();
-            var below = y > rect.top + rect.height / 2;
-            over.classList.add(below ? 'is-over-below' : 'is-over');
-          }
-
-          on(handle, 'pointerdown', function (event) {
-            if (event.button !== 0 && event.pointerType === 'mouse') return;
-            /* One row at a time. A second finger landing on another handle
-               would otherwise take over `dragging` and strand the first row
-               in the air with nothing left holding a reference to it. */
-            if (dragging) return;
-            event.preventDefault();
-            dragging = item;
-            item.classList.add('is-dragging');
-            handle.setPointerCapture(event.pointerId);
-            /* Locked to the vertical: the list only reorders one way, so
-               sideways travel is drift the row did not ask for. */
-            session = lift({
-              element: item,
-              clientX: event.clientX,
-              clientY: event.clientY,
-              axis: 'y',
-              update: hintAt
-            });
-          });
-
-          on(handle, 'pointermove', function (event) {
-            if (dragging !== item) return;
-            /* Lifted, the session drives the hints on its own frames so that
-               scrolling updates them too. Unlifted, this is the only pass. */
-            if (session) session.move(event);
-            else hintAt(event.clientX, event.clientY);
-          });
-
-          on(handle, 'pointerup', function (event) {
-            if (dragging !== item) return;
-            var target = items().find(function (other) {
-              return other.classList.contains('is-over') || other.classList.contains('is-over-below');
-            });
-            if (target) {
-              var below = target.classList.contains('is-over-below');
-              list.insertBefore(item, below ? target.nextSibling : target);
-              announce(label(item) + ' moved to position ' + (items().indexOf(item) + 1));
-            }
-            /* After the move, never before: drop() measures where the row
-               ended up so it can settle into it. */
-            if (session) { session.drop(); session = null; }
-            items().forEach(function (other) {
-              other.classList.remove('is-over', 'is-over-below', 'is-dragging');
-            });
-            dragging = null;
-            renumber();
-            if (handle.hasPointerCapture && handle.hasPointerCapture(event.pointerId)) {
-              handle.releasePointerCapture(event.pointerId);
-            }
-          });
-
-          /* A capture that ends without a pointerup — the pointer leaving the
-             window, a touch taken over by a system gesture. Without this the
-             row stays stuck to a pointer that is no longer there. */
-          on(handle, 'pointercancel', function () {
-            if (dragging !== item) return;
-            if (session) { session.drop(); session = null; }
-            items().forEach(function (other) {
-              other.classList.remove('is-over', 'is-over-below', 'is-dragging');
-            });
-            dragging = null;
-            announce('Move canceled');
-          });
-
-          /* --- keyboard moving ---------------------------------------- */
-          on(handle, 'keydown', function (event) {
-            var grabbed = item.classList.contains('is-grabbed');
-
-            if (event.key === ' ' || event.key === 'Enter') {
-              event.preventDefault();
-              item.classList.toggle('is-grabbed');
-              handle.setAttribute('aria-pressed', String(!grabbed));
-              announce(grabbed
-                ? label(item) + ' dropped at position ' + (items().indexOf(item) + 1)
-                : label(item) + ' picked up. Use the arrow keys to move it, then Enter to drop it.');
-              return;
-            }
-            if (event.key === 'Escape' && grabbed) {
-              item.classList.remove('is-grabbed');
-              handle.setAttribute('aria-pressed', 'false');
-              announce('Move canceled');
-              return;
-            }
-            if (!grabbed) return;
-            if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-
-            event.preventDefault();
-            var up = event.key === 'ArrowUp';
-            var sibling = up ? item.previousElementSibling : item.nextElementSibling;
-            if (!sibling) return;
-            list.insertBefore(up ? item : sibling, up ? sibling : item);
-            renumber();
-            handle.focus();
-            /* The keyboard half of a lift: the row itself moves, so it needs
-               no proxy, but a list taller than its scroller still has to
-               follow it or the row walks off the end out of sight. */
-            keepInView(item);
-            announce(label(item) + ' moved to position ' + (items().indexOf(item) + 1));
           });
         }
 
-        renumber();
-      });
+        /* Which list the pointer is aiming at. Inside one, that one; outside
+           all of them, the nearest — a row held in the margin between two
+           lists still has to land somewhere sensible. A single list is
+           always its own answer, which keeps the ungrouped case exactly what
+           it was. */
+        function listAt(x, y) {
+          if (lists.length === 1) return lists[0];
+          var best = null;
+          var bestDistance = Infinity;
+          lists.forEach(function (list) {
+            var rect = list.getBoundingClientRect();
+            var dx = x < rect.left ? rect.left - x : x > rect.right ? x - rect.right : 0;
+            var dy = y < rect.top ? rect.top - y : y > rect.bottom ? y - rect.bottom : 0;
+            var distance = dx * dx + dy * dy;
+            if (distance < bestDistance) { bestDistance = distance; best = list; }
+          });
+          return best;
+        }
+
+        /* Where the row would land, from a pointer position rather than from
+           an event: auto-scroll moves the list under a pointer that is
+           standing still, so this has to be callable with no event to hand —
+           which is what the lift passes it as `update`. */
+        function hintAt(x, y) {
+          clearHints();
+          var target = listAt(x, y);
+          if (!target) return;
+          var others = itemsOf(target).filter(function (other) { return other !== item; });
+          if (!others.length) {
+            /* An empty list, or one holding nothing but the row in the air:
+               the whole list is the target. */
+            if (lists.length > 1) target.classList.add('is-drop-target');
+            return;
+          }
+          var over = others.find(function (other) {
+            var rect = other.getBoundingClientRect();
+            return y >= rect.top && y <= rect.bottom;
+          });
+          if (!over) {
+            /* Past either end of the rows: the nearest end. In a group that
+               is how a short list beside a long one gets added to. In any
+               list it is the auto-scroll zone — a pointer or a finger held
+               at the very edge to scroll the list is in the list's padding,
+               over no row at all, and that is exactly where a drop has to
+               mean "the end", not "nowhere". Measured on a touch screen
+               first: held at the bottom edge until the list had scrolled
+               all the way, the row was let go and went back where it came
+               from. Only near the list, so a row held far off does not
+               land anywhere by default. */
+            var bounds = target.getBoundingClientRect();
+            if (lists.length === 1 &&
+                (y < bounds.top - lift.edge || y > bounds.bottom + lift.edge)) return;
+            var first = others[0].getBoundingClientRect();
+            var last = others[others.length - 1].getBoundingClientRect();
+            if (y < first.top) { others[0].classList.add('is-over'); return; }
+            if (y > last.bottom) { others[others.length - 1].classList.add('is-over-below'); return; }
+            /* In the margin between two rows: whichever is nearer. Without
+               this the drop line blinked off every time the pointer crossed
+               the gap, and a drop in that instant went nowhere. */
+            over = others.reduce(function (nearest, other) {
+              var box = other.getBoundingClientRect();
+              var distance = Math.abs(y - (box.top + box.height / 2));
+              return !nearest || distance < nearest.distance ? { row: other, distance: distance } : nearest;
+            }, null).row;
+          }
+          var rect = over.getBoundingClientRect();
+          var below = y > rect.top + rect.height / 2;
+          over.classList.add(below ? 'is-over-below' : 'is-over');
+        }
+
+        function finish() {
+          clearHints();
+          item.classList.remove('is-dragging');
+          lists.forEach(function (list) { list.classList.remove('is-receiving'); });
+          dragging = null;
+        }
+
+        on(handle, 'pointerdown', function (event) {
+          if (event.button !== 0 && event.pointerType === 'mouse') return;
+          if (dragging) return;
+          event.preventDefault();
+          dragging = item;
+          origin = home();
+          lists = groupOf(origin);
+          item.classList.add('is-dragging');
+          /* Every list that could take the row says so for the length of the
+             drag, so an empty one is visibly somewhere to put it. */
+          if (lists.length > 1) lists.forEach(function (list) { list.classList.add('is-receiving'); });
+          handle.setPointerCapture(event.pointerId);
+          /* Locked to the vertical when there is only one list: it reorders
+             one way, so sideways travel is drift the row did not ask for. A
+             group may be laid out side by side, so a grouped row is free. */
+          session = lift({
+            element: item,
+            clientX: event.clientX,
+            clientY: event.clientY,
+            axis: lists.length > 1 ? 'both' : 'y',
+            update: hintAt
+          });
+        });
+
+        on(handle, 'pointermove', function (event) {
+          if (dragging !== item) return;
+          /* Lifted, the session drives the hints on its own frames so that
+             scrolling updates them too. Unlifted, this is the only pass. */
+          if (session) session.move(event);
+          else hintAt(event.clientX, event.clientY);
+        });
+
+        on(handle, 'pointerup', function (event) {
+          if (dragging !== item) return;
+          var destination = null;
+          var target = null;
+          lists.some(function (list) {
+            if (list.classList.contains('is-drop-target')) { destination = list; return true; }
+            target = itemsOf(list).find(function (other) {
+              return other.classList.contains('is-over') || other.classList.contains('is-over-below');
+            });
+            if (target) { destination = list; return true; }
+            return false;
+          });
+          if (target) {
+            var below = target.classList.contains('is-over-below');
+            destination.insertBefore(item, below ? target.nextSibling : target);
+          } else if (destination) {
+            destination.appendChild(item);
+          }
+          /* After the move, never before: drop() measures where the row
+             ended up so it can settle into it. */
+          if (session) { session.drop(); session = null; }
+          finish();
+          if (destination) landed(item, origin, destination);
+          else renumber(origin);
+          if (handle.hasPointerCapture && handle.hasPointerCapture(event.pointerId)) {
+            handle.releasePointerCapture(event.pointerId);
+          }
+        });
+
+        /* A capture that ends without a pointerup — the pointer leaving the
+           window, a touch taken over by a system gesture. Without this the
+           row stays stuck to a pointer that is no longer there. */
+        on(handle, 'pointercancel', function () {
+          if (dragging !== item) return;
+          if (session) { session.drop(); session = null; }
+          finish();
+          announce(origin, 'Move canceled');
+        });
+
+        /* --- keyboard moving ------------------------------------------ */
+        on(handle, 'keydown', function (event) {
+          var list = home();
+          if (!list) return;
+          var grabbed = item.classList.contains('is-grabbed');
+
+          if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            item.classList.toggle('is-grabbed');
+            handle.setAttribute('aria-pressed', String(!grabbed));
+            var several = groupOf(list).length > 1;
+            announce(list, grabbed
+              ? label(item) + ' dropped at position ' + (itemsOf(list).indexOf(item) + 1)
+              : label(item) + ' picked up. Use the arrow keys to move it' +
+                (several ? ', left and right to move it to another list' : '') +
+                ', then Enter to drop it.');
+            return;
+          }
+          if (event.key === 'Escape' && grabbed) {
+            item.classList.remove('is-grabbed');
+            handle.setAttribute('aria-pressed', 'false');
+            announce(list, 'Move canceled');
+            return;
+          }
+          if (!grabbed) return;
+
+          /* Across lists: the same position in the neighbor, or its end. */
+          var across = inlineStep(event, handle);
+          if (across) {
+            var group = groupOf(list);
+            if (group.length < 2) return;
+            event.preventDefault();
+            var next = group[group.indexOf(list) + across];
+            if (!next) return;
+            var index = itemsOf(list).indexOf(item);
+            var rows = itemsOf(next);
+            if (index < rows.length) next.insertBefore(item, rows[index]);
+            else next.appendChild(item);
+            handle.focus();
+            keepInView(item);
+            landed(item, list, next);
+            return;
+          }
+
+          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+          event.preventDefault();
+          var up = event.key === 'ArrowUp';
+          var siblings = itemsOf(list);
+          var at = siblings.indexOf(item);
+          var sibling = siblings[up ? at - 1 : at + 1];
+          if (!sibling) return;
+          list.insertBefore(up ? item : sibling, up ? sibling : item);
+          renumber(list);
+          handle.focus();
+          /* The keyboard half of a lift: the row itself moves, so it needs
+             no proxy, but a list taller than its scroller still has to
+             follow it or the row walks off the end out of sight. */
+          keepInView(item);
+          announce(list, label(item) + ' moved to position ' + (itemsOf(list).indexOf(item) + 1));
+        });
+      }
     },
 
     /* data-load-more reveals the next batch of an already-rendered list. The
