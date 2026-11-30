@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Projects — Acme Console (Wavefront)</title>
+<link rel="stylesheet" href="/design_language.css">
+<script src="/design_language.js" defer></script>
+</head>
+<body class="page">
+
+<header class="topbar">
+  <button class="button button-icon" type="button" data-drawer-open="app-drawer" aria-label="Open navigation">
+    <span class="icon">menu</span>
+  </button>
+  <span class="topbar-title">Acme Console</span>
+  <div class="topbar-actions">
+    <button class="button button-icon" type="button" aria-label="Settings">
+      <span class="icon">settings</span>
+    </button>
+  </div>
+</header>
+
+<aside class="drawer" id="app-drawer" data-open="false" aria-hidden="true" aria-label="Sections">
+  <div class="drawer-header">
+    <span class="text-heading-3 grow">Acme Console</span>
+    <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
+      <span class="icon">close</span>
+    </button>
+  </div>
+  <nav class="drawer-body">
+    <a class="nav-item" href="#" aria-current="page"><span class="icon">home</span><span>Overview</span></a>
+    <a class="nav-item" href="#"><span class="icon">folder</span><span>Projects</span></a>
+    <a class="nav-item" href="#"><span class="icon">group</span><span>Team</span></a>
+    <a class="nav-item" href="#"><span class="icon">bar_chart</span><span>Reports</span></a>
+    <a class="nav-item" href="#"><span class="icon">credit_card</span><span>Billing</span></a>
+    <a class="nav-item" href="#"><span class="icon">settings</span><span>Settings</span></a>
+  </nav>
+</aside>
+
+<main id="main" class="page-body">
+  <section class="section">
+    <div class="container stack-lg">
+
+      <div>
+        <h1 class="text-heading-1">Projects</h1>
+        <p class="text-body-1 text-muted mt-2">Everything your team is working on this quarter, with owners, status and budget in one place.</p>
+        <div class="row mt-4">
+          <button class="button button-filled" type="button"><span class="icon">add</span> New project</button>
+          <button class="button button-outlined" type="button">Import</button>
+          <button class="button button-text" type="button">Learn more</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="col-4">
+          <div class="card full-height">
+            <div class="card-header">
+              <span class="avatar"><span class="icon">rocket_launch</span></span>
+              <div class="card-header-text">
+                <h2 class="card-title">Launch plan</h2>
+                <p class="card-subtitle">Due 14 March</p>
+              </div>
+            </div>
+            <div class="card-body">Checklist, owners and dates for the spring release, from the final design review through to the announcement.</div>
+            <div class="card-actions"><button class="button button-text" type="button">Open</button></div>
+          </div>
+        </article>
+        <article class="col-4">
+          <div class="card full-height">
+            <div class="card-header">
+              <span class="avatar"><span class="icon">insights</span></span>
+              <div class="card-header-text">
+                <h2 class="card-title">Quarterly review</h2>
+                <p class="card-subtitle">Due 28 March</p>
+              </div>
+            </div>
+            <div class="card-body">Revenue, retention and support numbers for the quarter, with the commentary each team lead has added so far.</div>
+            <div class="card-actions"><button class="button button-text" type="button">Open</button></div>
+          </div>
+        </article>
+        <article class="col-4">
+          <div class="card full-height">
+            <div class="card-header">
+              <span class="avatar"><span class="icon">support_agent</span></span>
+              <div class="card-header-text">
+                <h2 class="card-title">Support rota</h2>
+                <p class="card-subtitle">Updated yesterday</p>
+              </div>
+            </div>
+            <div class="card-body">Who is on call this month, the handover notes from last week, and the open escalations that still need an owner.</div>
+            <div class="card-actions"><button class="button button-text" type="button">Open</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card">
+        <div class="card-body stack">
+          <h2 class="text-heading-3">Invite a teammate</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="invite-name">Full name</label>
+              <input class="input" id="invite-name" type="text" placeholder="Ada Lovelace">
+            </div>
+            <div class="field">
+              <label class="field-label" for="invite-email">Email</label>
+              <input class="input" id="invite-email" type="email" placeholder="ada@example.com">
+            </div>
+            <div class="field">
+              <label class="field-label" for="invite-role">Role</label>
+              <select class="select" id="invite-role">
+                <option>Viewer</option>
+                <option>Editor</option>
+                <option>Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="row row-loose">
+            <label class="choice">
+              <input type="checkbox" checked>
+              <span class="choice-box"></span>
+              <span class="choice-label">Send a welcome email</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Allow billing access</span>
+            </label>
+          </div>
+          <div class="row">
+            <button class="button button-filled" type="button" id="send-invite" data-toast="Invitation sent">Send invite</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Project sections">
+          <button class="tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+          <button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">Activity</button>
+          <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">Settings</button>
+        </div>
+        <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          <p class="text-body-2">Five projects are active this quarter. Two are ahead of schedule and one is waiting on a budget decision.</p>
+        </div>
+        <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <p class="text-body-2">Twelve updates were posted in the last seven days, most of them on the launch plan.</p>
+        </div>
+        <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <p class="text-body-2">Project defaults, notification rules and who is allowed to archive are managed here.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table-hover">
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="table-numeric">Budget</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Launch plan</td><td>Ada Lovelace</td><td>On track</td><td class="table-numeric">$48,000</td></tr>
+            <tr><td>Quarterly review</td><td>Grace Hopper</td><td>On track</td><td class="table-numeric">$12,500</td></tr>
+            <tr><td>Support rota</td><td>Alan Turing</td><td>At risk</td><td class="table-numeric">$7,200</td></tr>
+            <tr><td>Website refresh</td><td>Katherine Johnson</td><td>Paused</td><td class="table-numeric">$31,000</td></tr>
+            <tr><td>Data migration</td><td>Edsger Dijkstra</td><td>Ahead</td><td class="table-numeric">$19,750</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <button class="button button-outlined" type="button" id="open-dialog" data-dialog-open="archive-dialog">Archive project</button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<dialog class="dialog" id="archive-dialog" aria-labelledby="archive-title">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="archive-title">Archive this project?</h2>
+  </div>
+  <div class="dialog-body">Archived projects are hidden from the team and can be restored at any time from settings.</div>
+  <div class="dialog-actions">
+    <button class="button button-text" type="button" data-dialog-close="no">Cancel</button>
+    <button class="button button-text" type="button" data-dialog-close="yes">Archive</button>
+  </div>
+</dialog>
+
+</body>
+</html>

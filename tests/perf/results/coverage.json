@@ -1,0 +1,336 @@
+{
+ "mode": "coverage",
+ "env": {
+  "date": "2026-11-30T17:00:09.191Z",
+  "browser": "Chrome/158.0.8127.37",
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cores": 24,
+  "platform": "win32 10.0.26300",
+  "node": "v25.5.0",
+  "compression": "gzip"
+ },
+ "entries": [
+  {
+   "page": "accessibility.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 97377
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 169,
+     "usedBytes": 47368
+    }
+   ]
+  },
+  {
+   "page": "buttons.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 93179
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 165,
+     "usedBytes": 45306
+    }
+   ]
+  },
+  {
+   "page": "content.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 87922
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 155,
+     "usedBytes": 42136
+    }
+   ]
+  },
+  {
+   "page": "data.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 96569
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 265,
+     "usedBytes": 60158
+    }
+   ]
+  },
+  {
+   "page": "feedback.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 89298
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 174,
+     "usedBytes": 46278
+    }
+   ]
+  },
+  {
+   "page": "forms.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 158117
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 268,
+     "usedBytes": 63201
+    }
+   ]
+  },
+  {
+   "page": "foundations.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 88135
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 153,
+     "usedBytes": 41199
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 87408
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 100,
+     "usedBytes": 36600
+    }
+   ]
+  },
+  {
+   "page": "interactions.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 157220
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 302,
+     "usedBytes": 71892
+    }
+   ]
+  },
+  {
+   "page": "layout.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 88190
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 164,
+     "usedBytes": 43571
+    }
+   ]
+  },
+  {
+   "page": "marketing.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 88027
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 203,
+     "usedBytes": 48876
+    }
+   ]
+  },
+  {
+   "page": "media.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 92669
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 161,
+     "usedBytes": 44582
+    }
+   ]
+  },
+  {
+   "page": "navigation.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 92087
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 198,
+     "usedBytes": 51884
+    }
+   ]
+  },
+  {
+   "page": "patterns.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 111943
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 366,
+     "usedBytes": 78311
+    }
+   ]
+  },
+  {
+   "page": "selection.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 88324
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 155,
+     "usedBytes": 44876
+    }
+   ]
+  },
+  {
+   "page": "surfaces.html",
+   "js": [
+    {
+     "path": "/design_language.js",
+     "bytes": 311430,
+     "used": 88298
+    }
+   ],
+   "css": [
+    {
+     "path": "/design_language.css",
+     "bytes": 315156,
+     "totalRules": 1488,
+     "usedRules": 186,
+     "usedBytes": 48964
+    }
+   ]
+  }
+ ],
+ "union": {
+  "js": [
+   {
+    "path": "/design_language.js",
+    "bytes": 311430,
+    "used": 197175
+   }
+  ],
+  "css": [
+   {
+    "path": "/design_language.css",
+    "bytes": 315156,
+    "totalRules": 1488,
+    "usedRules": 1006,
+    "usedBytes": 161608
+   }
+  ]
+ }
+}

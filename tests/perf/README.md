@@ -1,0 +1,97 @@
+# Performance benchmark
+
+Measures how the kit loads and runs in a real browser, and how it compares with other UI frameworks building the same page. Results are summarised in `../../TESTING.md`; the raw numbers behind them are in `results/`.
+
+The harness has no dependencies. It needs Node 22 or newer and Chrome or Edge.
+
+## Running it
+
+From the repository root:
+
+```sh
+node tests/perf/bench.mjs sizes                      # file sizes, raw and compressed
+node tests/perf/bench.mjs load                       # every showcase page, desktop and Fast 4G
+node tests/perf/bench.mjs load --pages index,forms,interactions --profiles slow4g,3g,flaky
+node tests/perf/bench.mjs breakdown                  # where script start-up time goes
+node tests/perf/bench.mjs coverage                   # how much of the CSS and JS a page uses
+node tests/perf/bench.mjs runtime                    # scrolling and interaction cost
+node tests/perf/bench.mjs compare                    # the kit against other frameworks
+
+node tests/perf/report.mjs --write                   # regenerate the tables in TESTING.md from results/
+```
+
+`compare` needs the other frameworks installed first; see below. `load` writes `results/load.json` unless told otherwise, and the report reads `results/load-all-pages.json` and `results/load-slow-networks.json`, so pass `--out` for those two:
+
+```sh
+node tests/perf/bench.mjs load --out tests/perf/results/load-all-pages.json
+node tests/perf/bench.mjs load --pages index,forms,interactions --profiles slow4g,3g,flaky --out tests/perf/results/load-slow-networks.json
+```
+
+Options shared by every mode:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--pages a,b` | all showcase pages | Pages to measure. `forms` and `forms.html` both work; a value with a slash is a path from the repository root. |
+| `--profiles a,b` | `desktop,fast4g` | Conditions to measure under (see below). |
+| `--runs n` | 5 | Loads per page per profile. The median is reported. |
+| `--browser chrome\|edge\|<path>` | `chrome` | Which Chromium to drive. `CHROME_PATH` and `EDGE_PATH` are honoured. |
+| `--compression gzip\|br\|none` | `gzip` | How the built-in server compresses responses. |
+| `--out file` | `results/<mode>.json` | Where the JSON goes. |
+| `--headed` | off | Show the browser window. |
+
+Run one benchmark at a time, on a machine that is otherwise idle. Two browsers measuring at once measure each other.
+
+## Profiles
+
+| Name | Viewport | CPU | Network |
+| --- | --- | --- | --- |
+| `desktop` | 1350 × 940 | unthrottled | unthrottled |
+| `fast4g` | 412 × 915, mobile | 4× slower | 9 Mbit/s down, 60 ms round trip |
+| `slow4g` | 412 × 915, mobile | 4× slower | 1.6 Mbit/s down, 150 ms round trip |
+| `3g` | 412 × 915, mobile | 6× slower | 400 kbit/s down, 400 ms round trip |
+| `flaky` | 412 × 915, mobile | 4× slower | `slow4g`, plus up to 400 ms of extra delay on every response and a 2.5 s stall halfway through one larger response in four |
+
+The network figures are Chrome DevTools' own presets, so a number from here can be set beside one read off the DevTools Network panel. The stalls in `flaky` come from the benchmark's server and are seeded, so every page and every framework meets the same ones.
+
+## What the columns mean
+
+- **FCP**, first contentful paint: when anything first appears.
+- **LCP**, largest contentful paint: when the main content appears.
+- **Fonts in**: when the last web font finished loading. Until then text is in a fallback face and icons are blank.
+- **TBT**, total blocking time: how long, after first paint, the page could not respond to input because a task ran longer than 50 ms.
+- **CLS**, cumulative layout shift: how much visible content moved after it was first drawn. Under 0.1 is considered good.
+- **Script**, **Style+layout**: main-thread time the renderer spent on each during the load.
+- **Warm**: a second visit in the same browser profile, with everything in the HTTP cache.
+- **To next paint**: from a click to the frame that shows its result, the span Interaction to Next Paint measures. The browser reports it in 8 ms steps and reports nothing under 16 ms.
+
+## The framework comparison
+
+`compare/` holds the same screen built six ways: a top bar, a navigation drawer, three buttons, three cards, a form (two text fields, a select, a checkbox, a switch), tabs, a five-row table, a dialog and a toast.
+
+| Candidate | How it is set up |
+| --- | --- |
+| Wavefront | `design_language.css` and `design_language.js` as they ship. |
+| Wavefront, minified | The same two files run through the minifiers Vite uses. A preview of the planned minification step; nothing in the kit ships minified yet. |
+| Bootstrap | The minified stylesheet, the Bootstrap Icons font and the deferred bundle, as its documentation shows. |
+| Materialize | The minified stylesheet, the Material Icons font and the minified script with `AutoInit`, as its documentation shows. |
+| MUI + React | A Vite production build with path imports, Roboto from `@fontsource`, and icons from `@mui/icons-material`. Rendered in the browser. |
+| Vuetify + Vue | A Vite production build with `vite-plugin-vuetify` importing components on demand, Roboto from `@fontsource`, and the Material Design Icons font. Rendered in the browser. |
+
+Every candidate is served from the same origin with the same compression, and none is tuned beyond what its own getting-started guide does. To set them up:
+
+```sh
+cd tests/perf/compare
+npm install
+npm run build
+```
+
+`node_modules` and the built output are ignored by git.
+
+## Reading the numbers
+
+These are lab measurements. They are good for comparing one row with another and for catching a regression; they are not a prediction of what a particular visitor will see.
+
+- CPU slowdown is relative to the machine running the benchmark. Record the machine alongside the numbers; `results/*.json` does.
+- Only Chromium is measured. Firefox and Safari have different font, layout and script engines and need their own pass.
+- The server is on the same machine, over HTTP/1.1, without TLS. Connection set-up, which a real visitor pays once per origin, is not in these numbers. Every candidate here uses one origin, so it would add the same amount to each.
+- `coverage` loads a page and clicks nothing, so code that only runs on interaction counts as unused.

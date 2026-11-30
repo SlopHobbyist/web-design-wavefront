@@ -1,0 +1,208 @@
+/* A static file server for the benchmark.
+
+   It does the three things a plain file server does not, and that decide
+   what a load time means:
+
+   - compresses the way a real host would (gzip or brotli), because nobody
+     ships this kit uncompressed and the difference is a factor of four;
+   - sends cache headers, so a second visit can be measured as one;
+   - can misbehave on purpose, repeatably, to stand in for an unstable
+     connection. Chromium's own throttling shapes speed and latency well but
+     has no notion of a request that hangs for a while. */
+
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.map': 'application/json'
+};
+
+/* Already-compressed formats gain nothing from a second pass. */
+const COMPRESSIBLE = /^(text\/|application\/json|image\/svg)/;
+
+export function compress(buffer, encoding) {
+  if (encoding === 'gzip') return gzipSync(buffer, { level: 6 });
+  if (encoding === 'br') {
+    return brotliCompressSync(buffer, {
+      params: {
+        [constants.BROTLI_PARAM_QUALITY]: 11,
+        [constants.BROTLI_PARAM_SIZE_HINT]: buffer.length
+      }
+    });
+  }
+  return buffer;
+}
+
+/* Small, fast and seedable: the same seed misbehaves the same way every run,
+   so two candidates are compared against the same bad connection. */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* Wraps the kit's script so each behavior reports how long it took, without
+   editing the file on disk. Throws if the source has moved on and the hook
+   points are gone, rather than silently measuring nothing. */
+export function instrument(source, mode) {
+  const call = 'BEHAVIORS[name](root);';
+  if (source.split(call).length !== 2) {
+    throw new Error('instrument(): expected exactly one "BEHAVIORS[name](root);" in design_language.js');
+  }
+  /* The first behavior to read a layout property pays for the whole page's
+     first style and layout pass, and every one after it pays for whatever the
+     one before invalidated. "flush" settles layout before the clock starts,
+     so a behavior is charged only for its own work, and records what was
+     pending as a third figure. It changes the total, so the plain mode is
+     still what the totals are read from. */
+  const flush = mode === 'flush'
+    ? 'var __f0 = performance.now(); void document.documentElement.offsetHeight; '
+    : 'var __f0 = performance.now(); ';
+  const timed = flush +
+    'var __t0 = performance.now(); BEHAVIORS[name](root); ' +
+    '(window.__behaviorTimes = window.__behaviorTimes || []).push([name, performance.now() - __t0, __t0 - __f0]);';
+  return 'performance.mark("wf-script-start");\n' +
+    source.replace(call, timed) +
+    '\nperformance.mark("wf-script-end");\n';
+}
+
+export async function startServer({ root, compression = 'gzip', maxAge = 3600 } = {}) {
+  const base = resolve(root);
+  const cache = new Map();
+
+  const state = {
+    compression,
+    instrument: false,
+    /* An attribute to add to every page's <html>, to switch a kit feature
+       off for an A/B run without editing the pages. */
+    htmlAttribute: null,
+    /* { seed, jitterMs, stallChance, stallMs } or null. */
+    flaky: null,
+    random: null,
+    /* One entry per response, for byte accounting. */
+    log: []
+  };
+
+  function setFlaky(options) {
+    state.flaky = options || null;
+    state.random = options ? mulberry32(options.seed || 1) : null;
+  }
+
+  async function load(path, encoding, instrumented) {
+    const info = await stat(path);
+    if (!info.isFile()) throw Object.assign(new Error('Not a file'), { code: 'ENOENT' });
+    const attribute = path.endsWith('.html') ? state.htmlAttribute : null;
+    const key = `${path}|${encoding}|${instrumented}|${attribute}|${info.mtimeMs}`;
+    if (cache.has(key)) return cache.get(key);
+    let raw = await readFile(path);
+    if (instrumented) raw = Buffer.from(instrument(raw.toString('utf8'), instrumented));
+    if (attribute) {
+      const source = raw.toString('utf8');
+      if (!source.includes('<html ')) throw new Error(`${path}: no <html …> tag to put ${attribute} on`);
+      raw = Buffer.from(source.replace('<html ', `<html ${attribute} `));
+    }
+    const type = TYPES[extname(path).toLowerCase()] || 'application/octet-stream';
+    const shrink = encoding !== 'none' && COMPRESSIBLE.test(type) && raw.length > 256;
+    const entry = {
+      type,
+      rawBytes: raw.length,
+      body: shrink ? compress(raw, encoding) : raw,
+      encoding: shrink ? encoding : null
+    };
+    cache.set(key, entry);
+    return entry;
+  }
+
+  const server = createServer(async (request, response) => {
+    let pathname;
+    try {
+      pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    } catch {
+      response.writeHead(400).end();
+      return;
+    }
+    if (pathname.endsWith('/')) pathname += 'index.html';
+    const path = normalize(join(base, pathname));
+    if (path !== base && !path.startsWith(base + sep)) {
+      response.writeHead(403).end();
+      return;
+    }
+
+    const accepts = String(request.headers['accept-encoding'] || '');
+    const encoding = state.compression !== 'none' && accepts.includes(state.compression)
+      ? state.compression : 'none';
+    /* false, true, or 'flush'. */
+    const instrumented = pathname.endsWith('/design_language.js') ? state.instrument : false;
+
+    let entry;
+    try {
+      entry = await load(path, encoding, instrumented);
+    } catch {
+      response.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+      state.log.push({ path: pathname, status: 404, bytes: 0 });
+      return;
+    }
+
+    const headers = {
+      'content-type': entry.type,
+      'content-length': entry.body.length,
+      'cache-control': maxAge > 0 ? `public, max-age=${maxAge}` : 'no-store',
+      vary: 'accept-encoding'
+    };
+    if (entry.encoding) headers['content-encoding'] = entry.encoding;
+    state.log.push({
+      path: pathname, status: 200, bytes: entry.body.length,
+      rawBytes: entry.rawBytes, encoding: entry.encoding
+    });
+
+    const send = () => {
+      response.writeHead(200, headers);
+      const flaky = state.flaky;
+      if (flaky && state.random() < flaky.stallChance && entry.body.length > 2048) {
+        /* Half the body, a pause, then the rest: a connection that went away
+           mid-transfer and came back. */
+        const half = entry.body.length >> 1;
+        response.write(entry.body.subarray(0, half));
+        setTimeout(() => response.end(entry.body.subarray(half)), flaky.stallMs);
+      } else {
+        response.end(entry.body);
+      }
+    };
+
+    if (state.flaky && state.flaky.jitterMs) {
+      setTimeout(send, Math.round(state.random() * state.flaky.jitterMs));
+    } else {
+      send();
+    }
+  });
+
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  const { port } = server.address();
+
+  return {
+    origin: `http://127.0.0.1:${port}`,
+    state,
+    setFlaky,
+    close: () => new Promise((done) => { server.closeAllConnections?.(); server.close(done); })
+  };
+}

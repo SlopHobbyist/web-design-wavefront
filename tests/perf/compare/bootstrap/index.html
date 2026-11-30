@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Projects — Acme Console (Bootstrap)</title>
+<!-- The set-up Bootstrap's own documentation gives: the minified stylesheet,
+     the icon font, and the bundle (which includes Popper) deferred. Self-hosted
+     here so every candidate is fetched from the same origin. -->
+<link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+<script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary sticky-top">
+  <div class="container-fluid justify-content-start gap-2">
+    <button class="btn btn-link text-body" type="button" data-bs-toggle="offcanvas" data-bs-target="#app-drawer" aria-controls="app-drawer" aria-label="Open navigation">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <span class="navbar-brand me-auto">Acme Console</span>
+    <button class="btn btn-link text-body" type="button" aria-label="Settings"><i class="bi bi-gear fs-5"></i></button>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="app-drawer" aria-labelledby="app-drawer-title">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="app-drawer-title">Acme Console</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush">
+      <a class="list-group-item list-group-item-action active" href="#" aria-current="page"><i class="bi bi-house me-2"></i>Overview</a>
+      <a class="list-group-item list-group-item-action" href="#"><i class="bi bi-folder me-2"></i>Projects</a>
+      <a class="list-group-item list-group-item-action" href="#"><i class="bi bi-people me-2"></i>Team</a>
+      <a class="list-group-item list-group-item-action" href="#"><i class="bi bi-bar-chart me-2"></i>Reports</a>
+      <a class="list-group-item list-group-item-action" href="#"><i class="bi bi-credit-card me-2"></i>Billing</a>
+      <a class="list-group-item list-group-item-action" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="container py-5 d-flex flex-column gap-4">
+
+  <div>
+    <h1 class="h2">Projects</h1>
+    <p class="text-body-secondary">Everything your team is working on this quarter, with owners, status and budget in one place.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-primary" type="button"><i class="bi bi-plus-lg me-1"></i>New project</button>
+      <button class="btn btn-outline-primary" type="button">Import</button>
+      <button class="btn btn-link" type="button">Learn more</button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="rounded-circle bg-secondary-subtle d-inline-flex align-items-center justify-content-center" style="width:40px;height:40px"><i class="bi bi-rocket-takeoff"></i></span>
+            <div>
+              <h2 class="card-title h6 mb-0">Launch plan</h2>
+              <p class="card-subtitle text-body-secondary small mb-0">Due 14 March</p>
+            </div>
+          </div>
+          <p class="card-text">Checklist, owners and dates for the spring release, from the final design review through to the announcement.</p>
+          <button class="btn btn-link px-0" type="button">Open</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="rounded-circle bg-secondary-subtle d-inline-flex align-items-center justify-content-center" style="width:40px;height:40px"><i class="bi bi-graph-up"></i></span>
+            <div>
+              <h2 class="card-title h6 mb-0">Quarterly review</h2>
+              <p class="card-subtitle text-body-secondary small mb-0">Due 28 March</p>
+            </div>
+          </div>
+          <p class="card-text">Revenue, retention and support numbers for the quarter, with the commentary each team lead has added so far.</p>
+          <button class="btn btn-link px-0" type="button">Open</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="rounded-circle bg-secondary-subtle d-inline-flex align-items-center justify-content-center" style="width:40px;height:40px"><i class="bi bi-headset"></i></span>
+            <div>
+              <h2 class="card-title h6 mb-0">Support rota</h2>
+              <p class="card-subtitle text-body-secondary small mb-0">Updated yesterday</p>
+            </div>
+          </div>
+          <p class="card-text">Who is on call this month, the handover notes from last week, and the open escalations that still need an owner.</p>
+          <button class="btn btn-link px-0" type="button">Open</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body d-flex flex-column gap-3">
+      <h2 class="h5 mb-0">Invite a teammate</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="invite-name">Full name</label>
+          <input class="form-control" id="invite-name" type="text" placeholder="Ada Lovelace">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="invite-email">Email</label>
+          <input class="form-control" id="invite-email" type="email" placeholder="ada@example.com">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="invite-role">Role</label>
+          <select class="form-select" id="invite-role">
+            <option>Viewer</option>
+            <option>Editor</option>
+            <option>Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="invite-welcome" checked>
+          <label class="form-check-label" for="invite-welcome">Send a welcome email</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="invite-billing">
+          <label class="form-check-label" for="invite-billing">Allow billing access</label>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary" type="button" id="send-invite">Send invite</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-1" data-bs-toggle="tab" data-bs-target="#panel-1" type="button" role="tab" aria-controls="panel-1" aria-selected="true">Overview</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="tab-2" data-bs-toggle="tab" data-bs-target="#panel-2" type="button" role="tab" aria-controls="panel-2" aria-selected="false">Activity</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="tab-3" data-bs-toggle="tab" data-bs-target="#panel-3" type="button" role="tab" aria-controls="panel-3" aria-selected="false">Settings</button></li>
+    </ul>
+    <div class="tab-content pt-3">
+      <div class="tab-pane fade show active" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><p>Five projects are active this quarter. Two are ahead of schedule and one is waiting on a budget decision.</p></div>
+      <div class="tab-pane fade" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0"><p>Twelve updates were posted in the last seven days, most of them on the launch plan.</p></div>
+      <div class="tab-pane fade" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0"><p>Project defaults, notification rules and who is allowed to archive are managed here.</p></div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="text-end">Budget</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Launch plan</td><td>Ada Lovelace</td><td>On track</td><td class="text-end">$48,000</td></tr>
+        <tr><td>Quarterly review</td><td>Grace Hopper</td><td>On track</td><td class="text-end">$12,500</td></tr>
+        <tr><td>Support rota</td><td>Alan Turing</td><td>At risk</td><td class="text-end">$7,200</td></tr>
+        <tr><td>Website refresh</td><td>Katherine Johnson</td><td>Paused</td><td class="text-end">$31,000</td></tr>
+        <tr><td>Data migration</td><td>Edsger Dijkstra</td><td>Ahead</td><td class="text-end">$19,750</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <button class="btn btn-outline-primary" type="button" id="open-dialog" data-bs-toggle="modal" data-bs-target="#archive-dialog">Archive project</button>
+  </div>
+</main>
+
+<div class="modal fade" id="archive-dialog" tabindex="-1" aria-labelledby="archive-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="archive-title">Archive this project?</h2>
+      </div>
+      <div class="modal-body">Archived projects are hidden from the team and can be restored at any time from settings.</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-link" data-bs-dismiss="modal">Archive</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+  <div id="invite-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-body">Invitation sent</div>
+  </div>
+</div>
+
+<script>
+  /* Bootstrap's toast has no data attribute to show it, so this is the one
+     line of glue its documentation asks for. */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('send-invite').addEventListener('click', function () {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('invite-toast')).show();
+    });
+  });
+</script>
+
+</body>
+</html>

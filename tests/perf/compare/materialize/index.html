@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Projects — Acme Console (Materialize)</title>
+<!-- The set-up Materialize's documentation gives: the minified stylesheet,
+     the Material Icons font, and the minified script at the end of the body
+     followed by AutoInit.
+     The icon font is the same file the kit ships, declared the way Google
+     Fonts declares it, so both candidates pay the same price for icons. -->
+<style>
+  @font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('/assets/fonts/MaterialIcons.woff2') format('woff2');
+  }
+  .material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+<link rel="stylesheet" href="../node_modules/@materializecss/materialize/dist/css/materialize.min.css">
+</head>
+<body>
+
+<div class="navbar-fixed">
+  <nav class="nav navbar">
+    <div class="nav-wrapper">
+      <a href="#" data-target="app-drawer" class="sidenav-trigger show-on-large" aria-label="Open navigation" style="padding: 0 12px;"><i class="material-icons">menu</i></a>
+      <a href="#" class="brand-logo">Acme Console</a>
+      <ul class="right" style="margin-left: auto; padding-right: 12px;">
+        <li><a href="#" aria-label="Settings"><i class="material-icons">settings</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<ul id="app-drawer" class="sidenav">
+  <li><a class="subheader">Acme Console</a></li>
+  <li class="active"><a href="#"><i class="material-icons">home</i>Overview</a></li>
+  <li><a href="#"><i class="material-icons">folder</i>Projects</a></li>
+  <li><a href="#"><i class="material-icons">group</i>Team</a></li>
+  <li><a href="#"><i class="material-icons">bar_chart</i>Reports</a></li>
+  <li><a href="#"><i class="material-icons">credit_card</i>Billing</a></li>
+  <li><a href="#"><i class="material-icons">settings</i>Settings</a></li>
+</ul>
+
+<main id="main" class="container" style="padding-block: 96px 48px;">
+
+  <div class="section">
+    <h1 style="font-size: 2rem;">Projects</h1>
+    <p>Everything your team is working on this quarter, with owners, status and budget in one place.</p>
+    <p>
+      <button class="btn" type="button"><i class="material-icons left">add</i>New project</button>
+      <button class="btn outlined" type="button">Import</button>
+      <button class="btn text" type="button">Learn more</button>
+    </p>
+  </div>
+
+  <div class="row">
+    <div class="col s12 m4">
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title"><i class="material-icons left">rocket_launch</i>Launch plan</span>
+          <p class="grey-text">Due 14 March</p>
+          <p>Checklist, owners and dates for the spring release, from the final design review through to the announcement.</p>
+        </div>
+        <div class="card-action"><a href="#">Open</a></div>
+      </div>
+    </div>
+    <div class="col s12 m4">
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title"><i class="material-icons left">insights</i>Quarterly review</span>
+          <p class="grey-text">Due 28 March</p>
+          <p>Revenue, retention and support numbers for the quarter, with the commentary each team lead has added so far.</p>
+        </div>
+        <div class="card-action"><a href="#">Open</a></div>
+      </div>
+    </div>
+    <div class="col s12 m4">
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title"><i class="material-icons left">support_agent</i>Support rota</span>
+          <p class="grey-text">Updated yesterday</p>
+          <p>Who is on call this month, the handover notes from last week, and the open escalations that still need an owner.</p>
+        </div>
+        <div class="card-action"><a href="#">Open</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-content">
+      <span class="card-title">Invite a teammate</span>
+      <div class="row" style="gap: 1em; margin-block: 1em;">
+        <div class="s12 m4">
+          <fieldset class="form-field animated">
+            <legend>Full name</legend>
+            <input id="invite-name" type="text" placeholder="Full name">
+            <label for="invite-name">Full name</label>
+          </fieldset>
+        </div>
+        <div class="s12 m4">
+          <fieldset class="form-field animated">
+            <legend>Email</legend>
+            <input id="invite-email" type="email" placeholder="Email">
+            <label for="invite-email">Email</label>
+          </fieldset>
+        </div>
+        <div class="s12 m4">
+          <fieldset class="form-field">
+            <legend>Role</legend>
+            <select id="invite-role" class="no-autoinit">
+              <option>Viewer</option>
+              <option>Editor</option>
+              <option>Admin</option>
+            </select>
+          </fieldset>
+        </div>
+      </div>
+      <p>
+        <label>
+          <input type="checkbox" checked>
+          <span>Send a welcome email</span>
+        </label>
+      </p>
+      <div class="switch">
+        <label>
+          <input type="checkbox">
+          <span class="lever"></span>
+          Allow billing access
+        </label>
+      </div>
+      <p><button class="btn" type="button" id="send-invite">Send invite</button></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <ul class="tabs">
+      <li class="tab"><a class="active" href="#panel-1">Overview</a></li>
+      <li class="tab"><a href="#panel-2">Activity</a></li>
+      <li class="tab"><a href="#panel-3">Settings</a></li>
+    </ul>
+    <div id="panel-1"><p>Five projects are active this quarter. Two are ahead of schedule and one is waiting on a budget decision.</p></div>
+    <div id="panel-2"><p>Twelve updates were posted in the last seven days, most of them on the launch plan.</p></div>
+    <div id="panel-3"><p>Project defaults, notification rules and who is allowed to archive are managed here.</p></div>
+  </div>
+
+  <table class="highlight">
+    <thead>
+      <tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="right-align">Budget</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Launch plan</td><td>Ada Lovelace</td><td>On track</td><td class="right-align">$48,000</td></tr>
+      <tr><td>Quarterly review</td><td>Grace Hopper</td><td>On track</td><td class="right-align">$12,500</td></tr>
+      <tr><td>Support rota</td><td>Alan Turing</td><td>At risk</td><td class="right-align">$7,200</td></tr>
+      <tr><td>Website refresh</td><td>Katherine Johnson</td><td>Paused</td><td class="right-align">$31,000</td></tr>
+      <tr><td>Data migration</td><td>Edsger Dijkstra</td><td>Ahead</td><td class="right-align">$19,750</td></tr>
+    </tbody>
+  </table>
+
+  <p><button class="btn outlined" type="button" id="open-dialog">Archive project</button></p>
+</main>
+
+<dialog id="archive-dialog" class="modal" aria-labelledby="archive-title">
+  <div class="modal-header"><h2 id="archive-title" style="font-size: 1.5rem; margin: 0;">Archive this project?</h2></div>
+  <div class="modal-content">Archived projects are hidden from the team and can be restored at any time from settings.</div>
+  <div class="modal-footer">
+    <form method="dialog">
+      <button class="btn text" value="no">Cancel</button>
+      <button class="btn text" value="yes">Archive</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="../node_modules/@materializecss/materialize/dist/js/materialize.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    M.AutoInit();
+    document.getElementById('open-dialog').addEventListener('click', function () {
+      document.getElementById('archive-dialog').showModal();
+    });
+    document.getElementById('send-invite').addEventListener('click', function () {
+      new M.Toast({ text: 'Invitation sent' });
+    });
+  });
+</script>
+
+</body>
+</html>

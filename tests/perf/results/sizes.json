@@ -1,0 +1,62 @@
+{
+ "mode": "sizes",
+ "env": {
+  "date": "2026-11-30T17:00:36.003Z",
+  "browser": null,
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cores": 24,
+  "platform": "win32 10.0.26300",
+  "node": "v25.5.0",
+  "compression": "gzip"
+ },
+ "files": [
+  {
+   "file": "design_language.css",
+   "raw": 315531,
+   "gzip": 75170,
+   "br": 59890
+  },
+  {
+   "file": "design_language.js",
+   "raw": 311647,
+   "gzip": 81240,
+   "br": 66802
+  },
+  {
+   "file": "assets/fonts/Roboto.woff2",
+   "raw": 43136,
+   "gzip": 43136,
+   "br": 43136
+  },
+  {
+   "file": "assets/fonts/Sora.woff2",
+   "raw": 25284,
+   "gzip": 25284,
+   "br": 25284
+  },
+  {
+   "file": "assets/fonts/RobotoMono.woff2",
+   "raw": 32796,
+   "gzip": 32796,
+   "br": 32796
+  },
+  {
+   "file": "assets/fonts/MaterialIcons.woff2",
+   "raw": 128352,
+   "gzip": 128352,
+   "br": 128352
+  },
+  {
+   "file": "design_language.css (minified preview)",
+   "raw": 168539,
+   "gzip": 27454,
+   "br": 22668
+  },
+  {
+   "file": "design_language.js (minified preview)",
+   "raw": 112712,
+   "gzip": 32287,
+   "br": 27980
+  }
+ ]
+}
