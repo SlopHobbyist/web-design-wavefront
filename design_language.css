@@ -884,6 +884,14 @@ html {
   padding-inline-end: var(--scrollbar-size);
   overflow-y: scroll;
 }
+/* A modal surface locks document scrolling here, on the root, and never on
+   <body>. With the root already a scroll container, overflow on <body> no
+   longer propagates to the viewport: it makes <body> a scroll container of
+   its own, at scroll offset zero, and every sticky element inside it — the
+   top bar first — re-anchors to that and slides off the top of a page that
+   was scrolled down. Locked on the root, the viewport stays the scroller,
+   keeps its offset, and sticky keeps working. */
+html.is-scroll-locked { overflow: hidden; }
 
 /* Scrollbars ----------------------------------------------------------------
    Nothing native is painted, anywhere. Restyling the native bar can only ever

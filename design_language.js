@@ -452,8 +452,13 @@
        deliberate move elsewhere in the meantime is not undone. */
     var active = document.activeElement;
     var stranded = !active || active === document.body || container.contains(active);
+    /* preventScroll, because the page was locked while the surface was open,
+       so the opener is still exactly where it was when it was pressed. Left
+       to scroll, focusing an opener in the sticky top bar scrolled the page:
+       the bar sits inside the root's scroll-padding-top, which no amount of
+       scrolling gets a sticky element out of. */
     if (stranded && trap.restore && typeof trap.restore.focus === 'function') {
-      trap.restore.focus();
+      trap.restore.focus({ preventScroll: true });
     }
   }
 
@@ -1289,6 +1294,11 @@
        more, and that takes a beat longer to register than a bar you just
        caused by scrolling. Android holds its first showing for 1500ms. */
     var REST_FIRST = 1500;
+    /* Except in these. A navigation drawer is chrome the reader summoned, not
+       content arriving, and its bar coming up on open read as noise: nothing
+       had been scrolled, yet a bar appeared and then went away again. Its bar
+       still comes up on a scroll and when the pointer moves over it. */
+    var NO_FIRST_LOOK = '.drawer';
     /* How long a transition on a surface is followed frame by frame when no
        transitionend turns up to say it finished. See follow(). */
     var FOLLOW_FOR = 1000;
@@ -1505,7 +1515,14 @@
          custom property edit and nothing else. */
       controller.size = parseFloat(style.getPropertyValue('--scrollbar-size')) || 10;
       controller.minThumb = parseFloat(style.getPropertyValue('--scrollbar-min-thumb')) || 28;
-      controller.declared = declaredAxes(style);
+      /* A modal surface locks the page with overflow: hidden on the root.
+         That is a pause, not the page ceasing to scroll, so a re-measure
+         landing inside it (a resize with a drawer open) keeps what the page
+         declared before; otherwise the page's bar would stay gone after the
+         lock lifts, until the next resize. */
+      if (!(controller.page && document.documentElement.classList.contains('is-scroll-locked'))) {
+        controller.declared = declaredAxes(style);
+      }
 
       /* A viewport change is what moves a breakpoint, and so the authored
          padding. Drop the cache, hand the element its own padding back, and
@@ -1763,7 +1780,7 @@
         if (record.node.style.opacity !== opacity) record.node.style.opacity = opacity;
         clipTo(record.node, box, visible);
       });
-      if (appeared) wake(controller, REST_FIRST);
+      if (appeared && !controller.quietFirstLook) wake(controller, REST_FIRST);
     }
 
     function geometry(controller, record, live, box) {
@@ -2028,6 +2045,7 @@
         /* Resting state. See wake(). */
         awake: false,
         always: false,
+        quietFirstLook: !!(el.closest && el.closest(NO_FIRST_LOOK)),
         restTimer: 0,
         host: null,
         fade: undefined
@@ -2057,16 +2075,30 @@
       /* Arriving over a scroller wakes its bar once; staying there does not
          keep it up. The page is left out: the pointer is always over the
          page, so for its bar this would mean always. Its bar comes up on a
-         scroll, or when the pointer reaches the bar's own gutter. */
+         scroll, or when the pointer reaches the bar's own gutter.
+
+         Only the pointer moving counts as arriving. When a surface slides in
+         under a pointer that is standing still -- a drawer opening beneath
+         the button that opened it -- the browser fires pointerover at the
+         same coordinates as the last real event, and that is the scroller
+         arriving, not the pointer. Those still update what is hovered, so
+         the first real move inside the drawer does not count as arriving
+         either; they just do not wake anything. */
+      var lastX = NaN, lastY = NaN;
+      on(document, 'pointermove', function (event) {
+        lastX = event.clientX; lastY = event.clientY;
+      }, { capture: true, passive: true });
       on(document, 'pointerover', function (event) {
         if (event.pointerType === 'touch') return;
+        var moved = event.clientX !== lastX || event.clientY !== lastY;
+        lastX = event.clientX; lastY = event.clientY;
         var target = event.target;
         if (target.closest && target.closest('.scrollbar')) return;
         var found = controllerFor(target);
         if (found && found.page) found = null;
         if (found === hovered) return;
         hovered = found;
-        if (found) wake(found);
+        if (found && moved) wake(found);
       }, { passive: true });
       on(document, 'pointerout', function (event) {
         if (!event.relatedTarget) hovered = null;
@@ -6015,7 +6047,7 @@
           filter();
           /* The palette brings its own backdrop, so the shared scrim is not
              used; the page behind it is made inert by the focus trap. */
-          document.body.style.overflow = 'hidden';
+          lockPageScroll();
           trapFocus(panel);
           input.focus();
         }
@@ -6023,7 +6055,7 @@
         function close() {
           if (scrim.dataset.open !== 'true') return;
           scrim.dataset.open = 'false';
-          document.body.style.overflow = '';
+          unlockPageScroll();
           releaseFocus(panel);
         }
 
@@ -6206,13 +6238,13 @@
           fillThumbs();
           show(index);
           box.dataset.open = 'true';
-          document.body.style.overflow = 'hidden';
+          lockPageScroll();
           trapFocus(box);
         }
 
         function close() {
           box.dataset.open = 'false';
-          document.body.style.overflow = '';
+          unlockPageScroll();
           releaseFocus(box);
           /* Back to the thumbnail, not the top of the page: a gallery of
              forty is forty presses from the top. */
@@ -6845,15 +6877,25 @@
     return scrim;
   }
 
+  /* Document scrolling is locked on the root, not on <body>: see
+     html.is-scroll-locked in the stylesheet for why <body> breaks sticky. */
+  function lockPageScroll() {
+    document.documentElement.classList.add('is-scroll-locked');
+  }
+
+  function unlockPageScroll() {
+    document.documentElement.classList.remove('is-scroll-locked');
+  }
+
   function showScrim(onHide) {
     scrimCallback = onHide || null;
     scrimElement().dataset.open = 'true';
-    document.body.style.overflow = 'hidden';
+    lockPageScroll();
   }
 
   function hideScrim() {
     scrimElement().dataset.open = 'false';
-    document.body.style.overflow = '';
+    unlockPageScroll();
     if (scrimCallback) { var fn = scrimCallback; scrimCallback = null; fn(); }
   }
 
