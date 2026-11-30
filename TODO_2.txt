@@ -1,0 +1,2 @@
+- Fix scroll bars. Linger after elements close, on screen all of the time, ends aren't circles
+- Better colors for light mode, ugly
