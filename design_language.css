@@ -208,7 +208,16 @@
   --color-surface:          var(--step-1);
   --color-surface-sunken:   var(--step-2);
   --color-surface-hover:    var(--step-3);
-  --color-surface-raised:   var(--step-2);
+  --color-surface-raised:   var(--raise-1);
+
+  /* The rung a FLOATING plane takes — a menu, a dialog, a popover — at each
+     depth of the relative ladder below. Here they simply climb with the
+     steps; they are separate names so the light block can pin every one of
+     them to white, where a floating plane is lifted by its shadow and not
+     by its fill. */
+  --raise-1: var(--step-2);
+  --raise-2: var(--step-3);
+  --raise-3: var(--step-4);
 
   /* Foreground ------------------------------------------------------------ */
   /* Solid values, not alphas: a translucent foreground picks up whichever of
@@ -449,34 +458,32 @@
 }
 
 /* ======================================================= 02 Tokens — light */
-/* Derived from the dark block rather than invented beside it. Every
-   relationship is preserved and only the direction flips: the card is still a
-   step away from the page, the field is still a step away from the card,
-   focus is still a step further, hairlines are still rare.
+/* Derived from the dark block rather than invented beside it. The page is
+   pure white and every relationship is kept: the card is still a step back
+   from the page, the field is still a step back from the card, hover is
+   still a step further, hairlines are still rare.
 
-   Two things genuinely change rather than invert. The accent drops two
-   rungs, because #2196F3 on white is 3.1:1 and fails as text. And the status
+   Three things genuinely change rather than invert. The accent drops two
+   rungs, because #2196F3 on white is 3.1:1 and fails as text. The status
    hues darken, for the same reason — #E57373 and #81C784 are dark-theme tints
-   and are unreadable on a pale wash of themselves.
+   and are unreadable on a pale wash of themselves. And floating planes stop
+   climbing the ladder and go white, since on a light ground the shadow is
+   what lifts them, not the fill.
 
    The light accent is ONE blue in three weights, the same split the dark
    block makes: #1E88E5 is the identity (a switch, a focus ring, the hover of
    a filled button), #1976D2 is the ground white text sits on (4.6:1), and
-   #155FB5 is accent text (4.8:1 even on the top rung). An earlier version
-   used a desaturated navy for the ground and a brighter blue for the
-   identity, and the filled button and the switch beside it read as two
-   different brands.
+   #155FB5 is accent text (4.8:1 even on the top rung).
 
-   The fills are deliberately light. The ladder only has to be told apart
-   from itself; the previous steps (#E1E5E9, #D3D9DE) were dark enough that
-   a field, a settings list or a hero block read as a slab of dirty gray
-   rather than as a plane one step back from the card. */
+   The block is written twice — once for an explicit choice, once for the OS
+   preference — because a selector cannot reach into a media query. Edit
+   both together. */
 :root[data-theme="light"],
 :root[data-theme="light"] ::backdrop {
   --color-primary:          #1e88e5;
   --color-primary-hover:    #1565c0;
   --color-primary-strong:   #1565c0;
-  --color-primary-soft:     #e3f0fd;
+  --color-primary-soft:     #e3effc;
   --color-primary-ground:   #1976d2;
   --color-primary-text:     #155fb5;
   --color-on-primary:       #ffffff;
@@ -486,7 +493,9 @@
   /* Lighter, like every other filled hover — the -strong step goes the other
      way and is kept for text, where a light theme needs the darker value. */
   --color-secondary-hover:  #697480;
-  --color-secondary-soft:   #eceff2;
+  /* Level with step 3, as the dark value is, so a tonal secondary button
+     still stands clear of a gray card instead of melting into it. */
+  --color-secondary-soft:   #e4e7eb;
   --color-on-secondary:     #ffffff;
 
   /* A light theme's foreground fill is near-black, which a shade cannot
@@ -497,62 +506,73 @@
 
   --color-danger:       #bd2424;
   --color-on-danger:    #ffffff;
-  --color-danger-soft:  #fdeaea;
+  --color-danger-soft:  #fce8e8;
   --color-danger-hover: #d93434;
   --color-warning:      #985c00;
   --color-on-warning:   #ffffff;
-  --color-warning-soft: #fdf2e0;
+  --color-warning-soft: #fcf0dc;
   --color-on-warning-soft: #8a5200;
   --color-warning-hover: #b87000;
   --color-success:      #256a29;
   --color-on-success:   #ffffff;
-  --color-success-soft: #e7f3e8;
+  --color-success-soft: #e5f2e6;
   --color-success-hover: #2f8534;
   --color-info:         #155fb5;
   --color-on-info:      #ffffff;
-  --color-info-soft:    #e3f0fd;
+  --color-info-soft:    #e3effc;
 
-  /* The same ladder, reflected. White is the card; the page is the gray it
-     sits on; a field steps back off the card; focus steps back once more.
+  /* The ladder, mirrored. The page is pure white and is the near plane,
+     exactly as it is in the dark block; a card is one step BACK from it,
+     which on a white ground means one step grayer, and each rung after that
+     steps back again. Dark climbs in lightness from the card, light descends
+     in it, and the distance between rungs is what is kept.
 
-     The page sits BETWEEN the first two rungs, the way it does in the dark
-     block (#181A1B < #1E2021 < #232628), not level with the second. With the
-     page and step 2 one shade apart, a sunken stage or a field placed
-     straight on the page painted the page's own color and was not there. */
-  --color-background:       #edf0f3;
+     This replaces white cards on a gray page, which was the dark theme
+     turned inside out rather than reflected: it put the page behind the
+     card, flattened every hero band and settings list into a white slab,
+     and left the whole kit sitting on a dirty gray ground. */
+  --color-background:       #ffffff;
 
-  --step-1: #ffffff;
-  --step-2: #f5f7f9;
-  --step-3: #e9ecf0;
-  --step-4: #dfe3e8;
+  --step-1: #f4f5f7;
+  --step-2: #eceef1;
+  --step-3: #e3e6ea;
+  --step-4: #d9dde2;
 
   --color-surface:          var(--step-1);
   --color-surface-sunken:   var(--step-2);
   --color-surface-hover:    var(--step-3);
-  --color-surface-raised:   var(--step-1);
+  --color-surface-raised:   var(--raise-1);
+
+  /* Floating planes do not join the descent. A menu, a dialog or a popover
+     is IN FRONT of whatever opened it, and on a light ground in front means
+     white — the shadow carries the lift. A gray menu opened from a gray card
+     reads as a hole in the card rather than as something above it. */
+  --raise-1: #ffffff;
+  --raise-2: #ffffff;
+  --raise-3: #ffffff;
 
   --color-on-background:    #1a1d1f;
   --color-on-surface:       #1a1d1f;
   --color-on-surface-muted: #474d52;
   /* Darkened from the straight inversion for the same reason as its dark
      counterpart: it has to clear 4.5:1 on the top rung, not only on white. */
-  --color-on-surface-faint: #575f66;
+  --color-on-surface-faint: #555c63;
 
-  --color-divider:       #e3e6ea;
-  --color-border:        #e3e6ea;
-  --color-border-strong: #d0d5db;
-  --color-border-loud:   #aab2ba;
+  --color-divider:       #e1e4e8;
+  --color-border:        #e1e4e8;
+  --color-border-strong: #cfd4da;
+  --color-border-loud:   #a8b0b8;
   --color-scrim:         rgba(16, 24, 32, .45);
 
   --rgb-on-surface: 26, 29, 31;
   --rgb-primary:    30, 136, 229;
-  --rgb-surface:    255, 255, 255;
+  --rgb-surface:    244, 245, 247;
 
   /* A dark overlay on a light ground reads far stronger than a light overlay
      on a dark one at the same alpha, so these are roughly halved. */
-  --state-hover:    .045;
+  --state-hover:    .05;
   --state-focus:    .09;
-  --state-pressed:  .085;
+  --state-pressed:  .09;
   /* A shade on a light ground reads far stronger than on a dark one, and
      hover is already darkening here, so press only has to go further. */
   --state-press-shade:  .16;
@@ -562,18 +582,37 @@
      has to be findable, the way every platform's light scrollbar is.
      Hover darkens here, where on the dark theme it lightens. Both directions
      mean the same thing — more contrast against the ground under it. */
-  --scrollbar-thumb:       #b4bcc4;
-  --scrollbar-thumb-hover: #8c959e;
+  --scrollbar-thumb:       #c3c9cf;
+  --scrollbar-thumb-hover: #959ea7;
+
+  /* The inverse plane: the two surfaces that are SPOKEN to the person rather
+     than laid out for them — a toast and a tooltip. On white, a pale gray
+     note with a faint shadow is the weakest thing on screen, which is the
+     opposite of what a message that vanishes on its own needs. So they flip
+     to the dark theme's values, and the hues inside them flip with it. The
+     dark block leaves these unset: there the ladder already puts both a
+     step forward of the page, and the fallbacks keep that behavior. */
+  --inverse-surface:          #2b2f31;
+  --inverse-on-surface:       #eceef0;
+  --inverse-on-surface-muted: #b8bcc0;
+  --inverse-rgb-on-surface:   236, 238, 240;
+  --inverse-primary-text:     #7cc0f8;
+  --inverse-success:          #81c784;
+  --inverse-danger:           #ef8a8a;
+  --inverse-warning:          #ffb74d;
+  --inverse-state-hover:      .10;
 
   /* Shadows have to be re-stated, not inherited: the dark values are 35–60%
-     black, which on a white card reads as soot rather than as elevation. */
-  --shadow-1:  0 1px 2px rgba(16,24,32,.08), 0 2px 8px rgba(16,24,32,.06);
+     black, which on a white card reads as soot rather than as elevation.
+     With floating planes now white on white, the shadow is the ONLY edge a
+     menu has, so each carries a faint 1px ring to keep the corner crisp. */
+  --shadow-1:  0 0 0 1px rgba(16,24,32,.06), 0 1px 2px rgba(16,24,32,.08), 0 2px 8px rgba(16,24,32,.06);
   --shadow-2:  var(--shadow-1);
   --shadow-3:  var(--shadow-1);
-  --shadow-4:  0 2px 8px rgba(16,24,32,.10), 0 4px 16px rgba(16,24,32,.08);
+  --shadow-4:  0 0 0 1px rgba(16,24,32,.06), 0 2px 8px rgba(16,24,32,.10), 0 6px 20px rgba(16,24,32,.08);
   --shadow-6:  var(--shadow-4);
   --shadow-8:  var(--shadow-4);
-  --shadow-12: 0 4px 16px rgba(16,24,32,.12), 0 12px 36px rgba(16,24,32,.12);
+  --shadow-12: 0 0 0 1px rgba(16,24,32,.05), 0 4px 16px rgba(16,24,32,.12), 0 12px 36px rgba(16,24,32,.14);
   --shadow-16: var(--shadow-12);
   --shadow-24: var(--shadow-12);
 
@@ -581,77 +620,147 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root:not([data-theme="dark"]),
+  :root:not([data-theme="dark"]) ::backdrop {
     --color-primary:          #1e88e5;
     --color-primary-hover:    #1565c0;
     --color-primary-strong:   #1565c0;
-    --color-primary-soft:     #e3f0fd;
+    --color-primary-soft:     #e3effc;
     --color-primary-ground:   #1976d2;
     --color-primary-text:     #155fb5;
     --color-on-primary:       #ffffff;
+
     --color-secondary:        #535c65;
     --color-secondary-strong: #32373d;
+    /* Lighter, like every other filled hover — the -strong step goes the other
+       way and is kept for text, where a light theme needs the darker value. */
     --color-secondary-hover:  #697480;
-    --color-secondary-soft:   #eceff2;
+    /* Level with step 3, as the dark value is, so a tonal secondary button
+       still stands clear of a gray card instead of melting into it. */
+    --color-secondary-soft:   #e4e7eb;
     --color-on-secondary:     #ffffff;
+
+    /* A light theme's foreground fill is near-black, which a shade cannot
+       darken any further in a way the eye picks up. Its hover therefore lifts
+       and its press bottoms out at true black, so the three steps stay
+       distinct in the one place the shared shade cannot do the work. */
     --color-neutral-hover:    #363c42;
+
     --color-danger:       #bd2424;
     --color-on-danger:    #ffffff;
-    --color-danger-soft:  #fdeaea;
+    --color-danger-soft:  #fce8e8;
     --color-danger-hover: #d93434;
     --color-warning:      #985c00;
     --color-on-warning:   #ffffff;
-    --color-warning-soft: #fdf2e0;
+    --color-warning-soft: #fcf0dc;
     --color-on-warning-soft: #8a5200;
     --color-warning-hover: #b87000;
     --color-success:      #256a29;
     --color-on-success:   #ffffff;
-    --color-success-soft: #e7f3e8;
+    --color-success-soft: #e5f2e6;
     --color-success-hover: #2f8534;
     --color-info:         #155fb5;
     --color-on-info:      #ffffff;
-    --color-info-soft:    #e3f0fd;
-    --color-background:       #edf0f3;
-    --step-1: #ffffff;
-    --step-2: #f5f7f9;
-    --step-3: #e9ecf0;
-    --step-4: #dfe3e8;
+    --color-info-soft:    #e3effc;
+
+    /* The ladder, mirrored. The page is pure white and is the near plane,
+       exactly as it is in the dark block; a card is one step BACK from it,
+       which on a white ground means one step grayer, and each rung after that
+       steps back again. Dark climbs in lightness from the card, light descends
+       in it, and the distance between rungs is what is kept.
+
+       This replaces white cards on a gray page, which was the dark theme
+       turned inside out rather than reflected: it put the page behind the
+       card, flattened every hero band and settings list into a white slab,
+       and left the whole kit sitting on a dirty gray ground. */
+    --color-background:       #ffffff;
+
+    --step-1: #f4f5f7;
+    --step-2: #eceef1;
+    --step-3: #e3e6ea;
+    --step-4: #d9dde2;
+
     --color-surface:          var(--step-1);
     --color-surface-sunken:   var(--step-2);
     --color-surface-hover:    var(--step-3);
-    --color-surface-raised:   var(--step-1);
+    --color-surface-raised:   var(--raise-1);
+
+    /* Floating planes do not join the descent. A menu, a dialog or a popover
+       is IN FRONT of whatever opened it, and on a light ground in front means
+       white — the shadow carries the lift. A gray menu opened from a gray card
+       reads as a hole in the card rather than as something above it. */
+    --raise-1: #ffffff;
+    --raise-2: #ffffff;
+    --raise-3: #ffffff;
+
     --color-on-background:    #1a1d1f;
     --color-on-surface:       #1a1d1f;
     --color-on-surface-muted: #474d52;
-    --color-on-surface-faint: #575f66;
-    --color-divider:       #e3e6ea;
-    --color-border:        #e3e6ea;
-    --color-border-strong: #d0d5db;
-    --color-border-loud:   #aab2ba;
+    /* Darkened from the straight inversion for the same reason as its dark
+       counterpart: it has to clear 4.5:1 on the top rung, not only on white. */
+    --color-on-surface-faint: #555c63;
+
+    --color-divider:       #e1e4e8;
+    --color-border:        #e1e4e8;
+    --color-border-strong: #cfd4da;
+    --color-border-loud:   #a8b0b8;
     --color-scrim:         rgba(16, 24, 32, .45);
+
     --rgb-on-surface: 26, 29, 31;
     --rgb-primary:    30, 136, 229;
-    --rgb-surface:    255, 255, 255;
-    --state-hover:    .045;
+    --rgb-surface:    244, 245, 247;
+
+    /* A dark overlay on a light ground reads far stronger than a light overlay
+       on a dark one at the same alpha, so these are roughly halved. */
+    --state-hover:    .05;
     --state-focus:    .09;
-    --state-pressed:  .085;
+    --state-pressed:  .09;
+    /* A shade on a light ground reads far stronger than on a dark one, and
+       hover is already darkening here, so press only has to go further. */
     --state-press-shade:  .16;
     --state-selected: .09;
-    --scrollbar-thumb:       #b4bcc4;
-    --scrollbar-thumb-hover: #8c959e;
-    --shadow-1:  0 1px 2px rgba(16,24,32,.08), 0 2px 8px rgba(16,24,32,.06);
+
+    /* The dark theme's thumb is a slab on white. A light theme's thumb only
+       has to be findable, the way every platform's light scrollbar is.
+       Hover darkens here, where on the dark theme it lightens. Both directions
+       mean the same thing — more contrast against the ground under it. */
+    --scrollbar-thumb:       #c3c9cf;
+    --scrollbar-thumb-hover: #959ea7;
+
+    /* The inverse plane: the two surfaces that are SPOKEN to the person rather
+       than laid out for them — a toast and a tooltip. On white, a pale gray
+       note with a faint shadow is the weakest thing on screen, which is the
+       opposite of what a message that vanishes on its own needs. So they flip
+       to the dark theme's values, and the hues inside them flip with it. The
+       dark block leaves these unset: there the ladder already puts both a
+       step forward of the page, and the fallbacks keep that behavior. */
+    --inverse-surface:          #2b2f31;
+    --inverse-on-surface:       #eceef0;
+    --inverse-on-surface-muted: #b8bcc0;
+    --inverse-rgb-on-surface:   236, 238, 240;
+    --inverse-primary-text:     #7cc0f8;
+    --inverse-success:          #81c784;
+    --inverse-danger:           #ef8a8a;
+    --inverse-warning:          #ffb74d;
+    --inverse-state-hover:      .10;
+
+    /* Shadows have to be re-stated, not inherited: the dark values are 35–60%
+       black, which on a white card reads as soot rather than as elevation.
+       With floating planes now white on white, the shadow is the ONLY edge a
+       menu has, so each carries a faint 1px ring to keep the corner crisp. */
+    --shadow-1:  0 0 0 1px rgba(16,24,32,.06), 0 1px 2px rgba(16,24,32,.08), 0 2px 8px rgba(16,24,32,.06);
     --shadow-2:  var(--shadow-1);
     --shadow-3:  var(--shadow-1);
-    --shadow-4:  0 2px 8px rgba(16,24,32,.10), 0 4px 16px rgba(16,24,32,.08);
+    --shadow-4:  0 0 0 1px rgba(16,24,32,.06), 0 2px 8px rgba(16,24,32,.10), 0 6px 20px rgba(16,24,32,.08);
     --shadow-6:  var(--shadow-4);
     --shadow-8:  var(--shadow-4);
-    --shadow-12: 0 4px 16px rgba(16,24,32,.12), 0 12px 36px rgba(16,24,32,.12);
+    --shadow-12: 0 0 0 1px rgba(16,24,32,.05), 0 4px 16px rgba(16,24,32,.12), 0 12px 36px rgba(16,24,32,.14);
     --shadow-16: var(--shadow-12);
     --shadow-24: var(--shadow-12);
+
     color-scheme: light;
   }
 }
-
 
 /* --- The relative ladder ---------------------------------------------- */
 /* A language that separates planes by fill has one failure mode, and it is
@@ -701,7 +810,7 @@
   --color-surface:        var(--step-2);
   --color-surface-sunken: var(--step-3);
   --color-surface-hover:  var(--step-4);
-  --color-surface-raised: var(--step-3);
+  --color-surface-raised: var(--raise-2);
 }
 
 /* Two exceptions, both for the same reason: these are painted in a rung ABOVE
@@ -739,7 +848,7 @@
   --color-surface:        var(--step-3);
   --color-surface-sunken: var(--step-4);
   --color-surface-hover:  var(--step-4);
-  --color-surface-raised: var(--step-4);
+  --color-surface-raised: var(--raise-3);
 }
 
 /* And one the other way: a stage standing in for the page has spent nothing,
@@ -748,7 +857,7 @@
   --color-surface:        var(--step-1);
   --color-surface-sunken: var(--step-2);
   --color-surface-hover:  var(--step-3);
-  --color-surface-raised: var(--step-2);
+  --color-surface-raised: var(--raise-1);
 }
 
 /* ===================================================== 03 Reset and base */
@@ -3573,11 +3682,12 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   gap: var(--space-4);
   min-height: var(--size-control);
   padding: var(--space-3) var(--space-4);
-  /* The brightest step of the ladder rather than a hard-coded charcoal, so
-     the toast belongs to the theme it appears in instead of being the one
-     element that stays dark when the page goes light. */
-  background: var(--color-surface-hover);
-  color: var(--color-on-surface);
+  /* The brightest step of the ladder in dark. In light it is the inverse
+     plane instead (see --inverse-surface in 02): a pale toast on a white
+     page is the quietest thing on screen, and a message that dismisses
+     itself cannot afford to be missed. */
+  background: var(--inverse-surface, var(--color-surface-hover));
+  color: var(--inverse-on-surface, var(--color-on-surface));
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-4);
   font-size: var(--type-body-2-size);
@@ -3590,7 +3700,7 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   flex: none;
   background: none;
   border: 0;
-  color: var(--color-primary-text);
+  color: var(--inverse-primary-text, var(--color-primary-text));
   font-size: var(--type-label-size);
   font-weight: var(--type-label-weight);
   letter-spacing: var(--type-label-track);
@@ -3599,14 +3709,14 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
 }
-.toast-action:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); }
+.toast-action:hover { background: rgba(var(--inverse-rgb-on-surface, var(--rgb-on-surface)), var(--inverse-state-hover, var(--state-hover))); }
 /* Status is carried by the TEXT, not by repainting the whole toast. A solid
    red bar sliding in from the corner is louder than almost anything it could
    be announcing, and it leaves the message set in white on a color that was
    chosen to be a fill rather than a ground. */
-.toast-success .toast-message { color: var(--color-success); }
-.toast-danger  .toast-message { color: var(--color-danger); }
-.toast-warning .toast-message { color: var(--color-on-warning-soft); }
+.toast-success .toast-message { color: var(--inverse-success, var(--color-success)); }
+.toast-danger  .toast-message { color: var(--inverse-danger, var(--color-danger)); }
+.toast-warning .toast-message { color: var(--inverse-warning, var(--color-on-warning-soft)); }
 @keyframes toast-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(16px); } }
 
@@ -3618,8 +3728,9 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   left: 50%;
   transform: translateX(-50%) translateY(2px);
   padding: var(--space-1) var(--space-2);
-  background: var(--color-surface-hover);
-  color: var(--color-on-surface);
+  /* Inverse in light, for the same reason as the toast. */
+  background: var(--inverse-surface, var(--color-surface-hover));
+  color: var(--inverse-on-surface, var(--color-on-surface));
   box-shadow: var(--shadow-1);
   border-radius: var(--radius-xs);
   font-size: var(--type-caption-size);
