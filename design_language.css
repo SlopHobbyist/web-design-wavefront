@@ -24,7 +24,7 @@
      02  Tokens — light
      03  Reset and base
      04  Typography
-     05  Layout: container, grid, stack, utilities
+     05  Layout: container, grid, stack
      06  Surfaces: card, panel, sheet, divider, elevation
      07  Buttons and button groups
      08  Fields and inputs
@@ -41,6 +41,7 @@
      19  Showcase chrome (the demo pages themselves)
      20  Print, reduced motion, forced colors
      21  Right-to-left
+     99  Spacing utilities (last, so they win ties)
    ========================================================================= */
 
 /* --- Self-hosted faces ---------------------------------------------------- */
@@ -856,11 +857,12 @@ html {
   inset: var(--scrollbar-inset);
   border-radius: var(--radius-pill);
   background-color: var(--scrollbar-thumb);
-  /* Resting: see .is-awake below. The fade out is slower than the fade in,
-     so a bar that comes up reads as an answer and one that goes reads as
-     nothing in particular. */
+  /* Resting: see .is-awake below. Going away is a short fade, the way a
+     native overlay bar goes: Chromium's take 100-200ms, Android's 250ms.
+     The 320ms this used to spend made a bar that had already outstayed the
+     scroll take a further third of a second to leave. */
   opacity: 0;
-  transition: opacity var(--duration-slower) var(--ease-standard),
+  transition: opacity var(--duration-base) var(--ease-standard),
               background-color var(--duration-fast) var(--ease-standard);
 }
 
@@ -873,11 +875,14 @@ html {
 
    data-scrollbar="visible" on a scroller, or on anything above it up to
    <html>, keeps its bar up permanently. */
+/* Coming up is immediate, with no fade at all. A bar is the answer to "you
+   scrolled", and every platform bar appears on the same frame as the scroll
+   that called it; one that eases in lags the content it is reporting on. */
 .scrollbar.is-awake > .scrollbar-thumb::before,
 .scrollbar:hover > .scrollbar-thumb::before,
 .scrollbar.is-dragging > .scrollbar-thumb::before {
   opacity: 1;
-  transition-duration: var(--duration-instant), var(--duration-fast);
+  transition-duration: 0s, var(--duration-fast);
 }
 
 .scrollbar:hover > .scrollbar-thumb::before { background-color: var(--scrollbar-thumb-hover); }
@@ -1167,8 +1172,10 @@ hr {
 }
 
 .stack       { display: flex; flex-direction: column; gap: var(--space-4); }
-.stack-sm    { gap: var(--space-2); }
-.stack-lg    { gap: var(--space-6); }
+/* The size modifiers carry the flex column themselves, so one used without
+   .stack still stacks instead of silently dropping its gap on a block box. */
+.stack-sm    { display: flex; flex-direction: column; gap: var(--space-2); }
+.stack-lg    { display: flex; flex-direction: column; gap: var(--space-6); }
 .row         { display: flex; flex-direction: row; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 .row-nowrap  { flex-wrap: nowrap; }
 .row-tight   { gap: var(--space-2); }
@@ -1237,19 +1244,7 @@ hr {
 .ratio-photo  { --ratio: 75%; }
 .ratio-wide   { --ratio: 42.85%; }
 
-/* Spacing utilities, generated against the same scale as the tokens. */
-.m-0 { margin: 0; }        .p-0 { padding: 0; }
-.mt-1 { margin-top: var(--space-1); } .mt-2 { margin-top: var(--space-2); }
-.mt-3 { margin-top: var(--space-3); } .mt-4 { margin-top: var(--space-4); }
-.mt-5 { margin-top: var(--space-5); } .mt-6 { margin-top: var(--space-6); }
-.mt-8 { margin-top: var(--space-8); }
-.mb-1 { margin-bottom: var(--space-1); } .mb-2 { margin-bottom: var(--space-2); }
-.mb-3 { margin-bottom: var(--space-3); } .mb-4 { margin-bottom: var(--space-4); }
-.mb-5 { margin-bottom: var(--space-5); } .mb-6 { margin-bottom: var(--space-6); }
-.mb-8 { margin-bottom: var(--space-8); }
-.p-2 { padding: var(--space-2); } .p-3 { padding: var(--space-3); }
-.p-4 { padding: var(--space-4); } .p-5 { padding: var(--space-5); }
-.p-6 { padding: var(--space-6); }
+/* Spacing utilities live at the end of the file: see 99 Utilities. */
 
 @media (max-width: 1024px) {
   .col-1, .col-2, .col-3, .col-4 { grid-column: span 6; }
@@ -1887,6 +1882,13 @@ hr {
 .button-float:active { background: var(--color-primary-ground); }
 .button-float:hover:not(:active)::before { opacity: 0; }
 .button-float .icon { font-size: var(--size-icon); }
+/* The shadow is earned by floating over scrolling content, so a float that
+   is set INTO a surface — docked at the head of a rail, or the play button
+   in a player's own control row — has nothing under it to cast onto and
+   goes without. Same disc, same fill, same press; only the lift is gone.
+   A rail is always docked, so a float inside one takes this by default. */
+.button-float-flat,
+.rail .button-float { box-shadow: none; }
 .button-float-sm { width: 40px; height: 40px; }
 .button-float-lg { width: 96px; height: 96px; }
 .button-float-lg .icon { font-size: var(--size-icon-lg); }
@@ -2280,7 +2282,15 @@ hr {
   background-size: 22px;
   cursor: pointer;
 }
-.select option { background: var(--color-surface-sunken); color: var(--color-on-surface); }
+/* The open list is painted in the fill the select has while it is open —
+   the focused one — so the options take that same fill rather than one of
+   their own. Given a different color (they used to be the resting fill), the
+   browser draws each option as its own rounded tile on the popup's ground;
+   matched, the rows run together and only the popup's outer corners are
+   rounded. Named outright rather than `inherit`: an option in a closed
+   select is not styled until the popup opens, so inheriting would follow
+   whatever the select happened to be at that instant. */
+.select option { background-color: var(--color-surface-hover); color: var(--color-on-surface); }
 .select-multiple { padding-right: var(--space-4); background-image: none; min-height: 140px; }
 
 /* Search field — a filled box with room for a leading glyph. Not a pill: the
@@ -3043,12 +3053,18 @@ hr {
 /* The active glyph sits in a tinted plate, not a pill: 6px is the radius
    every other active-state block in the language uses. */
 .rail-item.is-active { color: var(--color-primary-text); }
-.rail-item.is-active .icon {
-  background: var(--color-primary-soft);
-  border-radius: var(--radius-sm);
+/* Every glyph in the rail sits in the same plate box, tinted only when
+   active, so moving the selection does not move anything else. The plate
+   is content-box on purpose: .icon is a fixed 1em square that clips its
+   overflow, and padding taken out of that square crushed the glyph and
+   sheared its top and bottom off. */
+.rail-item .icon {
+  box-sizing: content-box;
   padding: var(--space-1) var(--space-4);
-  width: auto;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
+.rail-item.is-active .icon { background: var(--color-primary-soft); }
 
 /* Bottom navigation — three to five top-level destinations on small screens. */
 .bottom-nav {
@@ -3078,6 +3094,23 @@ hr {
 }
 .bottom-nav-item:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); text-decoration: none; }
 .bottom-nav-item.is-active { color: var(--color-primary-text); }
+/* A count on a destination glyph. The anchor here is the bare 24px glyph,
+   so the shared corner offset would park a 20px badge on top of almost all
+   of it; instead the badge is centered on the glyph's top-right corner,
+   one size smaller, so the icon still reads. No cut-out ring: the ring is
+   drawn in the page color, and on the bar's own fill it showed as an
+   outline rather than as a gap. */
+.bottom-nav .badge {
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  font-size: 10px;
+  box-shadow: none;
+  transform: translate(45%, -30%);
+}
+.bottom-nav .badge-dot { min-width: 8px; width: 8px; height: 8px; padding: 0; transform: translate(25%, -25%); }
 
 /* Tabs --------------------------------------------------------------------- */
 .tabs {
@@ -3369,7 +3402,6 @@ hr {
 .table td {
   padding: var(--space-3) var(--space-4);
   text-align: left;
-  border-bottom: var(--border-width) solid var(--color-divider);
   vertical-align: middle;
 }
 /* The header row is an overline, like every other label for a block. */
@@ -3383,9 +3415,26 @@ hr {
   white-space: nowrap;
 }
 .table tbody tr { transition: background-color var(--duration-fast) var(--ease-standard); }
-.table tbody tr:last-child td { border-bottom: 0; }
+/* Rows are told apart by alternating fill, not by a hairline under each
+   one — the same rule as everywhere else in the language: no separator
+   lines, only changes in background. A table is read ACROSS a row, and a
+   band of tint is what carries the eye from a label on the left to its
+   value on the right; a hairline only marks where one row stops.
+
+   The ODD rows take the tint, so the first body row is banded and the
+   header above it is not: the header is set off from the body by the same
+   change of fill, with no rule beneath it. Translucent, so it reads the
+   same on whatever surface the table is dropped onto, in either theme. */
+.table tbody tr:nth-child(odd) { background: rgba(var(--rgb-on-surface), var(--table-stripe, .04)); }
+/* The hairline version, for a dense grid of figures where a band every
+   other row would be more pattern than help. Opt-in, not the default. */
+.table-ruled tbody tr:nth-child(odd) { background: transparent; }
+.table-ruled th,
+.table-ruled td { border-bottom: var(--border-width) solid var(--color-divider); }
+.table-ruled tbody tr:last-child td { border-bottom: 0; }
+/* .table-striped is still accepted in markup, and adds nothing: striping
+   is now what every table does. */
 .table-hover tbody tr:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); }
-.table-striped tbody tr:nth-child(even) { background: rgba(var(--rgb-on-surface), .025); }
 .table-dense th, .table-dense td { padding: var(--space-2) var(--space-3); }
 .table-dense thead th { height: 40px; }
 .table tbody tr.is-selected { background: var(--color-primary-soft); }
@@ -3998,7 +4047,7 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 92px;
+  min-height: 104px;
   padding: var(--space-3);
   border-radius: var(--radius-sm);
   border: var(--border-width) solid var(--color-border);
@@ -4017,7 +4066,9 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 3.6em;
+  /* Two caption lines plus the swatch's padding above AND below them, so
+     the plate clears the text instead of ending flush with its first line. */
+  height: calc(3em + 2 * var(--space-3));
   background: var(--color-surface);
   z-index: -1;
 }
@@ -4532,8 +4583,22 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .code-block:hover .code-copy,
 .code-copy:focus-visible { opacity: 1; }
 
-.marked { background: rgba(255, 213, 79, .5); border-radius: 2px; padding: 0 2px; }
-:root[data-theme="dark"] .marked { background: rgba(255, 213, 79, .28); }
+/* Highlighted text takes a tint of the accent, not a highlighter yellow.
+   The yellow was a hue with no other job in the language, translucent so it
+   muddied against every surface, and it left the browser's own black `mark`
+   text in place, which all but vanished in the dark theme. The tint is the
+   accent the language already uses for "this one is picked out", the label
+   stays at full strength on it in both themes, and it cannot be mistaken
+   for a text selection, which is the solid accent. A wash of the accent
+   rather than --color-primary-soft: the soft token is tuned to be a quiet
+   plate under a control, and inline in a run of body copy on a white card
+   it was too faint to read as a mark at all. */
+.marked {
+  background: rgba(var(--rgb-primary), .2);
+  color: var(--color-on-surface);
+  border-radius: 2px;
+  padding: 0 2px;
+}
 
 .footnote-ref { font-size: .75em; vertical-align: super; line-height: 0; }
 .footnotes { font-size: var(--type-caption-size); color: var(--color-on-surface-muted); }
@@ -4876,9 +4941,20 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 }
 
 /* --- Number stepper ------------------------------------------------------- */
-/* Replaces the native spinners, which no token can reach. */
+/* Replaces the native spinners, which no token can reach. Laid out the way
+   the system control is — the value reading from the start edge, a pair of
+   small arrows stacked at the end, up over down — because that is the shape
+   people already recognise as "this field counts". What changes is the
+   scale and the finish: each arrow is a real target half the field's height
+   rather than a 10px sliver, and they are told apart from the value by their
+   own hover fill, not by a hairline.
+
+   A grid rather than a flex row, so the markup keeps its reading order
+   (down, field, up) and the stylesheet alone decides where each one lands. */
 .number-input {
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr 1fr;
   align-items: stretch;
   border: 0;
   border-radius: var(--radius-xs);
@@ -4886,11 +4962,16 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   overflow: hidden;
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
+.number-input:hover,
 .number-input:focus-within { background: var(--color-surface-hover); }
 .number-input-field {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   width: 4.5rem;
+  min-width: 0;
   min-height: var(--size-control-lg);
-  padding: var(--space-2);
+  /* The same block padding as .input, so it lines up beside one. */
+  padding: var(--space-3) var(--space-1) var(--space-3) var(--space-4);
   border: 0;
   border-radius: 0;
   outline: none;
@@ -4898,7 +4979,7 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   color: var(--color-on-surface);
   font: inherit;
   font-size: var(--type-body-size);
-  text-align: center;
+  text-align: start;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -4906,11 +4987,13 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .number-input-field::-webkit-outer-spin-button,
 .number-input-field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .number-step {
+  grid-column: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--size-control-lg);
-  flex: 0 0 auto;
+  width: var(--size-control-sm);
+  min-height: 0;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--color-on-surface-muted);
@@ -4920,13 +5003,25 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
      box and stays there until something else is clicked. */
   user-select: none;
   -webkit-user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
+.number-step-up { grid-row: 1; }
+.number-step-down { grid-row: 2; }
+/* The glyph is the triangle the select uses for its chevron, sized to its
+   half of the field; the line box is collapsed so two of them fit stacked in
+   a compact field without the font's ascent pushing them apart. */
+.number-step .icon { font-size: 20px; line-height: 1; }
 .number-step:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); color: var(--color-on-surface); }
+/* The press rule every button follows: darker while held. */
+.number-step:active { background: rgba(var(--rgb-on-surface), var(--state-pressed)); }
 .number-step:disabled { color: var(--color-on-surface-faint); cursor: not-allowed; background: transparent; }
-.number-step-down { border-inline-end: var(--border-width) solid var(--color-border); }
-.number-step-up { border-inline-start: var(--border-width) solid var(--color-border); }
-.number-input-sm .number-input-field { min-height: var(--size-control); width: 3.25rem; }
-.number-input-sm .number-step { width: var(--size-control); }
+.number-input-sm .number-input-field { min-height: var(--size-control); width: 3.25rem; padding-block: var(--space-2); padding-inline-start: var(--space-3); }
+.number-input-sm .number-step { width: 24px; }
+.number-input-sm .number-step .icon { font-size: 18px; }
+/* Stretched to its column like every other field. Set by the script on a
+   plain number input it upgrades, which was a full-width .input before. */
+.number-input-block { display: grid; width: 100%; }
+.number-input-block .number-input-field { width: 100%; }
 .number-input[aria-disabled="true"] {
   background: rgba(var(--rgb-on-surface), .03);
   border-color: var(--color-border);
@@ -5556,7 +5651,11 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
    marks a position BETWEEN two rows, which no fill can express. */
 .sortable-item.is-over { box-shadow: inset 0 3px 0 var(--color-primary); }
 .sortable-item.is-over-below { box-shadow: inset 0 -3px 0 var(--color-primary); }
-/* Picked up by keyboard: the arrow keys now move it. */
+/* Picked up by keyboard: the arrow keys now move it. Raised over its
+   neighbors so that, as the two glide past each other on a move, the row
+   being carried is the one seen on top. */
+.sortable-item.is-grabbed,
+.board-card.is-grabbed { position: relative; z-index: 1; }
 .sortable-item.is-grabbed {
   box-shadow: 0 0 0 var(--border-width-strong) var(--color-primary);
   background: rgba(var(--rgb-primary), var(--state-selected));
@@ -6121,19 +6220,50 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   position: absolute;
   inset-inline: 2px;
   top: 2px;
+  display: block;
   padding: var(--space-1) var(--space-2);
-  background: var(--color-primary-soft);
-  border-inline-start: 3px solid var(--color-primary);
+  /* An event is a tonal block, the same treatment as .button-tonal: a tint
+     of its hue and nothing round it. These are <button>s, and with only a
+     leading stripe declared they kept the browser's own button frame on the
+     other three sides, its centered label and its font — the one control on
+     the page that looked like it came from somewhere else. */
+  border: 0;
   border-radius: var(--radius-xs);
+  background: var(--color-primary-soft);
+  color: var(--color-on-surface-muted);
+  font: inherit;
   font-size: var(--type-caption-size);
-  color: var(--color-on-surface);
+  line-height: 1.4;
+  text-align: start;
   overflow: hidden;
   cursor: pointer;
   z-index: var(--layer-raised);
 }
-.schedule-event-title { display: block; font-weight: var(--weight-medium); }
-.schedule-event-secondary { background: var(--color-secondary-soft); border-inline-start-color: var(--color-secondary-strong); }
-.schedule-event-warning { background: var(--color-warning-soft); border-inline-start-color: var(--color-warning); }
+/* The title carries the hue, as a tonal button's label does; the time under
+   it stays muted, so the block reads name first. */
+.schedule-event-title {
+  display: block;
+  font-weight: var(--weight-semi);
+  color: var(--color-primary-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.schedule-event-secondary { background: var(--color-secondary-soft); }
+.schedule-event-secondary .schedule-event-title { color: var(--color-on-surface); }
+.schedule-event-warning { background: var(--color-warning-soft); }
+.schedule-event-warning .schedule-event-title { color: var(--color-on-warning-soft); }
+/* Hover and press follow the button rules — a wash of the foreground, then
+   the black press shade — laid over the tint as an image so the fill itself
+   stays the event's color. */
+.schedule-event:hover,
+.month-event:hover {
+  background-image: linear-gradient(rgba(var(--rgb-on-surface), var(--state-hover)) 0 0);
+}
+.schedule-event:active,
+.month-event:active {
+  background-image: linear-gradient(rgba(0, 0, 0, var(--state-press-shade)) 0 0);
+}
 
 .month-grid {
   display: grid;
@@ -6174,17 +6304,24 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   font-weight: var(--weight-semi);
 }
 .month-event {
-  padding: 1px var(--space-1);
+  display: block;
+  width: 100%;
+  padding: 2px var(--space-2);
+  border: 0;
   border-radius: var(--radius-xs);
   background: var(--color-primary-soft);
-  color: var(--color-on-surface);
+  color: var(--color-primary-text);
+  font: inherit;
   font-size: var(--type-caption-size);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  text-align: start;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.month-event-secondary { background: var(--color-secondary-soft); }
+.month-event-secondary { background: var(--color-secondary-soft); color: var(--color-on-surface); }
 .month-more { font-size: var(--type-caption-size); color: var(--color-on-surface-muted); }
 /* Below this width a month grid cannot show titles, so it falls back to a
    dot per event and the day view carries the detail. */
@@ -6256,7 +6393,9 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   padding: var(--space-6);
   background: var(--color-surface);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-8);
+  /* No shadow. The card is not floating over anything — it is the page's
+     one plane — so, like every other card, its fill is what separates it. */
+  box-shadow: none;
 }
 .auth-brand {
   display: flex;
@@ -6322,7 +6461,9 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   gap: var(--space-5);
   padding: var(--space-4) var(--space-5);
   background: var(--color-surface);
-  border-top: var(--border-width) solid var(--color-border);
+  /* No rule along the top: the shadow already lifts it off the page, and a
+     hairline on top of a shadow is the outline this language does not draw. */
+  border: 0;
   box-shadow: var(--shadow-16);
   transform: translateY(100%);
   transition: transform var(--duration-slow) var(--ease-decelerate);
@@ -6330,12 +6471,13 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .consent[data-open="true"] { transform: none; }
 .consent-text { flex: 1 1 auto; font-size: var(--type-body-2-size); color: var(--color-on-surface-muted); max-width: var(--size-readable); }
 .consent-actions { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-/* The same banner shown in place, for documenting it without pinning it. */
+/* The same banner shown in place, for documenting it without pinning it.
+   Without its shadow it is separated by fill alone, like any other plane —
+   no outline drawn round it. */
 .consent-inline {
   position: static;
   transform: none;
   box-shadow: none;
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
 }
 @media (max-width: 720px) {
@@ -6786,6 +6928,13 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   max-width: var(--size-readable);
   margin-bottom: var(--space-4);
 }
+/* A note that comes after a stage, an alert or a code block — a second
+   paragraph of explanation further down the section — needs air above it as
+   well as below, or it sits flush against the bottom of the box it follows.
+   Notes straight under the header, or under another note, are already
+   spaced by the margin above. :where() keeps this at one class of weight so
+   a spacing utility on the note still wins. */
+:where(.demo > :not(.demo-header, .demo-note)) + .demo-note { margin-top: var(--space-5); }
 /* The stage is a card: it is what every demo sits on, so it is the reference
    for how a component is supposed to look against --color-surface. */
 .demo-stage {
@@ -6840,6 +6989,10 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .toc a {
   display: block;
   padding: var(--space-1) var(--space-3);
+  /* Square, overriding the radius every link carries: the borders of the
+     stacked rows join into one straight rule, and a rounded corner would
+     bend each segment into a bracket. */
+  border-radius: 0;
   border-left: var(--border-width-strong) solid var(--color-border);
   color: var(--color-on-surface-muted);
 }
@@ -6910,6 +7063,46 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Reduce, not remove. The rule above stops everything, which is right for
+     movement and wrong for a change of opacity: a fade carries nothing across
+     the screen, and without it a drawer simply blinks into existence over the
+     page. Windows sets this preference whenever "Animation effects" is off —
+     which it is by default in many remote and virtual sessions — so plenty of
+     people who never asked for it get it, and an overlay that pops in reads
+     as broken. These two keep their fade; the drawer trades its slide for
+     one. Each outranks the universal rule above on specificity, since both
+     are !important. */
+  .scrim {
+    transition: opacity var(--duration-base) var(--ease-standard),
+                visibility 0s linear var(--duration-base) !important;
+  }
+  .scrim[data-open="true"] {
+    transition: opacity var(--duration-base) var(--ease-standard) !important;
+  }
+  .drawer:not(.drawer-docked) {
+    transform: none;
+    opacity: 0;
+  }
+  .drawer:not(.drawer-docked)[data-open="true"] {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--ease-decelerate) !important;
+  }
+  .drawer:not(.drawer-docked):not([data-open="true"]) {
+    transition: opacity var(--duration-base) var(--ease-standard),
+                visibility 0s linear var(--duration-base) !important;
+  }
+  /* A scrollbar fading away is opacity too. Cut to nothing it blinks out,
+     which draws the eye to the edge of the screen at the moment the reader
+     has stopped scrolling. Appearing stays instant, as it is anyway. */
+  .scrollbar-thumb::before {
+    transition: opacity var(--duration-base) var(--ease-standard) !important;
+  }
+  .scrollbar.is-awake > .scrollbar-thumb::before,
+  .scrollbar:hover > .scrollbar-thumb::before,
+  .scrollbar.is-dragging > .scrollbar-thumb::before {
+    transition: none !important;
+  }
 }
 
 @media print {
@@ -6952,6 +7145,10 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   .toolbar, .editor, .palette, .board-column, .board-card {
     border: 1px solid CanvasText;
   }
+
+  /* Table stripes are a background, so they go too; the rows get back the
+     rule the default no longer draws. */
+  .table th, .table td { border-bottom: 1px solid CanvasText; }
 
   /* Elevation is pure shadow, which does not render here at all. */
   .elevation-1, .elevation-2, .elevation-3, .elevation-4, .elevation-6,
@@ -7232,3 +7429,29 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 [dir="rtl"] .board-card.is-over       { box-shadow: 0 -3px 0 0 var(--color-primary), var(--shadow-1); }
 [dir="rtl"] .board-card.is-over-below { box-shadow: 0  3px 0 0 var(--color-primary), var(--shadow-1); }
 [dir="rtl"] .palette-trigger .kbd { margin-inline-start: auto; }
+/* The count sits on the glyph's leading-top corner, mirrored. */
+[dir="rtl"] .bottom-nav .badge { right: auto; left: 0; transform: translate(-45%, -30%); }
+[dir="rtl"] .bottom-nav .badge-dot { transform: translate(-25%, -25%); }
+
+/* ============================================================ 99 Utilities */
+/* Spacing utilities, generated against the same scale as the tokens.
+   Last in the file on purpose. A utility is one class, the same weight as
+   any component rule, so wherever it sits the later rule wins the tie — and
+   when these lived up in Layout, every component declared after them that
+   resets its own margin (.divider, .demo-note, .figure, .code-block) quietly
+   ate the spacing the markup asked for. Putting them last means a utility on
+   the element always beats the component's default, which is the only reason
+   to write one. */
+.m-0 { margin: 0; }        .p-0 { padding: 0; }
+.mt-0 { margin-top: 0; }   .mb-0 { margin-bottom: 0; }
+.mt-1 { margin-top: var(--space-1); } .mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); } .mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); } .mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-1 { margin-bottom: var(--space-1); } .mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); } .mb-4 { margin-bottom: var(--space-4); }
+.mb-5 { margin-bottom: var(--space-5); } .mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.p-2 { padding: var(--space-2); } .p-3 { padding: var(--space-3); }
+.p-4 { padding: var(--space-4); } .p-5 { padding: var(--space-5); }
+.p-6 { padding: var(--space-6); }

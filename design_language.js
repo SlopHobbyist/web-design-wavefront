@@ -1075,8 +1075,11 @@
       var attached = el.isConnected !== undefined ? el.isConnected : document.contains(el);
       if (!attached) return;
 
-      if (!lift.settle || prefersReducedMotion() ||
-          (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+      if (!lift.settle || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+      /* No flight back into place under reduced motion: it lands, and
+         fades up where it landed so the eye can find it. fadeIn() is
+         declared further down this scope; it is a hoisted function. */
+      if (prefersReducedMotion()) { fadeIn(el, lift.settle); return; }
 
       el.classList.add('is-settling');
       el.style.transition = 'none';
@@ -1113,6 +1116,113 @@
   lift.edge = 48;    /* px from a scroller's edge where auto-scroll starts */
   lift.speed = 18;   /* px per frame at the very edge, tapering to nothing */
   lift.settle = 140; /* ms for a dropped element to land; 0 disables it */
+
+  /* Animate the rows a reorder moves out of the way. mutate() rearranges the
+     DOM; every node in `nodes` that ended up somewhere else on screen is put
+     back where it was with a transform and then let go, so it glides the
+     last few pixels into place instead of teleporting there. This is the
+     same FLIP the lifted row already lands with, applied to its neighbors:
+     without it the dragged row settled smoothly and everything around it
+     snapped, which read as the list jumping.
+
+     The DOM is final the moment mutate() returns, and the motion is only an
+     inline transform, so an interrupted move -- the next arrow key pressed
+     mid-glide -- leaves nothing behind: the in-flight transform is cleared,
+     the node is measured where it visually is, and the next glide starts
+     from there.
+
+     Anything that scrolls in response to the move goes in after(), which
+     runs once the new positions are measured and before the glide starts.
+     Scrolled inside mutate(), the scroll was counted as distance travelled:
+     a row moved by keyboard while the page was scrolled away from it came
+     flying in from two thousand pixels off. Measured first, the offsets are
+     pure layout -- how far each row moved within its list -- and the scroll
+     carries the whole list, glide and all. */
+  function flip(nodes, mutate, after) {
+    nodes = nodes.filter(Boolean);
+    if (!flip.duration || !nodes.length) {
+      mutate();
+      if (after) after();
+      return;
+    }
+    var reduced = prefersReducedMotion();
+
+    var first = nodes.map(function (node) { return node.getBoundingClientRect(); });
+    nodes.forEach(function (node) { if (node._uiFlipClear) node._uiFlipClear(); });
+
+    mutate();
+
+    var moving = [];
+    nodes.forEach(function (node, i) {
+      var attached = node.isConnected !== undefined ? node.isConnected : document.contains(node);
+      if (!attached) return;
+      var was = first[i];
+      var now = node.getBoundingClientRect();
+      /* Hidden before or after -- a filtered row, a collapsed column. There
+         is no on-screen path between the two, so it simply appears. */
+      if ((!was.width && !was.height) || (!now.width && !now.height)) return;
+      var dx = was.left - now.left;
+      var dy = was.top - now.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      moving.push({ node: node, dx: dx, dy: dy,
+                    transform: node.style.transform, transition: node.style.transition });
+    });
+    if (after) after();
+    if (!moving.length) return;
+
+    /* Reduced motion asks for less movement, not for no feedback at all.
+       The rows land in place at once, and each one that moved fades up from
+       half strength instead, so it is still visible WHICH rows changed.
+       Through the Web Animations API rather than a transition, because the
+       stylesheet's reduced-motion rule zeroes every CSS transition. */
+    if (reduced) {
+      moving.forEach(function (m) { fadeIn(m.node, flip.duration); });
+      return;
+    }
+
+    moving.forEach(function (m) {
+      m.node.style.transition = 'none';
+      m.node.style.transform = 'translate(' + m.dx + 'px, ' + m.dy + 'px)';
+    });
+    /* One forced layout for the whole set, so every row starts from its old
+       position in the same frame rather than one frame apart. */
+    void document.body.offsetWidth;
+
+    moving.forEach(function (m) {
+      var node = m.node;
+      var cleared = false;
+      var timer = 0;
+      function clear() {
+        if (cleared) return;
+        cleared = true;
+        window.clearTimeout(timer);
+        node.removeEventListener('transitionend', onEnd);
+        node.style.transition = m.transition;
+        node.style.transform = m.transform;
+        if (node._uiFlipClear === clear) node._uiFlipClear = null;
+      }
+      function onEnd(event) {
+        if (event.target === node && event.propertyName === 'transform') clear();
+      }
+      node._uiFlipClear = clear;
+      node.addEventListener('transitionend', onEnd);
+      /* transitionend never fires for a transition that never ran. */
+      timer = window.setTimeout(clear, flip.duration + 120);
+      node.style.transition = 'transform ' + flip.duration + 'ms var(--ease-decelerate)';
+      node.style.transform = m.transform || '';
+    });
+  }
+  /* Quick on purpose: long enough to see where a row went, short enough
+     that holding an arrow key down never queues up motion behind it. */
+  flip.duration = 160; /* ms; 0 disables it */
+
+  /* The reduced-motion stand-in for a move: the element is already where it
+     belongs and only its opacity changes, which is not motion. */
+  function fadeIn(el, duration) {
+    if (!el.animate) return;
+    el.animate([{ opacity: 0.35 }, { opacity: 1 }],
+               { duration: duration, easing: 'cubic-bezier(0, 0, .2, 1)' });
+  }
 
   /* ============================================================ behaviors */
   /* ============================================================ scrollbars */
@@ -1166,9 +1276,19 @@
     var SCROLLS = /^(auto|scroll)$/;
 
     /* How long a bar stays up after the last thing that woke it: a scroll, the
-       pointer arriving over its scroller, the scroller appearing, a drag of
-       the thumb ending. Then it fades. See wake(). */
-    var REST_AFTER = 900;
+       pointer arriving over its scroller or leaving the bar, a drag of the
+       thumb ending. Then it fades. See wake().
+
+       Matched to the overlay scrollbars people already use rather than
+       picked: Chromium's Fluent bars on Windows rest 750ms, its classic
+       overlay bars 500ms, Android 300ms. 900ms sat past all of them and read
+       as a bar that hung about after the page had stopped moving. */
+    var REST_AFTER = 750;
+    /* The first look is longer. A scroller coming into view -- the page
+       loading, a menu opening -- shows its bar so the reader learns there is
+       more, and that takes a beat longer to register than a bar you just
+       caused by scrolling. Android holds its first showing for 1500ms. */
+    var REST_FIRST = 1500;
     /* How long a transition on a surface is followed frame by frame when no
        transitionend turns up to say it finished. See follow(). */
     var FOLLOW_FOR = 1000;
@@ -1578,14 +1698,14 @@
       });
     }
 
-    function wake(controller) {
+    function wake(controller, rest) {
       if (!controller) return;
       controller.awake = true;
       window.clearTimeout(controller.restTimer);
       controller.restTimer = window.setTimeout(function () {
         controller.awake = false;
         paintAwake(controller);
-      }, REST_AFTER);
+      }, rest || REST_AFTER);
       paintAwake(controller);
     }
 
@@ -1643,7 +1763,7 @@
         if (record.node.style.opacity !== opacity) record.node.style.opacity = opacity;
         clipTo(record.node, box, visible);
       });
-      if (appeared) wake(controller);
+      if (appeared) wake(controller, REST_FIRST);
     }
 
     function geometry(controller, record, live, box) {
@@ -1811,6 +1931,16 @@
       }
       on(thumb, 'pointerup', end);
       on(thumb, 'pointercancel', end);
+
+      /* Hover holds the bar up on its own; leaving it starts the ordinary
+         rest rather than dropping it on the spot. Without this a bar the
+         pointer had been sitting on vanished the instant the pointer moved
+         off it -- if the rest had already run out underneath -- which no
+         native overlay bar does. */
+      on(node, 'pointerleave', function (event) {
+        if (event.pointerType === 'touch' || record.drag) return;
+        wake(controller);
+      });
 
       /* The track pages, the way a native track does — one screenful toward
          the pointer, rather than jumping to wherever it landed. A misplaced
@@ -2811,7 +2941,9 @@
 
       /* --- number ------------------------------------------------------- */
       function upgradeNumber(input) {
-        var wrapper = el('div', 'number-input', { 'data-number': '' });
+        /* Block-level: the input it stands in for was a full-width .input,
+           so the upgrade keeps the field the width of its column. */
+        var wrapper = el('div', 'number-input number-input-block', { 'data-number': '' });
         hoist(input, wrapper);
         input.classList.remove('input');
         input.classList.add('number-input-field');
@@ -2823,7 +2955,7 @@
         var up = el('button', 'number-step number-step-up', {
           type: 'button', 'aria-label': 'Increase'
         });
-        [[down, 'remove'], [up, 'add']].forEach(function (pair) {
+        [[down, 'arrow_drop_down'], [up, 'arrow_drop_up']].forEach(function (pair) {
           var glyph = el('span', 'icon icon-sm');
           glyph.textContent = pair[1];
           pair[0].appendChild(glyph);
@@ -5150,15 +5282,23 @@
             if (target) { destination = list; return true; }
             return false;
           });
-          if (target) {
-            var below = target.classList.contains('is-over-below');
-            destination.insertBefore(item, below ? target.nextSibling : target);
-          } else if (destination) {
-            destination.appendChild(item);
-          }
-          /* After the move, never before: drop() measures where the row
-             ended up so it can settle into it. */
-          if (session) { session.drop(); session = null; }
+          /* The rows around the landing spot glide aside while the dropped
+             row settles; the gap it left closes the same way. */
+          var neighbors = [];
+          lists.forEach(function (list) {
+            itemsOf(list).forEach(function (other) { if (other !== item) neighbors.push(other); });
+          });
+          flip(neighbors, function () {
+            if (target) {
+              var below = target.classList.contains('is-over-below');
+              destination.insertBefore(item, below ? target.nextSibling : target);
+            } else if (destination) {
+              destination.appendChild(item);
+            }
+            /* After the move, never before: drop() measures where the row
+               ended up so it can settle into it. */
+            if (session) { session.drop(); session = null; }
+          });
           finish();
           if (destination) landed(item, origin, destination);
           else renumber(origin);
@@ -5213,10 +5353,11 @@
             if (!next) return;
             var index = itemsOf(list).indexOf(item);
             var rows = itemsOf(next);
-            if (index < rows.length) next.insertBefore(item, rows[index]);
-            else next.appendChild(item);
+            flip(itemsOf(list).concat(rows), function () {
+              if (index < rows.length) next.insertBefore(item, rows[index]);
+              else next.appendChild(item);
+            }, function () { keepInView(item); });
             handle.focus();
-            keepInView(item);
             landed(item, list, next);
             return;
           }
@@ -5228,13 +5369,16 @@
           var at = siblings.indexOf(item);
           var sibling = siblings[up ? at - 1 : at + 1];
           if (!sibling) return;
-          list.insertBefore(up ? item : sibling, up ? sibling : item);
+          flip([item, sibling], function () {
+            list.insertBefore(up ? item : sibling, up ? sibling : item);
+          }, function () {
+            /* The keyboard half of a lift: the row itself moves, so it needs
+               no proxy, but a list taller than its scroller still has to
+               follow it or the row walks off the end out of sight. */
+            keepInView(item);
+          });
           renumber(list);
           handle.focus();
-          /* The keyboard half of a lift: the row itself moves, so it needs
-             no proxy, but a list taller than its scroller still has to
-             follow it or the row walks off the end out of sight. */
-          keepInView(item);
           announce(list, label(item) + ' moved to position ' + (itemsOf(list).indexOf(item) + 1));
         });
       }
@@ -6263,22 +6407,27 @@
           on(card, 'pointerup', function (event) {
             if (dragging !== card) return;
             var list = $('.board-list.is-target', board);
-            if (list) {
-              var over = $('.board-card.is-over, .board-card.is-over-below', list);
-              if (over) {
-                list.insertBefore(card, over.classList.contains('is-over-below')
-                  ? over.nextSibling : over);
-              } else {
-                list.appendChild(card);
+            /* Every other card on the board glides: the column the card
+               left closes up, the one it joins opens, both at once. */
+            var others = $$('.board-card', board).filter(function (other) { return other !== card; });
+            flip(others, function () {
+              if (list) {
+                var over = $('.board-card.is-over, .board-card.is-over-below', list);
+                if (over) {
+                  list.insertBefore(card, over.classList.contains('is-over-below')
+                    ? over.nextSibling : over);
+                } else {
+                  list.appendChild(card);
+                }
+                /* refresh() before the drop lands, because re-running the
+                   counts can change a column's height — an emptied one grows
+                   its placeholder — and drop() has to measure the layout the
+                   card is actually settling into. */
+                refresh();
+                report(card);
               }
-              /* refresh() before the drop lands, because re-running the
-                 counts can change a column's height — an emptied one grows
-                 its placeholder — and drop() has to measure the layout the
-                 card is actually settling into. */
-              refresh();
-              report(card);
-            }
-            stop();
+              stop();
+            });
             if (card.hasPointerCapture && card.hasPointerCapture(event.pointerId)) {
               card.releasePointerCapture(event.pointerId);
             }
@@ -6320,7 +6469,12 @@
               event.preventDefault();
               card.classList.remove('is-grabbed');
               card.setAttribute('aria-grabbed', 'false');
-              if (origin) origin.list.insertBefore(card, origin.before);
+              if (origin) {
+                var back = origin;
+                flip($$('.board-card', board), function () {
+                  back.list.insertBefore(card, back.before);
+                });
+              }
               origin = null;
               $$('.board-column', board).forEach(function (column) {
                 column.classList.remove('is-keyboard-target');
@@ -6340,10 +6494,11 @@
               var up = event.key === 'ArrowUp';
               var sibling = up ? card.previousElementSibling : card.nextElementSibling;
               if (!sibling) return;
-              list.insertBefore(up ? card : sibling, up ? sibling : card);
+              flip([card, sibling], function () {
+                list.insertBefore(up ? card : sibling, up ? sibling : card);
+              }, function () { keepInView(card); });
               refresh();
               card.focus();
-              keepInView(card);
               report(card);
               return;
             }
@@ -6360,16 +6515,19 @@
                its end, which is where the eye expects it. */
             var index = Math.min(cards(list).indexOf(card), cards(next).length);
             var anchor = cards(next)[index] || null;
-            next.insertBefore(card, anchor);
+            flip(cards(list).concat(cards(next)), function () {
+              next.insertBefore(card, anchor);
+            }, function () {
+              /* Was scrollIntoView, which also hauls the page about — the
+                 board scrolls sideways inside a page that does not need to. */
+              keepInView(card);
+            });
             $$('.board-column', board).forEach(function (column) {
               column.classList.toggle('is-keyboard-target',
                 column === next.closest('.board-column'));
             });
             refresh();
             card.focus();
-            /* Was scrollIntoView, which also hauls the page about — the board
-               scrolls sideways inside a page that does not need to. */
-            keepInView(card);
             report(card);
           });
         }
