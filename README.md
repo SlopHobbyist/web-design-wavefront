@@ -18,6 +18,8 @@ While I already use this for many of my projects, it is largely untested and sho
 
 Major breaking changes are likely to happen until I make a proper release.
 
+See `./TESTING.md` for current progress.
+
 ## License
 
 - This repository and most contained code is licensed under GNU GPLv3. See `./LICENSE.txt` for more info.
