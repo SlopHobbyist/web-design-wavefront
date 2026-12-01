@@ -108,3 +108,5 @@ htmlcov/
 
 # Browser-automation debris from local testing, not project content.
 .playwright-mcp/
+
+lighthouse/
