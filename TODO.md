@@ -22,7 +22,7 @@ Done:
 Open:
 
 - [ ] Check the minified files in Firefox and Safari, now that the showcase links them.
-- [ ] The showcase tables in `TESTING.md` were measured against the full files. Re-measure them against the minified files, which is what the pages link now (about 40 minutes of machine time: `load`, the slow-network `load`, `runtime`, `coverage`).
+- [x] The showcase tables in `TESTING.md` were measured again against the minified files on 2026-12-01 (about 27 minutes of machine time).
 - [ ] The 15% of the script the check never runs. `node tests/minify/verify.mjs --coverage` gives the figure; a coverage report by function would say which behaviors those are.
 
 Noticed while building the check, not caused by minifying: `navigation.html` does not always lay out the same way twice (run `verify.mjs` a few times and it reports nodes "set aside as not the same from one load to the next"). With the full files only, a `.container.section` comes out with side margins of 0 on one load and 50px on another, and two `.tabs-indicator` bars are a pixel wider or narrower. `data.html` and `media.html` each have one node that does the same. My guess is that something is measured before the page has finished settling; I have not traced it.
@@ -53,7 +53,7 @@ Open:
 - [ ] Check the sprite in Firefox and Safari.
 - [ ] A page opened straight from disk shows no icons in Chrome, which will not load a sprite over `file://`. The font did load that way. The showcase has to be served to be looked at now; `README.md` says so. If opening the pages as files matters, the way back is to inline the sprite into each page, which costs 14 KB a page and wants a build step.
 - [ ] The first paint on Slow 4G is about 90 ms later than it was (1.76 s against 1.66 s on the comparison page, minified files). The sprite is fetched alongside the stylesheet and shares the connection with it; the icon font waited until the stylesheet was in. Nothing moves on Fast 4G or a desktop. The benchmark's server speaks HTTP/1.1, and whether HTTP/2, which can put the stylesheet first, takes this away is not measured. Part 3 did not settle it. It did show the same effect at a larger size when the fonts are preloaded beside the stylesheet.
-- [ ] The showcase tables in `TESTING.md` were measured with the icon font. Only the size table and the comparison against other frameworks have been measured again.
+- [x] The showcase tables in `TESTING.md` were measured again with the sprite on 2026-12-01.
 
 What is not the same as it was:
 
@@ -89,7 +89,7 @@ Open:
 - [ ] If preloading is ever wanted by default, look at the script first. Much of the cost on Fast 4G is the script's start-up landing ahead of the first paint, and that is mostly the page's first layout (`TESTING.md`, finding 7).
 - [ ] Android has none of the fonts named, so Sora headings still fall back to the system's Roboto at its own width. A rule built on `local('Roboto')` might cover it, if Chrome and Firefox there resolve that name. It needs a device to check.
 - [ ] The fallback faces have only been seen on Windows. Check them on macOS, iOS and Linux, and that Firefox and Safari treat the four descriptors the same way. Check which of them Safari honors at all.
-- [ ] The showcase and comparison tables in `TESTING.md` were not measured again. The minified stylesheet is 0.6 KB larger after gzip.
+- [x] The showcase tables in `TESTING.md` were measured again with the fallback faces on 2026-12-01. The comparison against other frameworks was not; the minified stylesheet is 0.6 KB larger after gzip than it was there.
 
 Noticed, not changed: the search box in the table toolbar on `data.html` still moves about 16 px sideways when the fonts arrive. An `<input>` takes its natural width from the font's metrics. It is too small an area to register in layout shift.
 
@@ -113,3 +113,43 @@ Open:
 - [ ] The key, `design-language-theme`, is now written out in each page, in `README.md` and in the shell sample, as well as in the script. Renaming it means changing all of them.
 
 Noticed, not changed: the theme button's icon is whatever the markup says (a moon) until the script runs, so in the dark theme it still changes to a sun after the first paint.
+
+## 5. Drawn scrollbars: start-up and interaction cost
+
+Status: done in Chromium. Firefox and Safari are still to be checked by hand.
+
+- Why: the scrollbar behavior was the largest single cost of start-up, a flat 22–26 ms at 4× CPU on every page, and toggling the theme or opening the drawer ran 45–90 ms of script that only existed because of it (`TESTING.md`, findings 7 and 10).
+- Must hold: every page claims the same scrollers and draws the same bars, in the same places, as before.
+
+Done:
+
+- [x] Scrollers are found by asking each element for its computed overflow, not by reading the selectors out of the stylesheets. Reading them cost 21–25 ms, nearly all of it the browser building a style object for each of some 1500 rules; asking every element costs 3 ms on `index` and about 14 ms on `interactions`. After start-up only what changes is asked again: markup the `MutationObserver` sees added. The `load` event and the fonts landing re-measure the bars and no longer search for scrollers, since neither adds one. Bars going in and out of the page no longer set off a rescan of their own.
+- [x] A transition of a color (`color`, `background-color`, border colors, `box-shadow` and the like) is no longer followed frame by frame. Switching the theme starts one on most of the page, `<body>` included, so every bar on the page was redrawn for a second.
+- [x] A transform, fade or clip transition redraws only the bars of the scrollers inside the element doing it. Other transitions, and every keyframe animation, still redraw every bar.
+- [x] Following stops 50 ms after the last running transition ends. It used to run for the full second whatever happened: a 240 ms drawer slide was followed for 1000 ms.
+- [x] Checked against the committed script on all sixteen pages at 1350 and 412 px, after load and with the drawer open: the same elements claimed, and every bar's class, host, position, size, thumb and clip identical. Markup added after load (a scroller, a textarea, a nested horizontal scroller) is claimed, and released when removed, as before. `tests/minify/verify.mjs` passes.
+- [x] Measured, HEAD against the change, run alternately in one session (Fast 4G, 4× CPU, median of 7, two rounds each). Script during load: `index` 73 → 50 ms, `forms` 115 → 96, `interactions` 140 → 123, `patterns` 96 → 80. Total blocking time and the longest task fall a little with it; first paint, style and layout do not move. After a click, at 4× CPU: theme toggle 50–70 → 5–7 ms of script (the same as with drawn scrollbars off), drawer 56–79 → 21–25 ms.
+
+Open:
+
+- [ ] Check in Firefox and Safari.
+- [ ] `UI.refreshScrollbars()` is now the only way an element already on the page is found after it becomes a scroller by a class or a style added to it. Nothing in the kit does that; the selectors that scroll are all component classes the markup arrives with. Before, it was found by chance at the next rescan.
+- [ ] Drawer open still runs about 15 ms more script than with drawn scrollbars off. Most of what is left is `checkVisibility()` in `painted()`, once per frame per scroller in the drawer.
+
+Noticed, not changed: opening a drawer or sheet spends 50–60 ms at 4× CPU in `focusableIn()`, called by `trapFocus()`. It is not script: `trapFocus()` has just made the rest of the page `inert`, and the first `offsetWidth` read pays for the whole page's style and layout. Without the trap it would be paid on the next frame instead, so it may not be worth anything; it has not been tried.
+
+## 6. Where style and layout time goes
+
+Status: looked into, nothing changed. Finding 8 in `TESTING.md` read as the stylesheet's rules being slow to apply. They are not, and most of the time is text.
+
+- Selector matching is small. With Chrome's selector statistics on, matching takes 7 ms on `index`, 25 on `forms` and 34 on `interactions` at 4× CPU, inflated by the statistics themselves, against 220–550 ms of layout. No one selector stands out; the most expensive is the long `:where(.card, .demo-stage, …)` list at about 10% of matching.
+- Layout is mostly text shaping, and much of that is the first use of each font. In a trace of `index`, 80–90 ms of the first 125–175 ms layout is shaping 36 runs of text, and another 22–30 ms is loading five system font files. A single paragraph in Arial on an empty page costs 8 ms of shaping and 6 ms of font loading at 4× CPU, so this is a cost of using a font at all, which any page pays.
+- When the web fonts land, every line is shaped again: 76 ms on `index`, about 200 ms on `interactions`. That is what `font-display: swap` costs, after first paint.
+- The fallback faces cost nothing measurable. Without them, layout took as long; without the web fonts it took 37% less (`interactions`, 523 → 326 ms).
+
+`tests/perf/profile-style.mjs` does the measuring (`tests/perf/README.md`).
+
+Open:
+
+- [ ] Re-layout between behaviors at start-up is 64–75 ms on `forms` and `interactions` (`TESTING.md`, script start-up table): behaviors that write to the page and the next one reading geometry. Batching reads ahead of writes across behaviors could take most of it; it needs a look at which behaviors do it.
+- [ ] Fewer weights, or fewer families, would shape less on first use and on the swap. That is a design decision, not a performance one.

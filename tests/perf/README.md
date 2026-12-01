@@ -23,11 +23,17 @@ node tests/perf/report.mjs --write                   # regenerate the tables in 
 
 `compare` needs the other frameworks installed first; see below.
 
+`profile-style.mjs` is not part of the tables. It records a Chrome trace of each page load (desktop viewport, 4× CPU) and splits the main thread's time into style recalculation, layout, script and paint, with the largest single style and layout passes. `--selectors` also ranks the stylesheet's selectors by matching time; recording that slows style down several times over, so read it for which selectors cost the most relative to each other. `--root <dir>` serves the pages from another directory, such as a copy of the repository with one change in it, and `--attr 'data-scrollbar="off"'` adds an attribute to each page's `<html>`:
+
+```sh
+node tests/perf/profile-style.mjs --pages index,forms,interactions --selectors
+```
+
 ### Full files or minified files
 
 The showcase pages link `design_language.min.css` and `design_language.min.js`. Left alone, the benchmark measures them that way. `--kit source` serves the same pages against the full `design_language.css` and `design_language.js`, and `--kit min` against the minified ones whatever the page links. The pages on disk are not changed; the benchmark's server rewrites the two tags as it serves them.
 
-The tables in `TESTING.md` were measured against the full files, apart from the rows and columns that say "minified". To regenerate them as they are, pass `--kit source` to `load`, `coverage` and `runtime`. `breakdown` always uses the full script, because that is where its timing hooks go. `compare` always measures the kit both ways.
+The showcase tables in `TESTING.md` are measured as the pages ship, against the minified files, except coverage, which is run with `--kit source` so that its byte counts are for the readable script. `breakdown` always uses the full script, because that is where its timing hooks go. `compare` always measures the kit both ways.
 
 ### Preloading the fonts
 
@@ -36,8 +42,8 @@ The showcase pages do not preload their fonts. `load --preload` has the server a
 `load` writes `results/load.json` unless told otherwise, and the report reads four differently named files, so pass `--out` for those:
 
 ```sh
-node tests/perf/bench.mjs load --kit source --out tests/perf/results/load-all-pages.json
-node tests/perf/bench.mjs load --kit source --pages index,forms,interactions --profiles slow4g,3g,flaky --out tests/perf/results/load-slow-networks.json
+node tests/perf/bench.mjs load --out tests/perf/results/load-all-pages.json
+node tests/perf/bench.mjs load --pages index,forms,interactions --profiles slow4g,3g,flaky --out tests/perf/results/load-slow-networks.json
 
 # The full files against the minified files. Run the two one after the other.
 node tests/perf/bench.mjs load --profiles fast4g --kit min --out tests/perf/results/load-fast4g-minified.json

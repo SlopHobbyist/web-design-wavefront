@@ -23,9 +23,11 @@
      UI.keepInView(el)                scroll the nearest scroller, and only
                                       that one, just enough to show el
      UI.refreshScrollbars()           re-find scrollers and re-measure every
-                                      custom scrollbar; needed only when a
-                                      scroller is built outside UI.init and
-                                      its content does not change afterwards
+                                      custom scrollbar; needed only when an
+                                      element already on the page becomes a
+                                      scroller (a class or style added to
+                                      it), since added markup is found on
+                                      its own
      UI.setTheme('light'|'dark'|null) override or clear the theme
      UI.isRTL(el)                     whether text runs right to left there
      UI.icon(name, className)         build an icon: an <svg class="icon">
@@ -1352,6 +1354,13 @@
     /* How long a transition on a surface is followed frame by frame when no
        transitionend turns up to say it finished. See follow(). */
     var FOLLOW_FOR = 1000;
+    /* Properties whose transition repaints a box without moving, sizing,
+       clipping or fading it. See follow(). filter is not here: opacity() is
+       one of the things it can do. */
+    /* Properties whose transition moves, clips or fades nothing outside the
+       element's own box. See follow(). */
+    var OWN_BOX_ONLY = /^(opacity|transform|translate|scale|rotate|visibility|filter|clip-path|backdrop-filter)$/;
+    var PAINT_ONLY = /^(color|background-color|background-image|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?-color|outline-color|box-shadow|text-shadow|fill|stroke|stroke-dashoffset|text-decoration-color|caret-color|accent-color|column-rule-color)$/;
 
     var controllers = [];
     /* Element -> controller, for the listeners that start from an event
@@ -1360,76 +1369,30 @@
     var hovered = null;
     var followUntil = 0;
     var followFrame = 0;
-    var selectors = null;
-    /* How many selectors came out of the stylesheets themselves, as opposed
-       to the handful appended unconditionally below. Zero means the sheets
-       could not be read at all. */
-    var harvested = 0;
     var started = false;
     var drawFrame = 0;
     var measureFrame = 0;
     var scanTimer = 0;
+    /* Elements added, or opened or flipped, since the last scan; see the
+       MutationObserver in start(). */
+    var pending = [];
 
     /* ------------------------------------------------------ finding them */
-    /* Read out of the kit's own stylesheet rather than listed here, so a new
-       overflow rule in the CSS needs no matching edit in this file. That is
-       the whole point of applying to every scroller rather than to an opt-in
-       list: there is nothing to remember when adding one. */
-    function scrollerSelectors() {
-      if (selectors) return selectors;
-      var found = [];
-      function walk(rules) {
-        for (var i = 0; i < rules.length; i++) {
-          var rule = rules[i];
-          /* @media, @supports, @layer — and a nested rule's own parent. */
-          if (rule.cssRules && rule.cssRules.length) walk(rule.cssRules);
-          if (!rule.style || !rule.selectorText) continue;
-          var declared = (rule.style.overflow || '') + ' ' +
-                         (rule.style.overflowY || '') + ' ' +
-                         (rule.style.overflowX || '');
-          if (declared.indexOf('auto') < 0 && declared.indexOf('scroll') < 0) continue;
-          if (found.indexOf(rule.selectorText) < 0) found.push(rule.selectorText);
-        }
-      }
-      Array.prototype.forEach.call(document.styleSheets, function (sheet) {
-        /* A cross-origin sheet throws on .cssRules, and has nothing to say
-           about this kit in any case. */
-        try { walk(sheet.cssRules); } catch (error) {}
-      });
-      harvested = found.length;
-      /* Plus anything scrolled by an inline style or by a component's own JS. */
-      found.push('[style*="overflow"]');
-      /* And the controls the browser scrolls on its own authority. These are
-         the one set no amount of reading document.styleSheets will turn up,
-         because the rule that scrolls them lives in the UA stylesheet, which
-         is not in that list. Without them a textarea with more text than it
-         can show has no bar at all — the native one is hidden and nothing is
-         drawn in its place. */
-      found.push('textarea', 'select[multiple]', 'select[size]');
-      selectors = found;
-      return selectors;
-    }
+    /* Every element is asked whether it scrolls, rather than a list of
+       scrollers kept here, so a new overflow rule in the CSS needs no
+       matching edit in this file. That is the whole point of applying to
+       every scroller rather than to an opt-in list: there is nothing to
+       remember when adding one. It also finds what no stylesheet the page
+       can read says: a textarea, which the browser's own stylesheet scrolls,
+       an inline style, a stylesheet on another origin, and a page opened
+       from disk, which cannot read its own.
 
-    /* A file:// page cannot read its own stylesheet: cssRules throws
-       SecurityError, and this kit is meant to be opened by double-clicking an
-       HTML file as much as by being served. With no rules to read, the
-       scrollers are found by asking the document instead of the CSS.
-
-       Asking every element costs one to two milliseconds on the heaviest page
-       here, which was worth measuring rather than assuming: an earlier
-       version of this skipped anything whose content already fit, and the
-       saving was within the noise — a tenth of a millisecond — while the cost
-       was real, because a box that is declared scrollable but not yet
-       overflowing is exactly the one that has to be claimed BEFORE its
-       content arrives. */
-    function sheetsUnreadable() {
-      /* Counted before the unconditional selectors are appended, so that
-         adding one of those can never be mistaken for a sheet having been
-         read — which is exactly the way this got it wrong once. */
-      scrollerSelectors();
-      return harvested === 0;
-    }
-
+       This used to read the selectors out of the stylesheets and query only
+       those. Reading them cost 21-25ms at a 4x CPU slowdown on every page,
+       whatever was on it: the browser builds a style object for each of some
+       1500 rules to answer. Asking every element costs 3ms on the index page
+       and 14ms on the heaviest page here, at the same slowdown, and after
+       start-up only what has changed is asked again. */
     function sweep(root) {
       var nodes = root.querySelectorAll('*');
       for (var i = 0; i < nodes.length; i++) consider(nodes[i]);
@@ -1437,28 +1400,40 @@
 
     function consider(el) {
       if (!el || el.nodeType !== 1) return;
+      /* The computed style first: nearly every element is turned away here,
+         and it is cheaper than the checks below. A box that is declared
+         scrollable but not yet overflowing is still claimed: it is exactly
+         the one that has to be claimed BEFORE its content arrives. */
+      var style = window.getComputedStyle(el);
+      if (!SCROLLS.test(style.overflowY) && !SCROLLS.test(style.overflowX)) return;
       if (el.dataset.boundScrollbar) return;
       if (el.classList.contains('scrollbar') || el.closest('.scrollbar')) return;
       if (el.closest(OPT_OUT)) return;
-      var style = window.getComputedStyle(el);
-      if (!SCROLLS.test(style.overflowY) && !SCROLLS.test(style.overflowX)) return;
       attach(el, style);
     }
 
     function scan(root) {
       root = root || document;
-      if (sheetsUnreadable()) sweep(root);
-      scrollerSelectors().forEach(function (selector) {
-        var matched;
-        /* A selector can be perfectly valid in a stylesheet and still throw
-           here — a vendor pseudo-element, for one. */
-        try { matched = $$(selector, root); } catch (error) { return; }
-        matched.forEach(consider);
-      });
+      sweep(root);
       /* init may be handed the scroller itself rather than an ancestor. */
       if (root.nodeType === 1) consider(root);
-      /* The document, which no selector in the sheet reaches by name. */
+      /* The document, which querySelectorAll('*') does not return. */
       consider(document.scrollingElement || document.documentElement);
+    }
+
+    /* What the MutationObserver collected, asked in one go. An element inside
+       another one on the list is covered by that one's sweep. */
+    function scanPending() {
+      var list = pending;
+      pending = [];
+      if (list.length > 200) { scan(document); return; }
+      list.forEach(function (el) {
+        if (!el.isConnected) return;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] !== el && list[i].isConnected && list[i].contains(el)) return;
+        }
+        scan(el);
+      });
     }
 
     /* ------------------------------------------------------------ measure */
@@ -2066,7 +2041,8 @@
       if (scanTimer) return;
       scanTimer = window.setTimeout(function () {
         scanTimer = 0;
-        refresh();
+        scanPending();
+        scheduleMeasure();
       }, 150);
     }
 
@@ -2160,26 +2136,64 @@
          followed frame by frame until it ends, and that is the only time the
          bars read opacity at all. This is what stopped a closed panel's bar
          hanging on screen for the length of the panel's exit. */
+      /* Whose bars to redraw while following: those listed, or all of them. */
+      var followed = [];
+      var followAll = false;
+      /* The transitions and animations being followed: { target, name, until }. */
+      var running = [];
       function follow(event) {
         var target = event.target;
         if (!target || target.nodeType !== 1) return;
-        var holds = false;
-        for (var i = 0; i < controllers.length && !holds; i++) {
+        /* A change of color moves and fades nothing. Switching the theme
+           starts a color transition on most of the page, body included, and
+           body holds every scroller; following those redrew every bar on the
+           page for a second, 45-70ms of script at a 4x CPU slowdown, to put
+           each one back where it already was. transitionrun fires once per
+           property, so an element that fades as well as changing color is
+           still followed through its opacity. Animations carry no property
+           name and are always followed. */
+        if (event.propertyName && PAINT_ONLY.test(event.propertyName)) return;
+        var held = [];
+        for (var i = 0; i < controllers.length; i++) {
           var candidate = controllers[i];
-          if (!candidate.page && (target === candidate.el || target.contains(candidate.el))) holds = true;
+          if (!candidate.page && (target === candidate.el || target.contains(candidate.el))) held.push(candidate);
         }
-        if (!holds) return;
+        if (!held.length) return;
+        /* A transform, a fade or a clip moves only what is inside the element
+           doing it, so only the bars of the scrollers in there are redrawn.
+           Anything else (a width, a height, a margin, and every keyframe
+           animation, which may animate any of those) can move a scroller
+           anywhere on the page, so every bar is. Opening a drawer used to
+           redraw every scroller on the page each frame of its slide, most of
+           them with nothing to show: 60-90ms of script at a 4x CPU slowdown. */
+        if (event.propertyName && OWN_BOX_ONLY.test(event.propertyName)) {
+          held.forEach(function (controller) {
+            if (followed.indexOf(controller) < 0) followed.push(controller);
+          });
+        } else {
+          followAll = true;
+        }
         var now = window.performance ? window.performance.now() : Date.now();
         var ending = event.type === 'transitionend' || event.type === 'transitioncancel' ||
                      event.type === 'animationend' || event.type === 'animationcancel';
-        followUntil = ending ? Math.max(followUntil, now + 50) : now + FOLLOW_FOR;
+        /* Each transition is followed until it ends, or for FOLLOW_FOR if its
+           end never comes, and following stops a little after the last one
+           still running. This used to stretch every follow to the full
+           FOLLOW_FOR, ending or not: a 300ms slide was drawn for a second. */
+        var name = event.propertyName || event.animationName || '';
+        running = running.filter(function (entry) {
+          return entry.until > now && !(entry.target === target && entry.name === name);
+        });
+        if (!ending) running.push({ target: target, name: name, until: now + FOLLOW_FOR });
+        followUntil = now + 50;
+        running.forEach(function (entry) { followUntil = Math.max(followUntil, entry.until); });
         if (!followFrame) followFrame = window.requestAnimationFrame(followStep);
       }
       function followStep(now) {
         /* Drawn synchronously rather than through scheduleDraw, which would
            only land on the frame after this one and run a frame behind the
            surface it is supposed to be tracking. */
-        controllers.slice().forEach(function (controller) {
+        (followAll ? controllers : followed).slice().forEach(function (controller) {
           if (controller.broken) return;
           try { draw(controller); } catch (error) { controller.broken = true; }
         });
@@ -2187,6 +2201,8 @@
           followFrame = window.requestAnimationFrame(followStep);
         } else {
           followFrame = 0;
+          followed = [];
+          followAll = false;
           /* One more pass with followFrame clear, so the fades it settled on
              are the ones cached. */
           controllers.forEach(function (controller) { controller.fade = undefined; });
@@ -2210,10 +2226,27 @@
              rather than the debounce: data-open is how every surface in the
              kit is shown and hidden, and a scroller inside one that has just
              opened would otherwise wait 150ms for its bar. */
+          var opened = false, changed = false;
           for (var i = 0; i < records.length; i++) {
-            if (records[i].type === 'attributes') { scheduleDraw(); break; }
+            var record = records[i];
+            if (record.type === 'attributes') { opened = true; changed = true; continue; }
+            /* New markup is asked whether it scrolls; anything else only
+               needs measuring again. The bars going in and out of the page
+               are neither, and are left out. */
+            for (var j = 0; j < record.addedNodes.length; j++) {
+              var node = record.addedNodes[j];
+              if (node.nodeType === 1 && node.classList.contains('scrollbar')) continue;
+              if (node.nodeType === 1) pending.push(node);
+              changed = true;
+            }
+            for (var k = 0; k < record.removedNodes.length; k++) {
+              var gone = record.removedNodes[k];
+              if (gone.nodeType === 1 && gone.classList.contains('scrollbar')) continue;
+              changed = true;
+            }
           }
-          scheduleScan();
+          if (opened) scheduleDraw();
+          if (changed) scheduleScan();
         });
         /* dir is watched as well as content, because which edge the bar
            belongs on is a question of direction, and the kit lets a page or a
@@ -2229,11 +2262,12 @@
       }
 
       /* A web font landing re-wraps text and so changes nearly every
-         scrollHeight on the page. */
+         scrollHeight on the page. Neither it nor the load event adds a
+         scroller, so nothing is looked for again. */
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(refresh);
+        document.fonts.ready.then(scheduleMeasure);
       }
-      on(window, 'load', refresh);
+      on(window, 'load', function () { scheduleMeasure(); });
     }
 
     function refresh() {

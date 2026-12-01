@@ -23,25 +23,23 @@
 
 ## Performance Metrics Table
 
-First pass, Chromium only. The harness, the comparison pages and how to re-run all of this are in `tests/perf/`. Unless a row or column says "minified", a number here is for the full `design_language.css` and `design_language.js`, which is not what the showcase pages link any more: they link the minified files. What is still to do about these findings is in `TODO.md`.
+Chromium only. The harness, the comparison pages and how to re-run all of this are in `tests/perf/`. What is still to do about these findings is in `TODO.md`.
 
-The size table and the comparison against other frameworks were measured again after the icon font was replaced by an SVG sprite (`TODO.md`, part 2), and findings 1 to 4 and 8 are written from that run. The showcase-page tables, and findings 6, 7 and 9 to 11, are from the first pass and still have the icon font in them.
-
-The fallback font faces (`TODO.md`, part 3) came after all of that. Finding 5 and "Fonts: layout shift and preloading" are written from runs made with them. The size table includes them: they add 0.6 KB to the minified stylesheet after gzip. Nothing else has been measured again, so the comparison tables are for the stylesheet without them, and the layout shift in the showcase tables is out of date.
+The showcase-page tables were measured again on 2026-12-01, against the minified files the pages link, with the SVG icon sprite, the fallback font faces and the cheaper drawn scrollbars (`TODO.md`, parts 2, 3 and 5) in place. Two tables use the full `design_language.js` instead, because they need its names: script start-up and coverage. The table of sources against minified files is from the first pass, with the icon font. The size table and the comparison against other frameworks were measured after the icon font went and before the fallback faces and the scrollbar change: the faces add 0.6 KB to the minified stylesheet after gzip, which the size table includes and the comparison does not.
 
 ### What the numbers show
 
 1. **The kit loads faster than the JavaScript component frameworks on every measure.** For the same screen on Fast 4G with a 4× slower CPU, main content appears at 708 ms with the full files, against 920 ms for MUI + React and 1152 ms for Vuetify + Vue. It runs 68 ms of script where they run 240 and 249 ms, and holds 1.7 MB of JavaScript heap where they hold 4.7 and 6.5 MB. Interactions paint in 32–48 ms, against 48–96 ms for MUI and 48–72 ms for Vuetify.
 2. **With the full files, it is heavier and slower than Bootstrap and Materialize.** The same screen costs 237 KB over the wire with the kit, 201 KB with Bootstrap, 181 KB with Materialize, and 221 KB with MUI. On Slow 4G main content appears at 2.28 s, against 1.74 s for Bootstrap and 1.56 s for Materialize.
 3. **With the minified files it is the lightest of the five, and level with Bootstrap.** `design_language.min.js` is 110 KB against 305 KB and `design_language.min.css` is 174 KB against 319 KB. Gzipped, the two together are 60 KB against 155 KB. The same screen is then 142 KB over the wire, against 181 KB for Materialize, 201 KB for Bootstrap and 221 KB for MUI. It shows its main content level with Bootstrap on Fast 4G (628 ms against 636 ms) and on Slow 4G (1.73 s against 1.74 s). Materialize stays ahead on both (588 ms and 1.56 s). Each of the sixteen showcase pages is 94 KB lighter with the minified files and shows its main content 60 to 128 ms sooner on Fast 4G; script time and blocking time do not move, since the browser runs the same code either way. So the README's "loads lighter than using an existing UI framework" holds by weight against everything measured, as long as the minified files are the ones linked, and by speed against everything except Materialize. The minified files were checked against the full ones in a browser, on every showcase page: see `tests/minify/verify.mjs`.
-4. **The icon font was a third of the page weight and the last thing to arrive. It is gone.** The comparison screen sent 192 KB of fonts out of 347 KB, and 125 KB of that was the icon font, more than the stylesheet or the script. A font is only found once the stylesheet has been parsed, so on Slow 4G every icon was blank until 3.3 s with the minified files. Icons are now symbols in a 13.5 KB SVG sprite, and the same screen sends 110 KB less. The old page and the new one were loaded in turn, twice each (`node tests/perf/bench.mjs compare --candidates wavefront,wavefront-min`, on the commit before the change and on the one that made it). On Slow 4G with the minified files the sprite is in at 1.4 s, ahead of the first paint; the last font lands at 2.77 s where it landed at 3.35 s, and the page has finished loading 0.64 s sooner. On Fast 4G the last font lands 80 ms sooner. Style and layout take about 20 ms less at 4× slowdown (190–204 ms against 214–230 ms). What it costs is the first paint on Slow 4G, which comes about 90 ms later (1.76 s against 1.66 s): the sprite is fetched alongside the stylesheet and shares the connection with it, where the icon font waited for the stylesheet to finish. On Fast 4G and on a desktop the first paint moves by 10 ms or less. The longest task at 4× slowdown is also about 5 ms longer (56–65 ms against 51–56 ms), which puts it past 50 ms on every run and is why the tables now show a few milliseconds of blocking time for the kit where they showed none. The two text fonts are what arrives last now: 67 KB, still found only once the stylesheet has been parsed. The slow-network figures for the showcase pages (fonts landing at 4.1 s on Slow 4G, 5.3 s when the connection stalls, 14 s on 3G) are from before the change.
+4. **The icon font was a third of the page weight and the last thing to arrive. It is gone.** The comparison screen sent 192 KB of fonts out of 347 KB, and 125 KB of that was the icon font, more than the stylesheet or the script. A font is only found once the stylesheet has been parsed, so on Slow 4G every icon was blank until 3.3 s with the minified files. Icons are now symbols in a 13.5 KB SVG sprite, and the same screen sends 110 KB less. The old page and the new one were loaded in turn, twice each (`node tests/perf/bench.mjs compare --candidates wavefront,wavefront-min`, on the commit before the change and on the one that made it). On Slow 4G with the minified files the sprite is in at 1.4 s, ahead of the first paint; the last font lands at 2.77 s where it landed at 3.35 s, and the page has finished loading 0.64 s sooner. On Fast 4G the last font lands 80 ms sooner. Style and layout take about 20 ms less at 4× slowdown (190–204 ms against 214–230 ms). What it costs is the first paint on Slow 4G, which comes about 90 ms later (1.76 s against 1.66 s): the sprite is fetched alongside the stylesheet and shares the connection with it, where the icon font waited for the stylesheet to finish. On Fast 4G and on a desktop the first paint moves by 10 ms or less. The longest task at 4× slowdown is also about 5 ms longer (56–65 ms against 51–56 ms), which puts it past 50 ms on every run and is why the tables now show a few milliseconds of blocking time for the kit where they showed none. The two text fonts are what arrives last now: 67 KB, still found only once the stylesheet has been parsed. On the showcase pages the fonts now land at 3.0–3.3 s on Slow 4G, 4.6–4.8 s when the connection stalls and 10.0–10.5 s on 3G, where they landed at 4.1 s, 5.3 s and 14 s with the icon font and the full files.
 5. **Content moved when the fonts arrived. It now stays put, or close to it.** The forms page had a layout shift of 0.14 on every throttled profile, over the 0.1 that counts as good. No component was at fault: its first paragraph took three lines in the fallback face and four in Roboto, which pushed everything under it down a line, and Chrome counts a word that jumps from the end of one line to the start of the next as having crossed the whole width. A second page went over the limit at a width the benchmark does not have: surfaces, 0.12 at 768 px. Three changes deal with it. Each web font now has a fallback face sized to match it. Text widths are in `em` rather than `ch`, because a box measured in `ch` is a different width in the fallback face (this was surfaces). And the forms paragraph is a few words shorter: it overflowed its first line by a few pixels, and the matched fallback alone left it at 0.136. On forms it is now 0.001 or less. The figures for all pages are below.
 6. **A stored theme choice was applied after first paint on a first visit. A few lines in the page's `<head>` fix it.** The script is deferred, and it is the script that reads the stored theme, so a cold load painted in the system theme and switched up to 200 ms later. A repeat visit, with the script cached, applied it in time. The showcase pages now set the theme from an inline script above the stylesheet (`README.md`, "Theme"). A page without it behaves as before.
-7. **Start-up script time is almost all the page's first layout.** `design_language.js` takes 240–470 ms from its first line to the end of `UI.init()` at 4× slowdown. Of that, 160–330 ms is the first style and layout pass, forced when the script first reads geometry, and 30–85 ms is the behaviors' own work. The scrollbar behavior is a flat 22–25 ms of that on every page, whatever is on it. No other behavior is over 13 ms.
-8. **The stylesheet costs more to apply than Bootstrap's.** For the same screen, style and layout take 193 ms with the kit and 132 ms with Bootstrap (Fast 4G, 4× CPU). The minified stylesheet takes 190 ms: it is the rules that cost, not the bytes.
-9. **Busy pages block the main thread on a slow phone.** Blocking time on Fast 4G is 190–284 ms on forms, interactions and patterns, and 38–116 ms on the other thirteen pages.
-10. **The drawn scrollbars are cheap while scrolling and add work after interactions.** Scrolling costs 1.0 ms of script a frame with them and 0.4 ms without, with no slow frames either way. Toggling the theme or opening the drawer runs 43–90 ms of script with them and 2–8 ms without. That work lands after the frame is painted, so the response is no slower.
-11. **A page uses a small part of what it downloads.** On load, a showcase page matches 7–25% of the stylesheet's rules and executes 28–51% of the script. There is currently no way to load less than all of it.
+7. **Start-up script time is mostly the page's first layout.** `design_language.js` takes 164–324 ms from its first line to the end of `UI.init()` at 4× slowdown. On twelve pages 132–297 ms of that is the first style and layout pass, forced when the script first reads geometry. On the four largest (data, forms, interactions, patterns) the browser has laid the page out before the deferred script runs, so the pass is not in the script's time, which is 83–172 ms. The behaviors' own work is 16–35 ms on most pages and 69–85 ms on forms and interactions, which also spend 57–65 ms re-laying out the page between one behavior and the next. The scrollbar behavior used to be a flat 22–25 ms on every page, whatever was on it, because it read the selectors of all 1500 rules out of the stylesheet; it now asks each element instead, and takes 5–15 ms. Interleaved with the committed version on Fast 4G, that took 16–23 ms of script off the load of each of the four pages timed (index, forms, interactions, patterns), with blocking time and the longest task a little lower and first paint unchanged.
+8. **Style and layout cost more than Bootstrap's, and most of it is text, not selectors.** For the same screen, style and layout take 193 ms with the kit and 132 ms with Bootstrap (Fast 4G, 4× CPU), and 190 ms with the minified stylesheet. A trace of a showcase page's load (`tests/perf/profile-style.mjs`, desktop viewport, 4× CPU) puts style recalculation at 31–162 ms and layout at 220–550 ms. Matching selectors is a small part of the style time: 7–34 ms even with Chrome's selector statistics slowing it down, and no selector stands out. Layout is mostly shaping text. The first use of each font face is expensive, in shaping and in loading the file (80–90 ms of `index`'s first 125–175 ms layout), and when the web fonts land every line is shaped again: 76 ms on `index`, about 200 ms on `interactions`. The fallback faces add nothing measurable; without web fonts, layout on `interactions` took 326 ms instead of 523. `TODO.md`, part 6, has the details.
+9. **Busy pages block the main thread on a slow phone.** Blocking time on Fast 4G is 124–249 ms on patterns, forms and interactions, and 5–80 ms on the other thirteen pages.
+10. **The drawn scrollbars are cheap while scrolling, and now cheap after interactions too.** Scrolling costs 0.8–0.9 ms of script a frame with them and 0.4 ms without, with no slow frames either way. Toggling the theme ran 43–73 ms of script with them, because every color transition on the page was followed as if it could move a bar; it now runs 1–6 ms, the same as without them. Opening the drawer ran 49–90 ms, redrawing every bar on the page for a full second; it now redraws only the drawer's, until its slide ends, and runs 19–22 ms against 5–6 ms without. Either way the work lands after the frame is painted, so the response was never slower.
+11. **A page uses a small part of what it downloads.** On load, a showcase page matches 7–25% of the stylesheet's rules and executes 29–51% of the script. There is currently no way to load less than all of it.
 
 ### Fonts: layout shift and preloading
 
@@ -173,57 +171,57 @@ Click to the next painted frame.
 
 | Page | Transfer | FCP | LCP | Fonts in | Load | TBT | Longest task | CLS | Warm LCP | Warm TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| accessibility | 389.6 | 120 | 120 | 149 | 132 | 0 | 77 | 0.004 | 96 | 0 |
-| buttons | 385.6 | 104 | 104 | 126 | 117 | 0 | 59 | 0.013 | 88 | 0 |
-| content | 385.7 | 128 | 128 | 151 | 140 | 0 | 66 | 0.002 | 108 | 0 |
-| data | 388.7 | 104 | 104 | 154 | 142 | 0 | 0 | 0.031 | 100 | 0 |
-| feedback | 385.6 | 112 | 112 | 119 | 95 | 0 | 0 | 0.000 | 76 | 0 |
-| forms | 389.8 | 124 | 124 | 187 | 179 | 0 | 50 | 0.000 | 168 | 0 |
-| foundations | 386.7 | 96 | 96 | 141 | 133 | 0 | 0 | 0.000 | 100 | 0 |
-| index | 381.4 | 84 | 84 | 104 | 90 | 0 | 0 | 0.023 | 76 | 0 |
-| interactions | 396.2 | 108 | 108 | 193 | 177 | 0 | 0 | 0.022 | 144 | 0 |
-| layout | 385.3 | 116 | 116 | 134 | 116 | 0 | 54 | 0.001 | 84 | 0 |
-| marketing | 386.2 | 96 | 96 | 133 | 119 | 0 | 0 | 0.000 | 92 | 0 |
-| media | 385.5 | 100 | 100 | 125 | 118 | 0 | 60 | 0.000 | 104 | 0 |
-| navigation | 384.9 | 96 | 96 | 127 | 121 | 0 | 0 | 0.000 | 88 | 0 |
-| patterns | 392.4 | 128 | 128 | 173 | 161 | 0 | 78 | 0.001 | 128 | 0 |
-| selection | 383.5 | 92 | 92 | 106 | 103 | 0 | 0 | 0.000 | 88 | 0 |
-| surfaces | 384.6 | 88 | 88 | 122 | 114 | 0 | 0 | 0.011 | 80 | 0 |
+| accessibility | 185.6 | 108 | 108 | 129 | 99 | 0 | 66 | 0.000 | 108 | 0 |
+| buttons | 181.6 | 76 | 76 | 105 | 81 | 0 | 0 | 0.000 | 88 | 0 |
+| content | 181.7 | 100 | 100 | 127 | 98 | 0 | 0 | 0.000 | 108 | 0 |
+| data | 184.6 | 104 | 104 | 128 | 97 | 0 | 64 | 0.000 | 104 | 0 |
+| feedback | 181.5 | 72 | 72 | 93 | 73 | 0 | 0 | 0.000 | 80 | 0 |
+| forms | 185.8 | 88 | 88 | 145 | 140 | 0 | 0 | 0.000 | 96 | 0 |
+| foundations | 182.7 | 88 | 88 | 117 | 86 | 0 | 0 | 0.000 | 92 | 0 |
+| index | 177.4 | 64 | 64 | 81 | 77 | 0 | 0 | 0.005 | 72 | 0 |
+| interactions | 192.3 | 100 | 100 | 172 | 166 | 0 | 0 | 0.001 | 132 | 0 |
+| layout | 181.3 | 80 | 80 | 100 | 77 | 0 | 0 | 0.000 | 80 | 0 |
+| marketing | 182.2 | 92 | 92 | 110 | 103 | 0 | 50 | 0.000 | 88 | 0 |
+| media | 181.4 | 96 | 96 | 104 | 100 | 0 | 0 | 0.000 | 88 | 0 |
+| navigation | 180.9 | 88 | 88 | 110 | 87 | 0 | 54 | 0.000 | 88 | 0 |
+| patterns | 188.4 | 116 | 116 | 145 | 105 | 0 | 72 | 0.000 | 108 | 0 |
+| selection | 179.4 | 72 | 72 | 87 | 67 | 0 | 0 | 0.000 | 76 | 0 |
+| surfaces | 180.6 | 84 | 84 | 100 | 93 | 0 | 0 | 0.000 | 84 | 0 |
 
 ### Showcase pages: Mobile, Fast 4G, 4x CPU
 
 | Page | Transfer | FCP | LCP | Fonts in | Load | TBT | Longest task | CLS | Warm LCP | Warm TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| accessibility | 389.6 | 880 | 880 | 1412 | 1381 | 116 | 138 | 0.000 | 528 | 129 |
-| buttons | 385.6 | 816 | 816 | 1307 | 1269 | 64 | 104 | 0.000 | 428 | 94 |
-| content | 385.7 | 896 | 896 | 1393 | 1374 | 94 | 135 | 0.000 | 548 | 133 |
-| data | 388.7 | 880 | 880 | 1400 | 1351 | 103 | 132 | 0.000 | 564 | 136 |
-| feedback | 385.6 | 792 | 792 | 1224 | 1189 | 48 | 85 | 0.000 | 364 | 70 |
-| forms | 389.8 | 824 | 824 | 1366 | 1315 | 210 | 158 | 0.138 | 632 | 169 |
-| foundations | 386.7 | 872 | 872 | 1381 | 1357 | 86 | 133 | 0.000 | 496 | 123 |
-| index | 381.4 | 712 | 712 | 1144 | 1127 | 42 | 83 | 0.000 | 316 | 25 |
-| interactions | 396.2 | 904 | 904 | 1535 | 1480 | 284 | 213 | 0.000 | 724 | 306 |
-| layout | 385.3 | 788 | 788 | 1251 | 1224 | 51 | 93 | 0.000 | 396 | 82 |
-| marketing | 386.2 | 844 | 844 | 1332 | 1297 | 67 | 109 | 0.000 | 460 | 125 |
-| media | 385.5 | 800 | 800 | 1268 | 1237 | 64 | 95 | 0.000 | 424 | 93 |
-| navigation | 384.9 | 824 | 824 | 1292 | 1254 | 66 | 103 | 0.000 | 436 | 106 |
-| patterns | 392.4 | 912 | 912 | 1508 | 1461 | 190 | 199 | 0.000 | 620 | 200 |
-| selection | 383.5 | 748 | 748 | 1183 | 1168 | 38 | 79 | 0.000 | 320 | 45 |
-| surfaces | 384.6 | 796 | 796 | 1250 | 1219 | 54 | 87 | 0.000 | 404 | 82 |
+| accessibility | 185.6 | 748 | 748 | 1207 | 1053 | 80 | 122 | 0.000 | 420 | 81 |
+| buttons | 181.6 | 696 | 696 | 1108 | 996 | 43 | 93 | 0.000 | 344 | 78 |
+| content | 181.7 | 792 | 792 | 1213 | 1074 | 65 | 115 | 0.000 | 428 | 75 |
+| data | 184.6 | 752 | 752 | 1199 | 1060 | 72 | 120 | 0.000 | 420 | 88 |
+| feedback | 181.5 | 668 | 668 | 1050 | 945 | 31 | 78 | 0.000 | 312 | 40 |
+| forms | 185.8 | 724 | 724 | 1216 | 1027 | 207 | 156 | 0.001 | 480 | 111 |
+| foundations | 182.7 | 748 | 748 | 1182 | 1032 | 73 | 123 | 0.000 | 380 | 84 |
+| index | 177.4 | 616 | 616 | 979 | 911 | 5 | 55 | 0.000 | 268 | 19 |
+| interactions | 192.3 | 780 | 780 | 1353 | 1111 | 249 | 183 | 0.000 | 364 | 329 |
+| layout | 181.3 | 688 | 688 | 1086 | 978 | 37 | 87 | 0.000 | 336 | 49 |
+| marketing | 182.2 | 700 | 700 | 1127 | 1010 | 47 | 97 | 0.000 | 364 | 72 |
+| media | 181.4 | 688 | 688 | 1072 | 973 | 34 | 84 | 0.000 | 348 | 54 |
+| navigation | 180.9 | 716 | 716 | 1110 | 999 | 43 | 93 | 0.000 | 372 | 53 |
+| patterns | 188.4 | 796 | 796 | 1308 | 1108 | 124 | 157 | 0.000 | 372 | 203 |
+| selection | 179.4 | 664 | 664 | 1026 | 946 | 22 | 72 | 0.000 | 288 | 35 |
+| surfaces | 180.6 | 684 | 684 | 1061 | 966 | 30 | 80 | 0.000 | 324 | 45 |
 
 ### Showcase pages: slow and unstable networks
 
 | Conditions | Page | FCP | LCP | Fonts in | Load | TBT | CLS | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile, Slow 4G, 4x CPU | index | 2212 | 2212 | 4104 | 4076 | 35 | 0.003 | 372 |
-| Mobile, Slow 4G, 4x CPU | forms | 2344 | 2344 | 4243 | 4196 | 269 | 0.140 | 428 |
-| Mobile, Slow 4G, 4x CPU | interactions | 2392 | 2392 | 4308 | 4243 | 351 | 0.000 | 496 |
-| Mobile, 3G, 6x CPU | index | 7460 | 7460 | 14151 | 14106 | 126 | 0.003 | 612 |
-| Mobile, 3G, 6x CPU | forms | 7680 | 7680 | 14411 | 14336 | 638 | 0.140 | 584 |
-| Mobile, 3G, 6x CPU | interactions | 7832 | 7832 | 14617 | 14498 | 826 | 0.000 | 648 |
-| Mobile, Slow 4G + stalls, 4x CPU | index | 2180 | 2180 | 5422 | 5395 | 83 | 0.000 | 384 |
-| Mobile, Slow 4G + stalls, 4x CPU | forms | 2332 | 2332 | 5261 | 5224 | 293 | 0.140 | 416 |
-| Mobile, Slow 4G + stalls, 4x CPU | interactions | 2416 | 2416 | 5380 | 5307 | 350 | 0.001 | 484 |
+| Mobile, Slow 4G, 4x CPU | index | 1748 | 1748 | 2956 | 2891 | 5 | 0.000 | 272 |
+| Mobile, Slow 4G, 4x CPU | forms | 1844 | 1844 | 3165 | 2987 | 210 | 0.001 | 340 |
+| Mobile, Slow 4G, 4x CPU | interactions | 1908 | 1908 | 3283 | 3080 | 245 | 0.000 | 364 |
+| Mobile, 3G, 6x CPU | index | 5792 | 5792 | 9969 | 9860 | 70 | 0.000 | 432 |
+| Mobile, 3G, 6x CPU | forms | 5960 | 5960 | 10322 | 10024 | 374 | 0.001 | 340 |
+| Mobile, 3G, 6x CPU | interactions | 6084 | 6084 | 10508 | 10143 | 497 | 0.000 | 472 |
+| Mobile, Slow 4G + stalls, 4x CPU | index | 1684 | 1684 | 4604 | 4581 | 6 | 0.000 | 280 |
+| Mobile, Slow 4G + stalls, 4x CPU | forms | 1792 | 1792 | 4687 | 4650 | 194 | 0.001 | 344 |
+| Mobile, Slow 4G + stalls, 4x CPU | interactions | 1852 | 1852 | 4791 | 4742 | 242 | 0.000 | 368 |
 
 ### Showcase pages, sources against minified files: Mobile, Fast 4G, 4x CPU
 
@@ -254,43 +252,43 @@ The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is t
 
 | Page | Variant | Scrollbars | Frame median | Frame p95 | Frames over 25 ms (of 180) | Script per frame | Style+layout per frame |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| index | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.92 | 0.43 |
-| forms | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.94 | 0.56 |
-| interactions | drawn scrollbars on | 2 | 8.4 | 8.5 | 0 | 1.05 | 0.61 |
-| patterns | drawn scrollbars on | 4 | 8.4 | 16.8 | 0 | 1.10 | 0.93 |
-| index | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.40 | 0.06 |
-| forms | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.38 | 0.22 |
-| interactions | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.37 | 0.23 |
-| patterns | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.38 | 0.47 |
+| index | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.89 | 0.42 |
+| forms | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.87 | 0.49 |
+| interactions | drawn scrollbars on | 2 | 8.4 | 8.5 | 0 | 0.93 | 0.54 |
+| patterns | drawn scrollbars on | 4 | 8.4 | 8.5 | 0 | 0.81 | 0.78 |
+| index | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.39 | 0.05 |
+| forms | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.45 | 0.22 |
+| interactions | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.37 | 0.21 |
+| patterns | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.36 | 0.44 |
 
 ### Interactions on showcase pages (Desktop viewport, 4x CPU)
 
 | Page | Variant | Interaction | To next paint | Script | Style |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| index | drawn scrollbars on | Toggle theme | 40 | 73 | 108 |
-| index | drawn scrollbars on | Toggle theme back | 32 | 43 | 107 |
-| index | drawn scrollbars on | Open drawer | 32 | 49 | 37 |
-| forms | drawn scrollbars on | Toggle theme | 120 | 78 | 210 |
-| forms | drawn scrollbars on | Toggle theme back | 96 | 58 | 214 |
-| forms | drawn scrollbars on | Open drawer | 88 | 78 | 69 |
-| interactions | drawn scrollbars on | Toggle theme | 136 | 82 | 240 |
-| interactions | drawn scrollbars on | Toggle theme back | 136 | 71 | 275 |
-| interactions | drawn scrollbars on | Open drawer | 112 | 90 | 86 |
-| patterns | drawn scrollbars on | Toggle theme | 112 | 73 | 239 |
-| patterns | drawn scrollbars on | Toggle theme back | 104 | 65 | 257 |
-| patterns | drawn scrollbars on | Open drawer | 88 | 87 | 92 |
-| index | drawn scrollbars off | Toggle theme | 40 | 5 | 97 |
-| index | drawn scrollbars off | Toggle theme back | 24 | 2 | 107 |
-| index | drawn scrollbars off | Open drawer | 32 | 5 | 35 |
-| forms | drawn scrollbars off | Toggle theme | 104 | 6 | 221 |
-| forms | drawn scrollbars off | Toggle theme back | 88 | 4 | 216 |
-| forms | drawn scrollbars off | Open drawer | 80 | 7 | 72 |
-| interactions | drawn scrollbars off | Toggle theme | 136 | 8 | 237 |
-| interactions | drawn scrollbars off | Toggle theme back | 144 | 6 | 274 |
-| interactions | drawn scrollbars off | Open drawer | 112 | 8 | 96 |
-| patterns | drawn scrollbars off | Toggle theme | 104 | 7 | 217 |
-| patterns | drawn scrollbars off | Toggle theme back | 104 | 4 | 265 |
-| patterns | drawn scrollbars off | Open drawer | 96 | 8 | 84 |
+| index | drawn scrollbars on | Toggle theme | 48 | 4 | 116 |
+| index | drawn scrollbars on | Toggle theme back | 32 | 1 | 111 |
+| index | drawn scrollbars on | Open drawer | 40 | 19 | 35 |
+| forms | drawn scrollbars on | Toggle theme | 112 | 4 | 215 |
+| forms | drawn scrollbars on | Toggle theme back | 80 | 3 | 200 |
+| forms | drawn scrollbars on | Open drawer | 72 | 19 | 60 |
+| interactions | drawn scrollbars on | Toggle theme | 136 | 5 | 262 |
+| interactions | drawn scrollbars on | Toggle theme back | 112 | 3 | 244 |
+| interactions | drawn scrollbars on | Open drawer | 88 | 22 | 75 |
+| patterns | drawn scrollbars on | Toggle theme | 112 | 6 | 229 |
+| patterns | drawn scrollbars on | Toggle theme back | 80 | 2 | 217 |
+| patterns | drawn scrollbars on | Open drawer | 72 | 20 | 72 |
+| index | drawn scrollbars off | Toggle theme | 32 | 4 | 90 |
+| index | drawn scrollbars off | Toggle theme back | 32 | 2 | 108 |
+| index | drawn scrollbars off | Open drawer | 32 | 5 | 30 |
+| forms | drawn scrollbars off | Toggle theme | 104 | 5 | 213 |
+| forms | drawn scrollbars off | Toggle theme back | 80 | 3 | 205 |
+| forms | drawn scrollbars off | Open drawer | 72 | 6 | 64 |
+| interactions | drawn scrollbars off | Toggle theme | 128 | 6 | 266 |
+| interactions | drawn scrollbars off | Toggle theme back | 112 | 3 | 243 |
+| interactions | drawn scrollbars off | Open drawer | 96 | 6 | 77 |
+| patterns | drawn scrollbars off | Toggle theme | 104 | 4 | 227 |
+| patterns | drawn scrollbars off | Toggle theme back | 80 | 2 | 221 |
+| patterns | drawn scrollbars off | Open drawer | 72 | 5 | 68 |
 
 ### Script start-up (Desktop viewport, 4x CPU)
 
@@ -298,22 +296,22 @@ The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is t
 
 | Page | DOM nodes | Script run | First layout | Re-layout between behaviors | Behaviors | Slowest behaviors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| accessibility | 740 | 371 | 280 | 23 | 41 | scrollbar 24, datepicker 4, popover 3, siteNav 1 |
-| buttons | 452 | 286 | 222 | 15 | 33 | scrollbar 23, siteNav 1, toolbar 1, scrollSpy 1 |
-| content | 395 | 366 | 320 | 10 | 29 | scrollbar 22, siteNav 1, scrollSpy 1, picker 1 |
-| data | 1006 | 356 | 294 | 15 | 36 | scrollbar 24, virtualList 3, radial 1, siteNav 1 |
-| feedback | 440 | 264 | 206 | 13 | 34 | scrollbar 25, siteNav 1, progressRing 1, dialog 1 |
-| forms | 1005 | 412 | 255 | 67 | 80 | scrollbar 24, timepicker 11, picker 7, popover 4 |
-| foundations | 518 | 339 | 287 | 9 | 29 | scrollbar 22, siteNav 1, scrollSpy 1, picker 1 |
-| index | 240 | 239 | 163 | 30 | 31 | scrollbar 24, siteNav 1, siteIndex 1, picker 1 |
-| interactions | 1896 | 473 | 328 | 67 | 86 | scrollbar 25, timepicker 12, colorpicker 8, popover 7 |
-| layout | 499 | 278 | 210 | 15 | 32 | scrollbar 24, siteNav 1, scrollSpy 1, picker 1 |
-| marketing | 534 | 319 | 263 | 12 | 30 | scrollbar 23, siteNav 1, picker 1, scrollSpy 1 |
-| media | 412 | 282 | 218 | 16 | 34 | scrollbar 23, lightbox 2, carousel 1, siteNav 1 |
-| navigation | 528 | 313 | 250 | 12 | 37 | scrollbar 23, tabs 5, siteNav 1, picker 1 |
-| patterns | 1132 | 413 | 325 | 18 | 45 | scrollbar 24, datepicker 3, popover 2, autosize 2 |
-| selection | 419 | 241 | 186 | 9 | 29 | scrollbar 22, siteNav 1, picker 1, scrollSpy 1 |
-| surfaces | 415 | 270 | 214 | 14 | 30 | scrollbar 22, siteNav 1, picker 1, scrollSpy 1 |
+| accessibility | 782 | 302 | 245 | 14 | 26 | scrollbar 8, siteNav 4, datepicker 4, popover 3 |
+| buttons | 533 | 226 | 191 | 6 | 18 | scrollbar 6, siteNav 4, toolbar 1, picker 1 |
+| content | 425 | 324 | 297 | 6 | 16 | scrollbar 6, siteNav 4, scrollSpy 1, picker 1 |
+| data | 1068 | 83 | 36 | 11 | 27 | scrollbar 11, siteNav 4, virtualList 2, scrollSpy 1 |
+| feedback | 478 | 207 | 165 | 8 | 23 | scrollbar 12, siteNav 3, dialog 1, picker 1 |
+| forms | 1082 | 172 | 41 | 65 | 69 | timepicker 12, scrollbar 8, picker 8, popover 5 |
+| foundations | 571 | 268 | 235 | 5 | 16 | scrollbar 5, siteNav 4, scrollSpy 1, picker 1 |
+| index | 297 | 176 | 132 | 14 | 19 | scrollbar 5, siteNav 4, siteIndex 4, picker 1 |
+| interactions | 2064 | 164 | 14 | 57 | 85 | scrollbar 15, timepicker 13, colorpicker 11, popover 8 |
+| layout | 522 | 225 | 194 | 6 | 17 | scrollbar 7, siteNav 4, scrollSpy 1, picker 1 |
+| marketing | 596 | 259 | 216 | 6 | 18 | scrollbar 8, siteNav 4, picker 1, scrollSpy 1 |
+| media | 448 | 226 | 183 | 9 | 20 | scrollbar 7, siteNav 4, lightbox 2, carousel 1 |
+| navigation | 605 | 251 | 210 | 7 | 23 | scrollbar 8, tabs 5, siteNav 4, picker 1 |
+| patterns | 1206 | 102 | 52 | 13 | 35 | scrollbar 10, siteNav 4, datepicker 3, popover 2 |
+| selection | 445 | 189 | 143 | 5 | 17 | scrollbar 6, siteNav 4, scrollSpy 1, picker 1 |
+| surfaces | 458 | 218 | 186 | 6 | 19 | scrollbar 9, siteNav 4, scrollSpy 1, picker 1 |
 
 ### How much of the kit a page uses on load
 
@@ -321,24 +319,24 @@ Nothing is clicked, so code that only runs on interaction counts as unused.
 
 | Page | JS executed | CSS rules matched |
 | --- | ---: | ---: |
-| accessibility | 31% of 304.1 KB | 169 of 1488 (11%) |
-| buttons | 30% of 304.1 KB | 165 of 1488 (11%) |
-| content | 28% of 304.1 KB | 155 of 1488 (10%) |
-| data | 31% of 304.1 KB | 265 of 1488 (18%) |
-| feedback | 29% of 304.1 KB | 174 of 1488 (12%) |
-| forms | 51% of 304.1 KB | 268 of 1488 (18%) |
-| foundations | 28% of 304.1 KB | 153 of 1488 (10%) |
-| index | 28% of 304.1 KB | 100 of 1488 (7%) |
-| interactions | 50% of 304.1 KB | 302 of 1488 (20%) |
-| layout | 28% of 304.1 KB | 164 of 1488 (11%) |
-| marketing | 28% of 304.1 KB | 203 of 1488 (14%) |
-| media | 30% of 304.1 KB | 161 of 1488 (11%) |
-| navigation | 30% of 304.1 KB | 198 of 1488 (13%) |
-| patterns | 36% of 304.1 KB | 366 of 1488 (25%) |
-| selection | 28% of 304.1 KB | 155 of 1488 (10%) |
-| surfaces | 28% of 304.1 KB | 186 of 1488 (13%) |
+| accessibility | 32% of 307.8 KB | 175 of 1496 (12%) |
+| buttons | 30% of 307.8 KB | 170 of 1496 (11%) |
+| content | 28% of 307.8 KB | 158 of 1496 (11%) |
+| data | 31% of 307.8 KB | 266 of 1496 (18%) |
+| feedback | 29% of 307.8 KB | 191 of 1496 (13%) |
+| forms | 50% of 307.8 KB | 271 of 1496 (18%) |
+| foundations | 29% of 307.8 KB | 156 of 1496 (10%) |
+| index | 28% of 307.8 KB | 102 of 1496 (7%) |
+| interactions | 51% of 307.8 KB | 320 of 1496 (21%) |
+| layout | 29% of 307.8 KB | 167 of 1496 (11%) |
+| marketing | 28% of 307.8 KB | 207 of 1496 (14%) |
+| media | 30% of 307.8 KB | 175 of 1496 (12%) |
+| navigation | 30% of 307.8 KB | 202 of 1496 (14%) |
+| patterns | 36% of 307.8 KB | 374 of 1496 (25%) |
+| selection | 29% of 307.8 KB | 158 of 1496 (11%) |
+| surfaces | 29% of 307.8 KB | 189 of 1496 (13%) |
 
-Across all 16 pages together: 63% of the script executed and 1006 of 1488 style rules (68%) matched something.
+Across all 16 pages together: 63% of the script executed and 1041 of 1496 style rules (70%) matched something.
 
 <!-- perf:end -->
 
