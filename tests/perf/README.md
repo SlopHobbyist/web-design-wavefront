@@ -20,11 +20,23 @@ node tests/perf/bench.mjs compare                    # the kit against other fra
 node tests/perf/report.mjs --write                   # regenerate the tables in TESTING.md from results/
 ```
 
-`compare` needs the other frameworks installed first; see below. `load` writes `results/load.json` unless told otherwise, and the report reads `results/load-all-pages.json` and `results/load-slow-networks.json`, so pass `--out` for those two:
+`compare` needs the other frameworks installed first; see below.
+
+### Full files or minified files
+
+The showcase pages link `design_language.min.css` and `design_language.min.js`. Left alone, the benchmark measures them that way. `--kit source` serves the same pages against the full `design_language.css` and `design_language.js`, and `--kit min` against the minified ones whatever the page links. The pages on disk are not changed; the benchmark's server rewrites the two tags as it serves them.
+
+The tables in `TESTING.md` were measured against the full files, apart from the rows and columns that say "minified". To regenerate them as they are, pass `--kit source` to `load`, `coverage` and `runtime`. `breakdown` always uses the full script, because that is where its timing hooks go. `compare` always measures the kit both ways.
+
+`load` writes `results/load.json` unless told otherwise, and the report reads four differently named files, so pass `--out` for those:
 
 ```sh
-node tests/perf/bench.mjs load --out tests/perf/results/load-all-pages.json
-node tests/perf/bench.mjs load --pages index,forms,interactions --profiles slow4g,3g,flaky --out tests/perf/results/load-slow-networks.json
+node tests/perf/bench.mjs load --kit source --out tests/perf/results/load-all-pages.json
+node tests/perf/bench.mjs load --kit source --pages index,forms,interactions --profiles slow4g,3g,flaky --out tests/perf/results/load-slow-networks.json
+
+# The full files against the minified files. Run the two one after the other.
+node tests/perf/bench.mjs load --profiles fast4g --kit min --out tests/perf/results/load-fast4g-minified.json
+node tests/perf/bench.mjs load --profiles fast4g --kit source --out tests/perf/results/load-fast4g-source.json
 ```
 
 Options shared by every mode:
@@ -34,6 +46,7 @@ Options shared by every mode:
 | `--pages a,b` | all showcase pages | Pages to measure. `forms` and `forms.html` both work; a value with a slash is a path from the repository root. |
 | `--profiles a,b` | `desktop,fast4g` | Conditions to measure under (see below). |
 | `--runs n` | 5 | Loads per page per profile. The median is reported. |
+| `--kit source\|min` | as each page links it | Which of the kit's files the pages are served against. See above. |
 | `--browser chrome\|edge\|<path>` | `chrome` | Which Chromium to drive. `CHROME_PATH` and `EDGE_PATH` are honoured. |
 | `--compression gzip\|br\|none` | `gzip` | How the built-in server compresses responses. |
 | `--out file` | `results/<mode>.json` | Where the JSON goes. |
@@ -70,14 +83,14 @@ The network figures are Chrome DevTools' own presets, so a number from here can 
 
 | Candidate | How it is set up |
 | --- | --- |
-| Wavefront | `design_language.css` and `design_language.js` as they ship. |
-| Wavefront, minified | The same two files run through the minifiers Vite uses. A preview of the planned minification step; nothing in the kit ships minified yet. |
+| Wavefront | The full `design_language.css` and `design_language.js`. |
+| Wavefront, minified | The same page linking `design_language.min.css` and `design_language.min.js`, the files `tools/minify.mjs` builds. |
 | Bootstrap | The minified stylesheet, the Bootstrap Icons font and the deferred bundle, as its documentation shows. |
 | Materialize | The minified stylesheet, the Material Icons font and the minified script with `AutoInit`, as its documentation shows. |
 | MUI + React | A Vite production build with path imports, Roboto from `@fontsource`, and icons from `@mui/icons-material`. Rendered in the browser. |
 | Vuetify + Vue | A Vite production build with `vite-plugin-vuetify` importing components on demand, Roboto from `@fontsource`, and the Material Design Icons font. Rendered in the browser. |
 
-Every candidate is served from the same origin with the same compression, and none is tuned beyond what its own getting-started guide does. To set them up:
+Every candidate is served from the same origin with the same compression, and none is tuned beyond what its own getting-started guide does. The two Wavefront candidates need no set-up. To set up the others:
 
 ```sh
 cd tests/perf/compare

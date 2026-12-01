@@ -1,0 +1,14 @@
+{
+  "name": "wavefront-tools",
+  "private": true,
+  "description": "Build tooling for the kit. Not part of the kit; nothing here ships, and using the kit needs none of it.",
+  "type": "module",
+  "scripts": {
+    "minify": "node minify.mjs",
+    "check": "node minify.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "terser": "5.51.4"
+  }
+}

@@ -47,6 +47,8 @@ const say = (...lines) => out.push(...lines, '');
 const sizes = await load('sizes.json');
 const loadAll = await load('load-all-pages.json');
 const loadSlow = await load('load-slow-networks.json');
+const pairSource = await load('load-fast4g-source.json');
+const pairMinified = await load('load-fast4g-minified.json');
 const compare = await load('compare.json');
 const runtime = await load('runtime.json');
 const breakdown = await load('breakdown.json');
@@ -63,6 +65,7 @@ if (env) {
 /* ----------------------------------------------------------------- sizes */
 if (sizes) {
   say('### What the kit ships');
+  say('A page links either the two full files or the two `.min` files, never both.');
   say(table(
     ['File', 'Raw', 'gzip', 'brotli'],
     sizes.files.map((f) => {
@@ -138,9 +141,35 @@ if (loadSlow) {
   ));
 }
 
+/* The same pages loaded with the sources and with the minified files, one run
+   straight after the other so the machine is in the same state for both. */
+if (pairSource && pairMinified) {
+  for (const name of Object.keys(pairMinified.profiles)) {
+    const rows = [];
+    for (const small of pairMinified.entries.filter((e) => e.profile === name)) {
+      const full = pairSource.entries.find((e) => e.profile === name && e.page === small.page);
+      if (!full) continue;
+      rows.push([
+        small.page.replace('.html', ''),
+        kb(mid(full.cold.transferBytes)), kb(mid(small.cold.transferBytes)),
+        ms(mid(full.cold.fcp)), ms(mid(small.cold.fcp)),
+        ms(mid(full.cold.lcp)), ms(mid(small.cold.lcp)),
+        ms(mid(full.cold.tbt)), ms(mid(small.cold.tbt)),
+        ms(mid(full.cold.scriptMs)), ms(mid(small.cold.scriptMs))
+      ]);
+    }
+    say(`### Showcase pages, sources against minified files: ${pairMinified.profiles[name]}`);
+    say('"min" is the same page linking `design_language.min.css` and `design_language.min.js`.');
+    say(table(
+      ['Page', 'Transfer', 'Transfer, min', 'FCP', 'FCP, min', 'LCP', 'LCP, min', 'TBT', 'TBT, min', 'Script', 'Script, min'],
+      rows
+    ));
+  }
+}
+
 /* --------------------------------------------------------------- runtime */
 if (runtime) {
-  const label = (variant) => (variant === 'kit' ? 'as shipped' : 'drawn scrollbars off');
+  const label = (variant) => (variant === 'kit' ? 'drawn scrollbars on' : 'drawn scrollbars off');
   say(`### Scrolling (${runtime.profile})`);
   say('The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is the same page with ' +
     '`data-scrollbar="off"` on `<html>`.');
@@ -166,7 +195,7 @@ if (runtime) {
 /* ------------------------------------------------------------- start-up */
 if (breakdown) {
   say(`### Script start-up (${breakdown.profile})`);
-  say('"Script run" is the top of `design_language.js` to the end of `UI.init()`, as shipped. "First layout" is the ' +
+  say('"Script run" is the top of `design_language.js` to the end of `UI.init()`. "First layout" is the ' +
     'page\'s first style and layout pass, which the script forces by reading geometry. "Behaviors" is what is left ' +
     'when each behavior is charged only for its own work.');
   say(table(

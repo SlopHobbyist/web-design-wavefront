@@ -20,6 +20,38 @@ Major breaking changes are likely to happen until I make a proper release.
 
 See `./TESTING.md` for current progress.
 
+## Minified files
+
+`design_language.min.css` and `design_language.min.js` are the stylesheet and the script with the comments and white space taken out and, in the script, private names shortened. Link those two in a project, and read and edit the full files.
+
+```html
+<link rel="stylesheet" href="vendored/web-design-wavefront/design_language.min.css">
+<script src="vendored/web-design-wavefront/design_language.min.js" defer></script>
+```
+
+They are drop-in replacements. The file names are the same on every release, and class names, custom properties, `data-*` attributes and `window.UI` are spelled the same as in the full files, so switching between the two is a change to those two tags and nothing else.
+
+Each has a source map beside it (`design_language.min.css.map`, `design_language.min.js.map`), so a browser's developer tools show the full file while the page runs the minified one. A browser only fetches a map when its developer tools are open. The maps point at the full files by name, so keep the full files in the vendored folder for them to work.
+
+### Working on the kit
+
+The showcase pages in this repository link the minified files too, so an edit to `design_language.css` or `design_language.js` shows up only once they are rebuilt.
+
+```sh
+npm ci --prefix tools            # once: installs the two minifiers
+node tools/minify.mjs --watch    # rebuild on every save, while working
+node tools/minify.mjs            # or rebuild once
+node tests/minify/verify.mjs     # do the minified files behave the same? needs Chrome or Edge; about ten minutes, or --quick
+```
+
+A pre-commit hook refuses a commit whose minified files or maps were not built from the sources being committed with them. It takes well under a second and needs nothing installed but Node. Turn it on once per clone:
+
+```sh
+git config core.hooksPath tools/hooks
+```
+
+Using the kit needs none of this. The tooling is only for building it.
+
 ## License
 
 - This repository and most contained code is licensed under GNU GPLv3. See `./LICENSE.txt` for more info.

@@ -23,18 +23,18 @@
 
 ## Performance Metrics Table
 
-First pass, Chromium only. The harness, the comparison pages and how to re-run all of this are in `tests/perf/`.
+First pass, Chromium only. The harness, the comparison pages and how to re-run all of this are in `tests/perf/`. Unless a row or column says "minified", a number here is for the full `design_language.css` and `design_language.js`, which is not what the showcase pages link any more: they link the minified files. What is still to do about these findings is in `TODO.md`.
 
 ### What the numbers show
 
-1. **The kit loads faster than the JavaScript component frameworks on every measure.** For the same screen on Fast 4G with a 4× slower CPU, main content appears at 700 ms, against 880 ms for MUI + React and 1096 ms for Vuetify + Vue. It runs 58 ms of script where they run 205 and 220 ms, and holds 1.7 MB of JavaScript heap where they hold 4.7 and 6.5 MB. Interactions paint in 24–40 ms, against 40–80 ms for MUI and 48–64 ms for Vuetify.
-2. **As shipped, it is heavier and slower than Bootstrap and Materialize.** The same screen costs 347 KB over the wire with the kit, 201 KB with Bootstrap, 181 KB with Materialize, and 221 KB with MUI. On Slow 4G main content appears at 2.18 s, against 1.73 s for Bootstrap and 1.55 s for Materialize. The README's "loads lighter than using an existing UI framework" holds only against Vuetify by weight, and only against the JavaScript frameworks by speed.
-3. **Minifying closes most of that gap.** A stock minifier takes the script from 304 KB to 110 KB and the stylesheet from 308 KB to 165 KB. Gzipped, the two together go from 153 KB to 58 KB. The minified page ties Bootstrap on Fast 4G (612 ms each) and beats it on Slow 4G (1.64 s against 1.73 s). Materialize stays ahead.
+1. **The kit loads faster than the JavaScript component frameworks on every measure.** For the same screen on Fast 4G with a 4× slower CPU, main content appears at 716 ms with the full files, against 896 ms for MUI + React and 1096 ms for Vuetify + Vue. It runs 58 ms of script where they run 212 and 225 ms, and holds 1.7 MB of JavaScript heap where they hold 4.8 and 6.6 MB. Interactions paint in 24–40 ms, against 40–72 ms for MUI and 40–64 ms for Vuetify.
+2. **With the full files, it is heavier and slower than Bootstrap and Materialize.** The same screen costs 347 KB over the wire with the kit, 201 KB with Bootstrap, 181 KB with Materialize, and 221 KB with MUI. On Slow 4G main content appears at 2.19 s, against 1.74 s for Bootstrap and 1.56 s for Materialize.
+3. **The minified files close most of that gap, in time but not in weight.** `design_language.min.js` is 110 KB against 304 KB and `design_language.min.css` is 167 KB against 308 KB. Gzipped, the two together are 59 KB against 153 KB. A page linking them is level with Bootstrap on Fast 4G (604 ms against 628 ms) and ahead of it on Slow 4G (1.65 s against 1.74 s). Materialize stays ahead on both (576 ms and 1.56 s). Each of the sixteen showcase pages is 94 KB lighter with the minified files and shows its main content 60 to 128 ms sooner on Fast 4G; script time and blocking time do not move, since the browser runs the same code either way. The page is still 253 KB, heavier than Bootstrap, Materialize and MUI, because 192 KB of that is fonts. So the README's "loads lighter than using an existing UI framework" holds by weight only against Vuetify, and by speed against everything measured except Materialize. The minified files were checked against the full ones in a browser, on every showcase page: see `tests/minify/verify.mjs`.
 4. **Fonts are over half the page weight, and they arrive last.** The comparison screen sends 192 KB of fonts out of 347 KB. The icon font alone is 125 KB, more than the stylesheet or the script. Fonts are only discovered once the stylesheet has been parsed, so on Slow 4G the page first paints at 2.2 s and the fonts land at 4.1 s (5.3 s when the connection stalls, 14 s on 3G). Until then text is in a fallback face and every icon is blank.
 5. **Content moves on the forms page when the fonts arrive.** Layout shift there is 0.14 on every throttled profile, over the 0.1 that counts as good. Every other page is under 0.04.
 6. **A stored theme choice is applied after first paint on a first visit.** The script is deferred, and it is the script that reads the stored theme, so a cold load paints in the system theme and switches up to 200 ms later. A repeat visit, with the script cached, applies it in time.
 7. **Start-up script time is almost all the page's first layout.** `design_language.js` takes 240–470 ms from its first line to the end of `UI.init()` at 4× slowdown. Of that, 160–330 ms is the first style and layout pass, forced when the script first reads geometry, and 30–85 ms is the behaviors' own work. The scrollbar behavior is a flat 22–25 ms of that on every page, whatever is on it. No other behavior is over 13 ms.
-8. **The stylesheet costs more to apply than Bootstrap's.** For the same 170-element screen, style and layout take 195 ms with the kit and 116 ms with Bootstrap (Fast 4G, 4× CPU).
+8. **The stylesheet costs more to apply than Bootstrap's.** For the same 170-element screen, style and layout take 204 ms with the kit and 117 ms with Bootstrap (Fast 4G, 4× CPU). The minified stylesheet takes 195 ms: it is the rules that cost, not the bytes.
 9. **Busy pages block the main thread on a slow phone.** Blocking time on Fast 4G is 190–284 ms on forms, interactions and patterns, and 38–116 ms on the other thirteen pages.
 10. **The drawn scrollbars are cheap while scrolling and add work after interactions.** Scrolling costs 1.0 ms of script a frame with them and 0.4 ms without, with no slow frames either way. Toggling the theme or opening the drawer runs 43–90 ms of script with them and 2–8 ms without. That work lands after the frame is painted, so the response is no slower.
 11. **A page uses a small part of what it downloads.** On load, a showcase page matches 7–25% of the stylesheet's rules and executes 28–51% of the script. There is currently no way to load less than all of it.
@@ -54,16 +54,18 @@ Measured 2026-11-30 with Chrome 158.0.8127.37 on AMD Ryzen AI 9 HX 370 w/ Radeon
 
 ### What the kit ships
 
+A page links either the two full files or the two `.min` files, never both.
+
 | File | Raw | gzip | brotli |
 | --- | ---: | ---: | ---: |
 | `design_language.css` | 308.1 | 73.4 | 58.5 |
+| `design_language.min.css` | 166.9 | 27.0 | 22.3 |
 | `design_language.js` | 304.3 | 79.3 | 65.2 |
+| `design_language.min.js` | 109.8 | 31.7 | 27.3 |
 | `assets/fonts/Roboto.woff2` | 42.1 | – | – |
 | `assets/fonts/Sora.woff2` | 24.7 | – | – |
 | `assets/fonts/RobotoMono.woff2` | 32.0 | – | – |
 | `assets/fonts/MaterialIcons.woff2` | 125.3 | – | – |
-| `design_language.css (minified preview)` | 164.6 | 26.8 | 22.1 |
-| `design_language.js (minified preview)` | 110.1 | 31.5 | 27.3 |
 
 ### Against other frameworks: what is sent
 
@@ -72,7 +74,7 @@ The same screen (top bar, drawer, buttons, cards, a form, tabs, a table, a dialo
 | Candidate | Requests | Total | CSS | JS | Fonts | Uncompressed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Wavefront | 6 | 347.1 | 73.4 | 79.3 | 192.2 | 813.5 |
-| Wavefront, minified | 6 | 252.7 | 26.8 | 31.5 | 192.2 | 475.7 |
+| Wavefront, minified | 6 | 253.1 | 27.0 | 31.7 | 192.2 | 477.7 |
 | Bootstrap 5.3.9 | 5 | 200.8 | 43.6 | 23.4 | 130.9 | 532.0 |
 | Materialize 2.4.0 | 4 | 180.9 | 19.9 | 33.1 | 125.3 | 391.6 |
 | MUI 9.6.0 + React 19.3.1 | 5 | 220.6 | 21.1 | 156.2 | 43.1 | 600.3 |
@@ -82,34 +84,34 @@ The same screen (top bar, drawer, buttons, cards, a form, tabs, a table, a dialo
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 76 | 76 | 83 | 0 | 0 | 13 | 41 | 0.000 | 1.6 | 60 |
-| Wavefront, minified | 68 | 68 | 81 | 0 | 0 | 13 | 43 | 0.000 | 1.6 | 60 |
-| Bootstrap 5.3.9 | 68 | 68 | 60 | 0 | 0 | 5 | 27 | 0.000 | 1.5 | 68 |
-| Materialize 2.4.0 | 76 | 76 | 61 | 0 | 0 | 4 | 29 | 0.042 | 1.5 | 60 |
-| MUI 9.6.0 + React 19.3.1 | 104 | 104 | 101 | 0 | 0 | 44 | 29 | 0.000 | 4.7 | 100 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 128 | 128 | 139 | 0 | 76 | 48 | 40 | 0.000 | 6.5 | 128 |
+| Wavefront | 76 | 76 | 82 | 0 | 0 | 13 | 42 | 0.000 | 1.6 | 64 |
+| Wavefront, minified | 60 | 60 | 77 | 0 | 0 | 13 | 42 | 0.000 | 1.6 | 64 |
+| Bootstrap 5.3.9 | 64 | 64 | 57 | 0 | 0 | 4 | 26 | 0.000 | 1.5 | 68 |
+| Materialize 2.4.0 | 64 | 64 | 52 | 0 | 0 | 5 | 28 | 0.042 | 1.5 | 56 |
+| MUI 9.6.0 + React 19.3.1 | 100 | 100 | 98 | 0 | 0 | 44 | 29 | 0.000 | 4.7 | 104 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 128 | 128 | 138 | 0 | 80 | 48 | 40 | 0.000 | 6.5 | 128 |
 
 ### Against other frameworks: Mobile, Fast 4G, 4x CPU
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 700 | 700 | 1095 | 1 | 51 | 58 | 195 | 0.000 | 1.7 | 268 |
-| Wavefront, minified | 612 | 612 | 1000 | 0 | 50 | 55 | 197 | 0.000 | 1.6 | 256 |
-| Bootstrap 5.3.9 | 612 | 612 | 943 | 0 | 0 | 19 | 116 | 0.000 | 1.5 | 232 |
-| Materialize 2.4.0 | 572 | 572 | 884 | 0 | 0 | 19 | 120 | 0.000 | 1.5 | 204 |
-| MUI 9.6.0 + React 19.3.1 | 880 | 880 | 1121 | 0 | 235 | 205 | 134 | 0.188 | 4.7 | 380 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 1096 | 1096 | 1740 | 0 | 350 | 220 | 189 | 0.000 | 6.5 | 672 |
+| Wavefront | 716 | 716 | 1102 | 0 | 0 | 58 | 204 | 0.000 | 1.7 | 272 |
+| Wavefront, minified | 604 | 604 | 990 | 0 | 0 | 56 | 195 | 0.000 | 1.6 | 264 |
+| Bootstrap 5.3.9 | 628 | 628 | 950 | 0 | 0 | 19 | 117 | 0.000 | 1.5 | 236 |
+| Materialize 2.4.0 | 576 | 576 | 900 | 0 | 0 | 19 | 123 | 0.000 | 1.5 | 220 |
+| MUI 9.6.0 + React 19.3.1 | 896 | 896 | 1144 | 0 | 240 | 212 | 138 | 0.188 | 4.8 | 396 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 1096 | 1096 | 1744 | 0 | 360 | 225 | 195 | 0.000 | 6.6 | 572 |
 
 ### Against other frameworks: Mobile, Slow 4G, 4x CPU
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 2184 | 2184 | 3891 | 0 | 0 | 58 | 215 | 0.000 | 1.7 | 324 |
-| Wavefront, minified | 1640 | 1640 | 3342 | 0 | 0 | 57 | 198 | 0.000 | 1.7 | 304 |
-| Bootstrap 5.3.9 | 1732 | 1732 | 3084 | 0 | 0 | 20 | 119 | 0.000 | 1.5 | 276 |
-| Materialize 2.4.0 | 1552 | 1552 | 2852 | 0 | 0 | 19 | 122 | 0.177 | 1.5 | 232 |
-| MUI 9.6.0 + React 19.3.1 | 2508 | 2508 | 3364 | 0 | 236 | 207 | 141 | 0.188 | 4.7 | 452 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 3048 | 3048 | 6230 | 0 | 358 | 218 | 219 | 0.000 | 6.5 | 684 |
+| Wavefront | 2192 | 2192 | 3873 | 0 | 0 | 58 | 201 | 0.000 | 1.7 | 272 |
+| Wavefront, minified | 1652 | 1652 | 3333 | 0 | 0 | 55 | 199 | 0.000 | 1.7 | 272 |
+| Bootstrap 5.3.9 | 1744 | 1744 | 3097 | 0 | 0 | 19 | 117 | 0.000 | 1.5 | 240 |
+| Materialize 2.4.0 | 1560 | 1560 | 2860 | 0 | 0 | 20 | 125 | 0.177 | 1.5 | 212 |
+| MUI 9.6.0 + React 19.3.1 | 2520 | 2520 | 3360 | 0 | 243 | 210 | 141 | 0.188 | 4.7 | 380 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 3040 | 3040 | 6250 | 0 | 358 | 223 | 204 | 0.000 | 6.5 | 556 |
 
 ### Against other frameworks: interactions (Desktop viewport, 4x CPU)
 
@@ -118,11 +120,11 @@ Click to the next painted frame.
 | Candidate | Open dialog | Close dialog (Escape) | Open drawer |
 | --- | ---: | ---: | ---: |
 | Wavefront | 40 | 24 | 32 |
-| Wavefront, minified | 32 | 24 | 32 |
-| Bootstrap 5.3.9 | 24 | 40 | 24 |
-| Materialize 2.4.0 | 32 | 32 | 24 |
-| MUI 9.6.0 + React 19.3.1 | 72 | 40 | 80 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 64 | 64 | 48 |
+| Wavefront, minified | 40 | 24 | 24 |
+| Bootstrap 5.3.9 | 24 | 32 | 24 |
+| Materialize 2.4.0 | 32 | 32 | 32 |
+| MUI 9.6.0 + React 19.3.1 | 72 | 40 | 72 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 64 | 56 | 40 |
 
 ### Showcase pages: Desktop, unthrottled
 
@@ -180,16 +182,39 @@ Click to the next painted frame.
 | Mobile, Slow 4G + stalls, 4x CPU | forms | 2332 | 2332 | 5261 | 5224 | 293 | 0.140 | 416 |
 | Mobile, Slow 4G + stalls, 4x CPU | interactions | 2416 | 2416 | 5380 | 5307 | 350 | 0.001 | 484 |
 
+### Showcase pages, sources against minified files: Mobile, Fast 4G, 4x CPU
+
+"min" is the same page linking `design_language.min.css` and `design_language.min.js`.
+
+| Page | Transfer | Transfer, min | FCP | FCP, min | LCP | LCP, min | TBT | TBT, min | Script | Script, min |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| accessibility | 389.6 | 295.5 | 860 | 756 | 860 | 756 | 127 | 113 | 81 | 75 |
+| buttons | 385.6 | 291.5 | 820 | 736 | 820 | 736 | 63 | 66 | 66 | 65 |
+| content | 385.7 | 291.6 | 904 | 812 | 904 | 812 | 97 | 79 | 62 | 63 |
+| data | 388.7 | 294.6 | 896 | 772 | 896 | 772 | 120 | 112 | 80 | 75 |
+| feedback | 385.6 | 291.5 | 784 | 676 | 784 | 676 | 54 | 48 | 69 | 69 |
+| forms | 389.8 | 295.7 | 828 | 728 | 828 | 728 | 223 | 207 | 101 | 96 |
+| foundations | 386.7 | 292.7 | 892 | 764 | 892 | 764 | 89 | 69 | 61 | 60 |
+| index | 381.4 | 287.3 | 720 | 628 | 720 | 628 | 51 | 43 | 62 | 61 |
+| interactions | 396.2 | 302.2 | 916 | 820 | 916 | 820 | 287 | 265 | 117 | 114 |
+| layout | 385.3 | 291.2 | 788 | 704 | 788 | 704 | 55 | 53 | 65 | 65 |
+| marketing | 386.2 | 292.2 | 852 | 748 | 852 | 748 | 62 | 71 | 62 | 62 |
+| media | 385.5 | 291.4 | 816 | 708 | 816 | 708 | 60 | 49 | 67 | 65 |
+| navigation | 384.9 | 290.8 | 824 | 764 | 824 | 764 | 67 | 71 | 70 | 65 |
+| patterns | 392.4 | 298.4 | 924 | 812 | 924 | 812 | 204 | 182 | 89 | 90 |
+| selection | 383.5 | 289.4 | 760 | 656 | 760 | 656 | 37 | 32 | 60 | 58 |
+| surfaces | 384.6 | 290.5 | 812 | 688 | 812 | 688 | 56 | 51 | 63 | 61 |
+
 ### Scrolling (Desktop viewport, 4x CPU)
 
 The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is the same page with `data-scrollbar="off"` on `<html>`.
 
 | Page | Variant | Scrollbars | Frame median | Frame p95 | Frames over 25 ms (of 180) | Script per frame | Style+layout per frame |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| index | as shipped | 1 | 8.4 | 8.5 | 0 | 0.92 | 0.43 |
-| forms | as shipped | 1 | 8.4 | 8.5 | 0 | 0.94 | 0.56 |
-| interactions | as shipped | 2 | 8.4 | 8.5 | 0 | 1.05 | 0.61 |
-| patterns | as shipped | 4 | 8.4 | 16.8 | 0 | 1.10 | 0.93 |
+| index | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.92 | 0.43 |
+| forms | drawn scrollbars on | 1 | 8.4 | 8.5 | 0 | 0.94 | 0.56 |
+| interactions | drawn scrollbars on | 2 | 8.4 | 8.5 | 0 | 1.05 | 0.61 |
+| patterns | drawn scrollbars on | 4 | 8.4 | 16.8 | 0 | 1.10 | 0.93 |
 | index | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.40 | 0.06 |
 | forms | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.38 | 0.22 |
 | interactions | drawn scrollbars off | 0 | 8.4 | 8.5 | 0 | 0.37 | 0.23 |
@@ -199,18 +224,18 @@ The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is t
 
 | Page | Variant | Interaction | To next paint | Script | Style |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| index | as shipped | Toggle theme | 40 | 73 | 108 |
-| index | as shipped | Toggle theme back | 32 | 43 | 107 |
-| index | as shipped | Open drawer | 32 | 49 | 37 |
-| forms | as shipped | Toggle theme | 120 | 78 | 210 |
-| forms | as shipped | Toggle theme back | 96 | 58 | 214 |
-| forms | as shipped | Open drawer | 88 | 78 | 69 |
-| interactions | as shipped | Toggle theme | 136 | 82 | 240 |
-| interactions | as shipped | Toggle theme back | 136 | 71 | 275 |
-| interactions | as shipped | Open drawer | 112 | 90 | 86 |
-| patterns | as shipped | Toggle theme | 112 | 73 | 239 |
-| patterns | as shipped | Toggle theme back | 104 | 65 | 257 |
-| patterns | as shipped | Open drawer | 88 | 87 | 92 |
+| index | drawn scrollbars on | Toggle theme | 40 | 73 | 108 |
+| index | drawn scrollbars on | Toggle theme back | 32 | 43 | 107 |
+| index | drawn scrollbars on | Open drawer | 32 | 49 | 37 |
+| forms | drawn scrollbars on | Toggle theme | 120 | 78 | 210 |
+| forms | drawn scrollbars on | Toggle theme back | 96 | 58 | 214 |
+| forms | drawn scrollbars on | Open drawer | 88 | 78 | 69 |
+| interactions | drawn scrollbars on | Toggle theme | 136 | 82 | 240 |
+| interactions | drawn scrollbars on | Toggle theme back | 136 | 71 | 275 |
+| interactions | drawn scrollbars on | Open drawer | 112 | 90 | 86 |
+| patterns | drawn scrollbars on | Toggle theme | 112 | 73 | 239 |
+| patterns | drawn scrollbars on | Toggle theme back | 104 | 65 | 257 |
+| patterns | drawn scrollbars on | Open drawer | 88 | 87 | 92 |
 | index | drawn scrollbars off | Toggle theme | 40 | 5 | 97 |
 | index | drawn scrollbars off | Toggle theme back | 24 | 2 | 107 |
 | index | drawn scrollbars off | Open drawer | 32 | 5 | 35 |
@@ -226,7 +251,7 @@ The page scrolled top to bottom, one step per frame. "Drawn scrollbars off" is t
 
 ### Script start-up (Desktop viewport, 4x CPU)
 
-"Script run" is the top of `design_language.js` to the end of `UI.init()`, as shipped. "First layout" is the page's first style and layout pass, which the script forces by reading geometry. "Behaviors" is what is left when each behavior is charged only for its own work.
+"Script run" is the top of `design_language.js` to the end of `UI.init()`. "First layout" is the page's first style and layout pass, which the script forces by reading geometry. "Behaviors" is what is left when each behavior is charged only for its own work.
 
 | Page | DOM nodes | Script run | First layout | Re-layout between behaviors | Behaviors | Slowest behaviors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

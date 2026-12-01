@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses a commit in which design_language.min.css, design_language.min.js or
+# their source maps were not built from the design_language.css and
+# design_language.js being committed with them. It looks at what is staged,
+# not at what is on disk, and needs nothing installed but Node.
+#
+# Turn it on, once per clone:
+#   git config core.hooksPath tools/hooks
+#
+# When it refuses: run "node tools/minify.mjs", stage the four files it
+# writes, and commit again.
+exec node "$(git rev-parse --show-toplevel)/tools/minify.mjs" --check --staged

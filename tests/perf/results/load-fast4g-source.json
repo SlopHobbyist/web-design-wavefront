@@ -1,0 +1,4755 @@
+{
+ "mode": "load",
+ "env": {
+  "date": "2026-11-30T23:01:21.225Z",
+  "browser": "Chrome/158.0.8127.37",
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cores": 24,
+  "platform": "win32 10.0.26300",
+  "node": "v25.5.0",
+  "compression": "gzip"
+ },
+ "kit": "source",
+ "runs": 5,
+ "profiles": {
+  "fast4g": "Mobile, Fast 4G, 4x CPU"
+ },
+ "entries": [
+  {
+   "page": "accessibility.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.20000004768372,
+     "max": 167.20000004768372
+    },
+    "fcp": {
+     "median": 860,
+     "min": 856,
+     "max": 888
+    },
+    "lcp": {
+     "median": 860,
+     "min": 856,
+     "max": 888
+    },
+    "dcl": {
+     "median": 929.7000000476837,
+     "min": 926.4000000953674,
+     "max": 967
+    },
+    "load": {
+     "median": 1333.4000000953674,
+     "min": 1321.9000000953674,
+     "max": 1381.6999998092651
+    },
+    "fontsDone": {
+     "median": 1382.6000001430511,
+     "min": 1372.8000001907349,
+     "max": 1422.6999998092651
+    },
+    "visuallySettled": {
+     "median": 1382.6000001430511,
+     "min": 1372.8000001907349,
+     "max": 1422.6999998092651
+    },
+    "cls": {
+     "median": 0.0001196393425228455,
+     "min": 0.0001196393425228455,
+     "max": 0.0001196393425228455
+    },
+    "tbt": {
+     "median": 127,
+     "min": 118,
+     "max": 155
+    },
+    "longTaskTotal": {
+     "median": 227,
+     "min": 218,
+     "max": 255
+    },
+    "longestTask": {
+     "median": 143,
+     "min": 139,
+     "max": 162
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 398953,
+     "min": 398953,
+     "max": 398953
+    },
+    "encodedBytes": {
+     "median": 396853,
+     "min": 396853,
+     "max": 396853
+    },
+    "decodedBytes": {
+     "median": 904591,
+     "min": 904591,
+     "max": 904591
+    },
+    "scriptMs": {
+     "median": 80.631,
+     "min": 76.836,
+     "max": 91.25999999999999
+    },
+    "styleMs": {
+     "median": 60.915,
+     "min": 58.927,
+     "max": 65.471
+    },
+    "layoutMs": {
+     "median": 436.544,
+     "min": 427.59000000000003,
+     "max": 470.548
+    },
+    "taskMs": {
+     "median": 793.402,
+     "min": 778.5849999999999,
+     "max": 854.6740000000001
+    },
+    "heapBytes": {
+     "median": 1360364,
+     "min": 1360324,
+     "max": 1361312
+    },
+    "domNodes": {
+     "median": 742,
+     "min": 742,
+     "max": 742
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.7999999523162842,
+     "max": 1.2000000476837158
+    },
+    "fcp": {
+     "median": 476,
+     "min": 460,
+     "max": 484
+    },
+    "lcp": {
+     "median": 476,
+     "min": 460,
+     "max": 484
+    },
+    "dcl": {
+     "median": 424.10000014305115,
+     "min": 414.40000009536743,
+     "max": 429.7999999523163
+    },
+    "load": {
+     "median": 603.9000000953674,
+     "min": 479.40000009536743,
+     "max": 617
+    },
+    "fontsDone": {
+     "median": 678.7000000476837,
+     "min": 654.3000001907349,
+     "max": 687.7999999523163
+    },
+    "visuallySettled": {
+     "median": 678.7000000476837,
+     "min": 654.3000001907349,
+     "max": 687.7999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 85,
+     "min": 82,
+     "max": 93
+    },
+    "longTaskTotal": {
+     "median": 515,
+     "min": 508,
+     "max": 528
+    },
+    "longestTask": {
+     "median": 381,
+     "min": 374,
+     "max": 389
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 396853,
+     "min": 396853,
+     "max": 396853
+    },
+    "decodedBytes": {
+     "median": 904591,
+     "min": 904591,
+     "max": 904591
+    },
+    "scriptMs": {
+     "median": 80.229,
+     "min": 78.551,
+     "max": 82.611
+    },
+    "styleMs": {
+     "median": 63.836000000000006,
+     "min": 56.264,
+     "max": 68.412
+    },
+    "layoutMs": {
+     "median": 425.69800000000004,
+     "min": 410.577,
+     "max": 427.712
+    },
+    "taskMs": {
+     "median": 736.1419999999999,
+     "min": 716.039,
+     "max": 755.874
+    },
+    "heapBytes": {
+     "median": 1416000,
+     "min": 1414440,
+     "max": 1416460
+    },
+    "domNodes": {
+     "median": 742,
+     "min": 742,
+     "max": 742
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 10875,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 209.5,
+     "end": 538.4000000953674
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 210.70000004768372,
+     "end": 553.2999999523163
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 570.1000001430511,
+     "end": 1181.5
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 590.7000000476837,
+     "end": 1265.2000000476837
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 591,
+     "end": 1141.7999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 591.5,
+     "end": 1166.2000000476837
+    }
+   ]
+  },
+  {
+   "page": "buttons.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.30000019073486,
+     "min": 166.29999995231628,
+     "max": 166.60000014305115
+    },
+    "fcp": {
+     "median": 820,
+     "min": 804,
+     "max": 852
+    },
+    "lcp": {
+     "median": 820,
+     "min": 804,
+     "max": 852
+    },
+    "dcl": {
+     "median": 876.8000001907349,
+     "min": 856.3000001907349,
+     "max": 908
+    },
+    "load": {
+     "median": 1258.8000001907349,
+     "min": 1249.1000001430511,
+     "max": 1322.1999998092651
+    },
+    "fontsDone": {
+     "median": 1302.0999999046326,
+     "min": 1284.3000001907349,
+     "max": 1364.5999999046326
+    },
+    "visuallySettled": {
+     "median": 1302.0999999046326,
+     "min": 1284.3000001907349,
+     "max": 1364.5999999046326
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 63,
+     "min": 57,
+     "max": 93
+    },
+    "longTaskTotal": {
+     "median": 163,
+     "min": 157,
+     "max": 193
+    },
+    "longestTask": {
+     "median": 103,
+     "min": 101,
+     "max": 121
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394847,
+     "min": 394847,
+     "max": 394847
+    },
+    "encodedBytes": {
+     "median": 392747,
+     "min": 392747,
+     "max": 392747
+    },
+    "decodedBytes": {
+     "median": 890006,
+     "min": 890006,
+     "max": 890006
+    },
+    "scriptMs": {
+     "median": 66.21100000000001,
+     "min": 63.33800000000001,
+     "max": 75.082
+    },
+    "styleMs": {
+     "median": 64.521,
+     "min": 62.232,
+     "max": 70.875
+    },
+    "layoutMs": {
+     "median": 338.262,
+     "min": 323.57099999999997,
+     "max": 363.71
+    },
+    "taskMs": {
+     "median": 681.425,
+     "min": 662.197,
+     "max": 743.865
+    },
+    "heapBytes": {
+     "median": 1192556,
+     "min": 1191568,
+     "max": 1195392
+    },
+    "domNodes": {
+     "median": 458,
+     "min": 458,
+     "max": 458
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 1.0999999046325684,
+     "min": 0.7999999523162842,
+     "max": 1.2000000476837158
+    },
+    "fcp": {
+     "median": 384,
+     "min": 380,
+     "max": 412
+    },
+    "lcp": {
+     "median": 384,
+     "min": 380,
+     "max": 412
+    },
+    "dcl": {
+     "median": 344.5,
+     "min": 336.2999999523163,
+     "max": 369.2000000476837
+    },
+    "load": {
+     "median": 400.7000000476837,
+     "min": 392.40000009536743,
+     "max": 425.5
+    },
+    "fontsDone": {
+     "median": 544,
+     "min": 537.5,
+     "max": 580.2000000476837
+    },
+    "visuallySettled": {
+     "median": 544,
+     "min": 537.5,
+     "max": 580.2000000476837
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 60,
+     "min": 57,
+     "max": 68
+    },
+    "longTaskTotal": {
+     "median": 410,
+     "min": 399,
+     "max": 442
+    },
+    "longestTask": {
+     "median": 300,
+     "min": 290,
+     "max": 324
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392747,
+     "min": 392747,
+     "max": 392747
+    },
+    "decodedBytes": {
+     "median": 890006,
+     "min": 890006,
+     "max": 890006
+    },
+    "scriptMs": {
+     "median": 69.82199999999999,
+     "min": 67.089,
+     "max": 74.604
+    },
+    "styleMs": {
+     "median": 57.403999999999996,
+     "min": 56.446000000000005,
+     "max": 63.102000000000004
+    },
+    "layoutMs": {
+     "median": 313.08000000000004,
+     "min": 305.16900000000004,
+     "max": 345.086
+    },
+    "taskMs": {
+     "median": 594.579,
+     "min": 588.248,
+     "max": 620.127
+    },
+    "heapBytes": {
+     "median": 1259964,
+     "min": 1258888,
+     "max": 1260892
+    },
+    "domNodes": {
+     "median": 458,
+     "min": 458,
+     "max": 458
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6769,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.demo-note",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 214.10000014305115,
+     "end": 546.7999999523163
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 215.5,
+     "end": 562.7999999523163
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 576.7999999523163,
+     "end": 1151.1000001430511
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 601.4000000953674,
+     "end": 1246.2999999523163
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 601.6000001430511,
+     "end": 1110.7000000476837
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 602.7999999523163,
+     "end": 1135.2000000476837
+    }
+   ]
+  },
+  {
+   "page": "content.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.29999995231628,
+     "max": 166.60000014305115
+    },
+    "fcp": {
+     "median": 904,
+     "min": 884,
+     "max": 908
+    },
+    "lcp": {
+     "median": 904,
+     "min": 884,
+     "max": 908
+    },
+    "dcl": {
+     "median": 944.5,
+     "min": 932.5,
+     "max": 951.5999999046326
+    },
+    "load": {
+     "median": 1379.8999998569489,
+     "min": 1334.8000001907349,
+     "max": 1393.2999999523163
+    },
+    "fontsDone": {
+     "median": 1406.0999999046326,
+     "min": 1363.8000001907349,
+     "max": 1414
+    },
+    "visuallySettled": {
+     "median": 1406.0999999046326,
+     "min": 1363.8000001907349,
+     "max": 1414
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 97,
+     "min": 84,
+     "max": 108
+    },
+    "longTaskTotal": {
+     "median": 197,
+     "min": 184,
+     "max": 208
+    },
+    "longestTask": {
+     "median": 141,
+     "min": 129,
+     "max": 154
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394990,
+     "min": 394990,
+     "max": 394990
+    },
+    "encodedBytes": {
+     "median": 392890,
+     "min": 392890,
+     "max": 392890
+    },
+    "decodedBytes": {
+     "median": 880917,
+     "min": 880917,
+     "max": 880917
+    },
+    "scriptMs": {
+     "median": 62.001,
+     "min": 60.381,
+     "max": 65.27
+    },
+    "styleMs": {
+     "median": 79.08999999999999,
+     "min": 76.675,
+     "max": 82.865
+    },
+    "layoutMs": {
+     "median": 420.717,
+     "min": 410.613,
+     "max": 433.07
+    },
+    "taskMs": {
+     "median": 745.347,
+     "min": 722.8879999999999,
+     "max": 761.9200000000001
+    },
+    "heapBytes": {
+     "median": 1171036,
+     "min": 1170420,
+     "max": 1171504
+    },
+    "domNodes": {
+     "median": 395,
+     "min": 395,
+     "max": 395
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.7999999523162842,
+     "min": 0.7999999523162842,
+     "max": 1.0999999046325684
+    },
+    "fcp": {
+     "median": 464,
+     "min": 452,
+     "max": 468
+    },
+    "lcp": {
+     "median": 464,
+     "min": 452,
+     "max": 468
+    },
+    "dcl": {
+     "median": 418.2000000476837,
+     "min": 410.60000014305115,
+     "max": 423.7000000476837
+    },
+    "load": {
+     "median": 594.8999998569489,
+     "min": 583.6000001430511,
+     "max": 596.2000000476837
+    },
+    "fontsDone": {
+     "median": 625,
+     "min": 613.9000000953674,
+     "max": 628.5
+    },
+    "visuallySettled": {
+     "median": 625,
+     "min": 613.9000000953674,
+     "max": 628.5
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 84,
+     "min": 83,
+     "max": 87
+    },
+    "longTaskTotal": {
+     "median": 511,
+     "min": 502,
+     "max": 512
+    },
+    "longestTask": {
+     "median": 375,
+     "min": 368,
+     "max": 378
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392890,
+     "min": 392890,
+     "max": 392890
+    },
+    "decodedBytes": {
+     "median": 880917,
+     "min": 880917,
+     "max": 880917
+    },
+    "scriptMs": {
+     "median": 61.96,
+     "min": 59.729,
+     "max": 65.389
+    },
+    "styleMs": {
+     "median": 77.883,
+     "min": 72.874,
+     "max": 80.822
+    },
+    "layoutMs": {
+     "median": 391.761,
+     "min": 383.579,
+     "max": 393.218
+    },
+    "taskMs": {
+     "median": 669.6999999999999,
+     "min": 662.535,
+     "max": 680.636
+    },
+    "heapBytes": {
+     "median": 1234964,
+     "min": 1233680,
+     "max": 1235604
+    },
+    "domNodes": {
+     "median": 395,
+     "min": 395,
+     "max": 395
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6912,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 212.19999980926514,
+     "end": 548.6999998092651
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 213,
+     "end": 561.2999999523163
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 578.5999999046326,
+     "end": 1221
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 608.3999998569489,
+     "end": 1176.6999998092651
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 619.5999999046326,
+     "end": 1306.3999998569489
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 620,
+     "end": 1202.6999998092651
+    }
+   ]
+  },
+  {
+   "page": "data.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.20000004768372,
+     "min": 166.10000014305115,
+     "max": 166.40000009536743
+    },
+    "fcp": {
+     "median": 896,
+     "min": 864,
+     "max": 924
+    },
+    "lcp": {
+     "median": 896,
+     "min": 864,
+     "max": 924
+    },
+    "dcl": {
+     "median": 944,
+     "min": 928.8999998569489,
+     "max": 984.7000000476837
+    },
+    "load": {
+     "median": 1378.0999999046326,
+     "min": 1342.7999999523163,
+     "max": 1394.7000000476837
+    },
+    "fontsDone": {
+     "median": 1431.2999999523163,
+     "min": 1403.5999999046326,
+     "max": 1444.4000000953674
+    },
+    "visuallySettled": {
+     "median": 1431.2999999523163,
+     "min": 1403.5999999046326,
+     "max": 1444.4000000953674
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 120,
+     "min": 113,
+     "max": 130
+    },
+    "longTaskTotal": {
+     "median": 270,
+     "min": 263,
+     "max": 280
+    },
+    "longestTask": {
+     "median": 138,
+     "min": 135,
+     "max": 147
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 398005,
+     "min": 398005,
+     "max": 398005
+    },
+    "encodedBytes": {
+     "median": 395905,
+     "min": 395905,
+     "max": 395905
+    },
+    "decodedBytes": {
+     "median": 910939,
+     "min": 910939,
+     "max": 910939
+    },
+    "scriptMs": {
+     "median": 80.486,
+     "min": 74.311,
+     "max": 86.086
+    },
+    "styleMs": {
+     "median": 144.428,
+     "min": 138.345,
+     "max": 151.846
+    },
+    "layoutMs": {
+     "median": 419.571,
+     "min": 408.855,
+     "max": 421.846
+    },
+    "taskMs": {
+     "median": 1174.675,
+     "min": 1157.411,
+     "max": 1180.5710000000001
+    },
+    "heapBytes": {
+     "median": 1280744,
+     "min": 1279792,
+     "max": 1285972
+    },
+    "domNodes": {
+     "median": 1006,
+     "min": 1006,
+     "max": 1006
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.8000001907348633,
+     "max": 1
+    },
+    "fcp": {
+     "median": 468,
+     "min": 448,
+     "max": 476
+    },
+    "lcp": {
+     "median": 468,
+     "min": 448,
+     "max": 476
+    },
+    "dcl": {
+     "median": 411.2999999523163,
+     "min": 400.40000009536743,
+     "max": 422.59999990463257
+    },
+    "load": {
+     "median": 464.7999999523163,
+     "min": 452.40000009536743,
+     "max": 617.5
+    },
+    "fontsDone": {
+     "median": 648.7999999523163,
+     "min": 640.2000000476837,
+     "max": 693.1000001430511
+    },
+    "visuallySettled": {
+     "median": 648.7999999523163,
+     "min": 640.2000000476837,
+     "max": 693.1000001430511
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 94,
+     "min": 91,
+     "max": 97
+    },
+    "longTaskTotal": {
+     "median": 510,
+     "min": 505,
+     "max": 523
+    },
+    "longestTask": {
+     "median": 366,
+     "min": 358,
+     "max": 379
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 395905,
+     "min": 395905,
+     "max": 395905
+    },
+    "decodedBytes": {
+     "median": 910939,
+     "min": 910939,
+     "max": 910939
+    },
+    "scriptMs": {
+     "median": 78.884,
+     "min": 76.137,
+     "max": 80.16900000000001
+    },
+    "styleMs": {
+     "median": 135.922,
+     "min": 127.364,
+     "max": 136.933
+    },
+    "layoutMs": {
+     "median": 389.038,
+     "min": 383.784,
+     "max": 416.445
+    },
+    "taskMs": {
+     "median": 1038.477,
+     "min": 1022.7189999999999,
+     "max": 1062.011
+    },
+    "heapBytes": {
+     "median": 1369856,
+     "min": 1368736,
+     "max": 1369936
+    },
+    "domNodes": {
+     "median": 1006,
+     "min": 1006,
+     "max": 1006
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 9927,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 221.70000004768372,
+     "end": 552.5
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 222.60000014305115,
+     "end": 567.6000001430511
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 582.5,
+     "end": 1194.7000000476837
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 616.1000001430511,
+     "end": 1287.7000000476837
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 616.4000000953674,
+     "end": 1145.7000000476837
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 616.8000001907349,
+     "end": 1179.3000001907349
+    }
+   ]
+  },
+  {
+   "page": "feedback.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166,
+     "max": 166.59999990463257
+    },
+    "fcp": {
+     "median": 784,
+     "min": 760,
+     "max": 796
+    },
+    "lcp": {
+     "median": 784,
+     "min": 760,
+     "max": 796
+    },
+    "dcl": {
+     "median": 835.5999999046326,
+     "min": 810.7999999523163,
+     "max": 846.5
+    },
+    "load": {
+     "median": 1190.3000001907349,
+     "min": 1164.5999999046326,
+     "max": 1210.9000000953674
+    },
+    "fontsDone": {
+     "median": 1232.7000000476837,
+     "min": 1190.5999999046326,
+     "max": 1250.7999999523163
+    },
+    "visuallySettled": {
+     "median": 1232.7000000476837,
+     "min": 1190.5999999046326,
+     "max": 1250.7999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 54,
+     "min": 51,
+     "max": 59
+    },
+    "longTaskTotal": {
+     "median": 154,
+     "min": 151,
+     "max": 159
+    },
+    "longestTask": {
+     "median": 89,
+     "min": 87,
+     "max": 93
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394850,
+     "min": 394850,
+     "max": 394850
+    },
+    "encodedBytes": {
+     "median": 392750,
+     "min": 392750,
+     "max": 392750
+    },
+    "decodedBytes": {
+     "median": 886064,
+     "min": 886064,
+     "max": 886064
+    },
+    "scriptMs": {
+     "median": 69.16,
+     "min": 68.333,
+     "max": 71.34899999999999
+    },
+    "styleMs": {
+     "median": 70.11,
+     "min": 67.89399999999999,
+     "max": 71.22
+    },
+    "layoutMs": {
+     "median": 279.077,
+     "min": 274.60400000000004,
+     "max": 288.137
+    },
+    "taskMs": {
+     "median": 626.0459999999999,
+     "min": 615.088,
+     "max": 632.544
+    },
+    "heapBytes": {
+     "median": 1349520,
+     "min": 1284084,
+     "max": 1354312
+    },
+    "domNodes": {
+     "median": 442,
+     "min": 442,
+     "max": 442
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.8999998569488525,
+     "min": 0.7999999523162842,
+     "max": 0.9000000953674316
+    },
+    "fcp": {
+     "median": 356,
+     "min": 352,
+     "max": 364
+    },
+    "lcp": {
+     "median": 356,
+     "min": 352,
+     "max": 364
+    },
+    "dcl": {
+     "median": 315,
+     "min": 308.7000000476837,
+     "max": 325.89999985694885
+    },
+    "load": {
+     "median": 437.2999999523163,
+     "min": 348.2999999523163,
+     "max": 449.89999985694885
+    },
+    "fontsDone": {
+     "median": 481.39999985694885,
+     "min": 478.5,
+     "max": 498
+    },
+    "visuallySettled": {
+     "median": 481.39999985694885,
+     "min": 478.5,
+     "max": 498
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 51,
+     "min": 36,
+     "max": 53
+    },
+    "longTaskTotal": {
+     "median": 371,
+     "min": 356,
+     "max": 387
+    },
+    "longestTask": {
+     "median": 270,
+     "min": 263,
+     "max": 285
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392750,
+     "min": 392750,
+     "max": 392750
+    },
+    "decodedBytes": {
+     "median": 886064,
+     "min": 886064,
+     "max": 886064
+    },
+    "scriptMs": {
+     "median": 70.598,
+     "min": 66.86200000000001,
+     "max": 73.49600000000001
+    },
+    "styleMs": {
+     "median": 55.332,
+     "min": 51.669,
+     "max": 57.396
+    },
+    "layoutMs": {
+     "median": 269.875,
+     "min": 262.228,
+     "max": 283.19
+    },
+    "taskMs": {
+     "median": 527.504,
+     "min": 522.784,
+     "max": 552.881
+    },
+    "heapBytes": {
+     "median": 1350892,
+     "min": 1345368,
+     "max": 1351452
+    },
+    "domNodes": {
+     "median": 442,
+     "min": 442,
+     "max": 442
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6772,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 204.69999980926514,
+     "end": 539.3999998569489
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 205.5,
+     "end": 555.0999999046326
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 569.8999998569489,
+     "end": 1093.8999998569489
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 588.7999999523163,
+     "end": 1186.5
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 589,
+     "end": 1060
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 590.1999998092651,
+     "end": 1086.0999999046326
+    }
+   ]
+  },
+  {
+   "page": "forms.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.40000009536743,
+     "min": 166.20000004768372,
+     "max": 166.59999990463257
+    },
+    "fcp": {
+     "median": 828,
+     "min": 824,
+     "max": 844
+    },
+    "lcp": {
+     "median": 828,
+     "min": 824,
+     "max": 844
+    },
+    "dcl": {
+     "median": 984,
+     "min": 972.8999998569489,
+     "max": 994.0999999046326
+    },
+    "load": {
+     "median": 1338.8000001907349,
+     "min": 1330.0999999046326,
+     "max": 1351.9000000953674
+    },
+    "fontsDone": {
+     "median": 1388.9000000953674,
+     "min": 1378.7999999523163,
+     "max": 1407.1000001430511
+    },
+    "visuallySettled": {
+     "median": 1388.9000000953674,
+     "min": 1378.7999999523163,
+     "max": 1407.1000001430511
+    },
+    "cls": {
+     "median": 0.13834604173388915,
+     "min": 0.13834604173388915,
+     "max": 0.13834604173388915
+    },
+    "tbt": {
+     "median": 223,
+     "min": 219,
+     "max": 243
+    },
+    "longTaskTotal": {
+     "median": 458,
+     "min": 453,
+     "max": 475
+    },
+    "longestTask": {
+     "median": 163,
+     "min": 162,
+     "max": 181
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 399166,
+     "min": 399166,
+     "max": 399166
+    },
+    "encodedBytes": {
+     "median": 397066,
+     "min": 397066,
+     "max": 397066
+    },
+    "decodedBytes": {
+     "median": 908145,
+     "min": 908145,
+     "max": 908145
+    },
+    "scriptMs": {
+     "median": 101.366,
+     "min": 99.256,
+     "max": 111.82400000000001
+    },
+    "styleMs": {
+     "median": 146.316,
+     "min": 141.89,
+     "max": 149.35000000000002
+    },
+    "layoutMs": {
+     "median": 522.809,
+     "min": 516.605,
+     "max": 526.197
+    },
+    "taskMs": {
+     "median": 1004.421,
+     "min": 993.033,
+     "max": 1018.781
+    },
+    "heapBytes": {
+     "median": 1480976,
+     "min": 1480144,
+     "max": 1482012
+    },
+    "domNodes": {
+     "median": 1005,
+     "min": 1005,
+     "max": 1005
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.8999998569488525,
+     "max": 1.1999998092651367
+    },
+    "fcp": {
+     "median": 548,
+     "min": 536,
+     "max": 576
+    },
+    "lcp": {
+     "median": 548,
+     "min": 536,
+     "max": 576
+    },
+    "dcl": {
+     "median": 485.09999990463257,
+     "min": 478.7000000476837,
+     "max": 504.5
+    },
+    "load": {
+     "median": 707.2999999523163,
+     "min": 705.4000000953674,
+     "max": 742.2000000476837
+    },
+    "fontsDone": {
+     "median": 772.5,
+     "min": 764.7000000476837,
+     "max": 808.2999999523163
+    },
+    "visuallySettled": {
+     "median": 772.5,
+     "min": 764.7000000476837,
+     "max": 808.2999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 114,
+     "min": 108,
+     "max": 118
+    },
+    "longTaskTotal": {
+     "median": 608,
+     "min": 604,
+     "max": 636
+    },
+    "longestTask": {
+     "median": 448,
+     "min": 443,
+     "max": 468
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 397066,
+     "min": 397066,
+     "max": 397066
+    },
+    "decodedBytes": {
+     "median": 908145,
+     "min": 908145,
+     "max": 908145
+    },
+    "scriptMs": {
+     "median": 102.65100000000001,
+     "min": 101.445,
+     "max": 113.798
+    },
+    "styleMs": {
+     "median": 110.918,
+     "min": 102.515,
+     "max": 111.19500000000001
+    },
+    "layoutMs": {
+     "median": 432.681,
+     "min": 423.148,
+     "max": 447.343
+    },
+    "taskMs": {
+     "median": 840.806,
+     "min": 826.391,
+     "max": 873.9559999999999
+    },
+    "heapBytes": {
+     "median": 1543392,
+     "min": 1541764,
+     "max": 1543452
+    },
+    "domNodes": {
+     "median": 1005,
+     "min": 1005,
+     "max": 1005
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 11088,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 216.30000019073486,
+     "end": 545.6000001430511
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 217.40000009536743,
+     "end": 560.7000000476837
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 568.6000001430511,
+     "end": 1137.9000000953674
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 615,
+     "end": 1224.8000001907349
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 615.2000000476837,
+     "end": 1106.9000000953674
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 616.1000001430511,
+     "end": 1122.8000001907349
+    }
+   ]
+  },
+  {
+   "page": "foundations.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.40000009536743,
+     "min": 166.29999995231628,
+     "max": 166.70000004768372
+    },
+    "fcp": {
+     "median": 892,
+     "min": 860,
+     "max": 900
+    },
+    "lcp": {
+     "median": 892,
+     "min": 860,
+     "max": 900
+    },
+    "dcl": {
+     "median": 933.3000001907349,
+     "min": 901,
+     "max": 946.7000000476837
+    },
+    "load": {
+     "median": 1357.5,
+     "min": 1332,
+     "max": 1394.5
+    },
+    "fontsDone": {
+     "median": 1383.2000000476837,
+     "min": 1362.9000000953674,
+     "max": 1418.2000000476837
+    },
+    "visuallySettled": {
+     "median": 1383.2000000476837,
+     "min": 1362.9000000953674,
+     "max": 1418.2000000476837
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 89,
+     "min": 72,
+     "max": 91
+    },
+    "longTaskTotal": {
+     "median": 189,
+     "min": 172,
+     "max": 191
+    },
+    "longestTask": {
+     "median": 137,
+     "min": 117,
+     "max": 139
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 396026,
+     "min": 396026,
+     "max": 396026
+    },
+    "encodedBytes": {
+     "median": 393926,
+     "min": 393926,
+     "max": 393926
+    },
+    "decodedBytes": {
+     "median": 893548,
+     "min": 893548,
+     "max": 893548
+    },
+    "scriptMs": {
+     "median": 61.346,
+     "min": 60.485,
+     "max": 61.996
+    },
+    "styleMs": {
+     "median": 63.75599999999999,
+     "min": 61.468,
+     "max": 65.15
+    },
+    "layoutMs": {
+     "median": 426.284,
+     "min": 399.061,
+     "max": 432.495
+    },
+    "taskMs": {
+     "median": 730.394,
+     "min": 694.551,
+     "max": 732.908
+    },
+    "heapBytes": {
+     "median": 1173864,
+     "min": 1172384,
+     "max": 1173924
+    },
+    "domNodes": {
+     "median": 518,
+     "min": 518,
+     "max": 518
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 1,
+     "min": 0.8000001907348633,
+     "max": 1
+    },
+    "fcp": {
+     "median": 456,
+     "min": 440,
+     "max": 456
+    },
+    "lcp": {
+     "median": 456,
+     "min": 440,
+     "max": 456
+    },
+    "dcl": {
+     "median": 414.7999999523163,
+     "min": 403,
+     "max": 416
+    },
+    "load": {
+     "median": 584.0999999046326,
+     "min": 576.5,
+     "max": 588.9000000953674
+    },
+    "fontsDone": {
+     "median": 622.3999998569489,
+     "min": 612,
+     "max": 626.5
+    },
+    "visuallySettled": {
+     "median": 622.3999998569489,
+     "min": 612,
+     "max": 626.5
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 84,
+     "min": 83,
+     "max": 85
+    },
+    "longTaskTotal": {
+     "median": 501,
+     "min": 492,
+     "max": 505
+    },
+    "longestTask": {
+     "median": 367,
+     "min": 357,
+     "max": 371
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 393926,
+     "min": 393926,
+     "max": 393926
+    },
+    "decodedBytes": {
+     "median": 893548,
+     "min": 893548,
+     "max": 893548
+    },
+    "scriptMs": {
+     "median": 64.358,
+     "min": 59.886,
+     "max": 68.448
+    },
+    "styleMs": {
+     "median": 62.672000000000004,
+     "min": 59.833,
+     "max": 64.654
+    },
+    "layoutMs": {
+     "median": 402.871,
+     "min": 394.736,
+     "max": 408.297
+    },
+    "taskMs": {
+     "median": 665.216,
+     "min": 654.177,
+     "max": 670.941
+    },
+    "heapBytes": {
+     "median": 1238408,
+     "min": 1237680,
+     "max": 1239416
+    },
+    "domNodes": {
+     "median": 518,
+     "min": 518,
+     "max": 518
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 7948,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.demo-note",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 232,
+     "end": 578.5
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 232.70000004768372,
+     "end": 578.7000000476837
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 607.7999999523163,
+     "end": 1223.5
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 625.2999999523163,
+     "end": 1197.1000001430511
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 634.9000000953674,
+     "end": 1307.5
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 635.1000001430511,
+     "end": 1165.1000001430511
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.40000009536743,
+     "min": 166.20000004768372,
+     "max": 166.59999990463257
+    },
+    "fcp": {
+     "median": 720,
+     "min": 716,
+     "max": 732
+    },
+    "lcp": {
+     "median": 720,
+     "min": 716,
+     "max": 732
+    },
+    "dcl": {
+     "median": 798.5999999046326,
+     "min": 788.0999999046326,
+     "max": 812.5
+    },
+    "load": {
+     "median": 1147.7999999523163,
+     "min": 1120.5999999046326,
+     "max": 1153.7999999523163
+    },
+    "fontsDone": {
+     "median": 1163.2000000476837,
+     "min": 1138.5,
+     "max": 1178.3999998569489
+    },
+    "visuallySettled": {
+     "median": 1163.2000000476837,
+     "min": 1138.5,
+     "max": 1178.3999998569489
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 51,
+     "min": 37,
+     "max": 58
+    },
+    "longTaskTotal": {
+     "median": 151,
+     "min": 137,
+     "max": 158
+    },
+    "longestTask": {
+     "median": 87,
+     "min": 80,
+     "max": 92
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 390584,
+     "min": 390584,
+     "max": 390584
+    },
+    "encodedBytes": {
+     "median": 388484,
+     "min": 388484,
+     "max": 388484
+    },
+    "decodedBytes": {
+     "median": 864737,
+     "min": 864737,
+     "max": 864737
+    },
+    "scriptMs": {
+     "median": 61.986,
+     "min": 57.418,
+     "max": 71.33
+    },
+    "styleMs": {
+     "median": 43.217999999999996,
+     "min": 40.912,
+     "max": 45.657999999999994
+    },
+    "layoutMs": {
+     "median": 247.16,
+     "min": 236.232,
+     "max": 252.583
+    },
+    "taskMs": {
+     "median": 492.96299999999997,
+     "min": 473.94199999999995,
+     "max": 511.788
+    },
+    "heapBytes": {
+     "median": 1228860,
+     "min": 1227840,
+     "max": 1232540
+    },
+    "domNodes": {
+     "median": 240,
+     "min": 240,
+     "max": 240
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.8999998569488525,
+     "min": 0.8999998569488525,
+     "max": 1.0999999046325684
+    },
+    "fcp": {
+     "median": 308,
+     "min": 300,
+     "max": 336
+    },
+    "lcp": {
+     "median": 308,
+     "min": 300,
+     "max": 336
+    },
+    "dcl": {
+     "median": 277.89999985694885,
+     "min": 272,
+     "max": 305.7999999523163
+    },
+    "load": {
+     "median": 312.69999980926514,
+     "min": 300.59999990463257,
+     "max": 421.5
+    },
+    "fontsDone": {
+     "median": 402.89999985694885,
+     "min": 395.7999999523163,
+     "max": 443.2999999523163
+    },
+    "visuallySettled": {
+     "median": 402.89999985694885,
+     "min": 395.7999999523163,
+     "max": 443.2999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 28,
+     "min": 11,
+     "max": 34
+    },
+    "longTaskTotal": {
+     "median": 314,
+     "min": 290,
+     "max": 347
+    },
+    "longestTask": {
+     "median": 236,
+     "min": 229,
+     "max": 264
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 388484,
+     "min": 388484,
+     "max": 388484
+    },
+    "decodedBytes": {
+     "median": 864737,
+     "min": 864737,
+     "max": 864737
+    },
+    "scriptMs": {
+     "median": 61.476000000000006,
+     "min": 58.913,
+     "max": 63.62
+    },
+    "styleMs": {
+     "median": 41.672000000000004,
+     "min": 40.007,
+     "max": 48.415
+    },
+    "layoutMs": {
+     "median": 231.896,
+     "min": 229.05800000000002,
+     "max": 262.303
+    },
+    "taskMs": {
+     "median": 434.554,
+     "min": 420.827,
+     "max": 474.839
+    },
+    "heapBytes": {
+     "median": 1672796,
+     "min": 1670572,
+     "max": 1675212
+    },
+    "domNodes": {
+     "median": 240,
+     "min": 240,
+     "max": 240
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 2506,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 207.20000004768372,
+     "end": 541.4000000953674
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 207.80000019073486,
+     "end": 557.2000000476837
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 570.9000000953674,
+     "end": 1045.8000001907349
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 582.4000000953674,
+     "end": 1142.5
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 582.5,
+     "end": 998.2000000476837
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 583.2000000476837,
+     "end": 1029.8000001907349
+    }
+   ]
+  },
+  {
+   "page": "interactions.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.19999980926514,
+     "max": 166.59999990463257
+    },
+    "fcp": {
+     "median": 916,
+     "min": 912,
+     "max": 932
+    },
+    "lcp": {
+     "median": 916,
+     "min": 912,
+     "max": 932
+    },
+    "dcl": {
+     "median": 1078,
+     "min": 1071.3999998569489,
+     "max": 1090.2000000476837
+    },
+    "load": {
+     "median": 1503.7999999523163,
+     "min": 1491.8999998569489,
+     "max": 1518.1000001430511
+    },
+    "fontsDone": {
+     "median": 1562.2999999523163,
+     "min": 1558,
+     "max": 1578.2999999523163
+    },
+    "visuallySettled": {
+     "median": 1562.2999999523163,
+     "min": 1558,
+     "max": 1578.2999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 287,
+     "min": 285,
+     "max": 302
+    },
+    "longTaskTotal": {
+     "median": 387,
+     "min": 385,
+     "max": 402
+    },
+    "longestTask": {
+     "median": 213,
+     "min": 212,
+     "max": 224
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 405751,
+     "min": 405751,
+     "max": 405751
+    },
+    "encodedBytes": {
+     "median": 403651,
+     "min": 403651,
+     "max": 403651
+    },
+    "decodedBytes": {
+     "median": 946928,
+     "min": 946928,
+     "max": 946928
+    },
+    "scriptMs": {
+     "median": 116.593,
+     "min": 110.378,
+     "max": 120.285
+    },
+    "styleMs": {
+     "median": 123.336,
+     "min": 121.585,
+     "max": 128.345
+    },
+    "layoutMs": {
+     "median": 581.581,
+     "min": 574,
+     "max": 586.273
+    },
+    "taskMs": {
+     "median": 1101.57,
+     "min": 1076.6770000000001,
+     "max": 1115.338
+    },
+    "heapBytes": {
+     "median": 1656484,
+     "min": 1650684,
+     "max": 1656632
+    },
+    "domNodes": {
+     "median": 1898,
+     "min": 1898,
+     "max": 1898
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.7999999523162842,
+     "max": 1.0999999046325684
+    },
+    "fcp": {
+     "median": 612,
+     "min": 432,
+     "max": 632
+    },
+    "lcp": {
+     "median": 612,
+     "min": 432,
+     "max": 632
+    },
+    "dcl": {
+     "median": 551.6000001430511,
+     "min": 533.5999999046326,
+     "max": 586.5
+    },
+    "load": {
+     "median": 632.4000000953674,
+     "min": 607.2999999523163,
+     "max": 807.0999999046326
+    },
+    "fontsDone": {
+     "median": 867.1000001430511,
+     "min": 845,
+     "max": 877.5999999046326
+    },
+    "visuallySettled": {
+     "median": 867.1000001430511,
+     "min": 845,
+     "max": 877.5999999046326
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 142,
+     "min": 135,
+     "max": 259
+    },
+    "longTaskTotal": {
+     "median": 745,
+     "min": 359,
+     "max": 762
+    },
+    "longestTask": {
+     "median": 495,
+     "min": 185,
+     "max": 521
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 403651,
+     "min": 403651,
+     "max": 403651
+    },
+    "decodedBytes": {
+     "median": 946928,
+     "min": 946928,
+     "max": 946928
+    },
+    "scriptMs": {
+     "median": 118.217,
+     "min": 111.76700000000001,
+     "max": 120.40299999999999
+    },
+    "styleMs": {
+     "median": 102.398,
+     "min": 96.066,
+     "max": 132.55100000000002
+    },
+    "layoutMs": {
+     "median": 519.331,
+     "min": 495.269,
+     "max": 532.504
+    },
+    "taskMs": {
+     "median": 958.0999999999999,
+     "min": 939.6139999999999,
+     "max": 967.412
+    },
+    "heapBytes": {
+     "median": 1719300,
+     "min": 1718228,
+     "max": 1728248
+    },
+    "domNodes": {
+     "median": 1898,
+     "min": 1898,
+     "max": 1898
+    },
+    "scrollbars": {
+     "median": 2,
+     "min": 2,
+     "max": 2
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 17673,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "pre.code-block",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 220.20000004768372,
+     "end": 548
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 221.20000004768372,
+     "end": 563.4000000953674
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 584.1000001430511,
+     "end": 1248.2000000476837
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 637.2000000476837,
+     "end": 1334
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 637.4000000953674,
+     "end": 1200.2999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 638.1000001430511,
+     "end": 1223.6000001430511
+    }
+   ]
+  },
+  {
+   "page": "layout.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.40000009536743,
+     "min": 166.29999995231628,
+     "max": 166.70000004768372
+    },
+    "fcp": {
+     "median": 788,
+     "min": 784,
+     "max": 804
+    },
+    "lcp": {
+     "median": 788,
+     "min": 784,
+     "max": 804
+    },
+    "dcl": {
+     "median": 838.5,
+     "min": 827.7000000476837,
+     "max": 853
+    },
+    "load": {
+     "median": 1224.7999999523163,
+     "min": 1208.9000000953674,
+     "max": 1241.6999998092651
+    },
+    "fontsDone": {
+     "median": 1251.3999998569489,
+     "min": 1235.3000001907349,
+     "max": 1269.1999998092651
+    },
+    "visuallySettled": {
+     "median": 1251.3999998569489,
+     "min": 1235.3000001907349,
+     "max": 1269.1999998092651
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 55,
+     "min": 50,
+     "max": 62
+    },
+    "longTaskTotal": {
+     "median": 155,
+     "min": 150,
+     "max": 162
+    },
+    "longestTask": {
+     "median": 95,
+     "min": 92,
+     "max": 101
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394578,
+     "min": 394578,
+     "max": 394578
+    },
+    "encodedBytes": {
+     "median": 392478,
+     "min": 392478,
+     "max": 392478
+    },
+    "decodedBytes": {
+     "median": 886653,
+     "min": 886653,
+     "max": 886653
+    },
+    "scriptMs": {
+     "median": 64.746,
+     "min": 62.366,
+     "max": 66.05
+    },
+    "styleMs": {
+     "median": 62.665,
+     "min": 61.117,
+     "max": 62.962
+    },
+    "layoutMs": {
+     "median": 298.522,
+     "min": 286.335,
+     "max": 305.824
+    },
+    "taskMs": {
+     "median": 597.6129999999999,
+     "min": 581.357,
+     "max": 603.5840000000001
+    },
+    "heapBytes": {
+     "median": 1175736,
+     "min": 1174748,
+     "max": 1175828
+    },
+    "domNodes": {
+     "median": 499,
+     "min": 499,
+     "max": 499
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 1,
+     "min": 0.8999998569488525,
+     "max": 1.2000000476837158
+    },
+    "fcp": {
+     "median": 364,
+     "min": 348,
+     "max": 380
+    },
+    "lcp": {
+     "median": 364,
+     "min": 348,
+     "max": 380
+    },
+    "dcl": {
+     "median": 324.7000000476837,
+     "min": 315.2000000476837,
+     "max": 344
+    },
+    "load": {
+     "median": 462.2999999523163,
+     "min": 438.90000009536743,
+     "max": 473.09999990463257
+    },
+    "fontsDone": {
+     "median": 492.90000009536743,
+     "min": 477.90000009536743,
+     "max": 511.5
+    },
+    "visuallySettled": {
+     "median": 492.90000009536743,
+     "min": 477.90000009536743,
+     "max": 511.5
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 46,
+     "min": 42,
+     "max": 55
+    },
+    "longTaskTotal": {
+     "median": 384,
+     "min": 363,
+     "max": 389
+    },
+    "longestTask": {
+     "median": 281,
+     "min": 271,
+     "max": 293
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392478,
+     "min": 392478,
+     "max": 392478
+    },
+    "decodedBytes": {
+     "median": 886653,
+     "min": 886653,
+     "max": 886653
+    },
+    "scriptMs": {
+     "median": 65.44800000000001,
+     "min": 61.982,
+     "max": 66.116
+    },
+    "styleMs": {
+     "median": 62.569,
+     "min": 61.01199999999999,
+     "max": 65.721
+    },
+    "layoutMs": {
+     "median": 280.995,
+     "min": 273.10499999999996,
+     "max": 289.356
+    },
+    "taskMs": {
+     "median": 530.764,
+     "min": 519.54,
+     "max": 555.137
+    },
+    "heapBytes": {
+     "median": 1242568,
+     "min": 1240588,
+     "max": 1242784
+    },
+    "domNodes": {
+     "median": 499,
+     "min": 499,
+     "max": 499
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6500,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 209.5,
+     "end": 550.4000000953674
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 210.30000019073486,
+     "end": 550.8000001907349
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 578.9000000953674,
+     "end": 1108.4000000953674
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 605.7000000476837,
+     "end": 1197.7000000476837
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 605.8000001907349,
+     "end": 1059.3000001907349
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 606.3000001907349,
+     "end": 1092.7000000476837
+    }
+   ]
+  },
+  {
+   "page": "marketing.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.29999995231628,
+     "max": 166.40000009536743
+    },
+    "fcp": {
+     "median": 852,
+     "min": 840,
+     "max": 864
+    },
+    "lcp": {
+     "median": 852,
+     "min": 840,
+     "max": 864
+    },
+    "dcl": {
+     "median": 899.7000000476837,
+     "min": 882,
+     "max": 917.0999999046326
+    },
+    "load": {
+     "median": 1296.7000000476837,
+     "min": 1269.2000000476837,
+     "max": 1309.0999999046326
+    },
+    "fontsDone": {
+     "median": 1332.3000001907349,
+     "min": 1307.4000000953674,
+     "max": 1348
+    },
+    "visuallySettled": {
+     "median": 1332.3000001907349,
+     "min": 1307.4000000953674,
+     "max": 1348
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 62,
+     "min": 61,
+     "max": 65
+    },
+    "longTaskTotal": {
+     "median": 162,
+     "min": 161,
+     "max": 214
+    },
+    "longestTask": {
+     "median": 108,
+     "min": 106,
+     "max": 108
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 395513,
+     "min": 395513,
+     "max": 395513
+    },
+    "encodedBytes": {
+     "median": 393413,
+     "min": 393413,
+     "max": 393413
+    },
+    "decodedBytes": {
+     "median": 891039,
+     "min": 891039,
+     "max": 891039
+    },
+    "scriptMs": {
+     "median": 62.111,
+     "min": 58.446999999999996,
+     "max": 63.501000000000005
+    },
+    "styleMs": {
+     "median": 66.808,
+     "min": 66.399,
+     "max": 73.448
+    },
+    "layoutMs": {
+     "median": 361.228,
+     "min": 346.24899999999997,
+     "max": 367.545
+    },
+    "taskMs": {
+     "median": 668.928,
+     "min": 652.81,
+     "max": 684.163
+    },
+    "heapBytes": {
+     "median": 1177292,
+     "min": 1176392,
+     "max": 1177548
+    },
+    "domNodes": {
+     "median": 534,
+     "min": 534,
+     "max": 534
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 1.1000001430511475,
+     "min": 1,
+     "max": 1.2000000476837158
+    },
+    "fcp": {
+     "median": 424,
+     "min": 420,
+     "max": 432
+    },
+    "lcp": {
+     "median": 424,
+     "min": 420,
+     "max": 432
+    },
+    "dcl": {
+     "median": 388.10000014305115,
+     "min": 381.7999999523163,
+     "max": 398
+    },
+    "load": {
+     "median": 555.1000001430511,
+     "min": 547.1000001430511,
+     "max": 562.7000000476837
+    },
+    "fontsDone": {
+     "median": 585.9000000953674,
+     "min": 578.8999998569489,
+     "max": 595.0999999046326
+    },
+    "visuallySettled": {
+     "median": 585.9000000953674,
+     "min": 578.8999998569489,
+     "max": 595.0999999046326
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 82,
+     "min": 78,
+     "max": 84
+    },
+    "longTaskTotal": {
+     "median": 475,
+     "min": 465,
+     "max": 482
+    },
+    "longestTask": {
+     "median": 341,
+     "min": 336,
+     "max": 350
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 393413,
+     "min": 393413,
+     "max": 393413
+    },
+    "decodedBytes": {
+     "median": 891039,
+     "min": 891039,
+     "max": 891039
+    },
+    "scriptMs": {
+     "median": 62.087999999999994,
+     "min": 61.108000000000004,
+     "max": 67.021
+    },
+    "styleMs": {
+     "median": 78.609,
+     "min": 72.99,
+     "max": 81.672
+    },
+    "layoutMs": {
+     "median": 352.24100000000004,
+     "min": 342.297,
+     "max": 362.69800000000004
+    },
+    "taskMs": {
+     "median": 633.985,
+     "min": 620.687,
+     "max": 639.206
+    },
+    "heapBytes": {
+     "median": 1243508,
+     "min": 1243380,
+     "max": 1247236
+    },
+    "domNodes": {
+     "median": 534,
+     "min": 534,
+     "max": 534
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 7435,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 206.09999990463257,
+     "end": 559.2000000476837
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 207.40000009536743,
+     "end": 559.7000000476837
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 588.0999999046326,
+     "end": 1153.0999999046326
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 612,
+     "end": 1102.7000000476837
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 620.5999999046326,
+     "end": 1237.2999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 622.2000000476837,
+     "end": 1136.5999999046326
+    }
+   ]
+  },
+  {
+   "page": "media.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.5,
+     "min": 166.29999995231628,
+     "max": 166.59999990463257
+    },
+    "fcp": {
+     "median": 816,
+     "min": 804,
+     "max": 912
+    },
+    "lcp": {
+     "median": 816,
+     "min": 804,
+     "max": 912
+    },
+    "dcl": {
+     "median": 868.7999999523163,
+     "min": 859.0999999046326,
+     "max": 875
+    },
+    "load": {
+     "median": 1251.5,
+     "min": 1230.2999999523163,
+     "max": 1262.9000000953674
+    },
+    "fontsDone": {
+     "median": 1283.7000000476837,
+     "min": 1264.5999999046326,
+     "max": 1299.9000000953674
+    },
+    "visuallySettled": {
+     "median": 1283.7000000476837,
+     "min": 1264.5999999046326,
+     "max": 1299.9000000953674
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 60,
+     "min": 39,
+     "max": 64
+    },
+    "longTaskTotal": {
+     "median": 160,
+     "min": 148,
+     "max": 164
+    },
+    "longestTask": {
+     "median": 89,
+     "min": 88,
+     "max": 98
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394722,
+     "min": 394722,
+     "max": 394722
+    },
+    "encodedBytes": {
+     "median": 392622,
+     "min": 392622,
+     "max": 392622
+    },
+    "decodedBytes": {
+     "median": 887080,
+     "min": 887080,
+     "max": 887080
+    },
+    "scriptMs": {
+     "median": 66.884,
+     "min": 62.659000000000006,
+     "max": 70.887
+    },
+    "styleMs": {
+     "median": 84.29100000000001,
+     "min": 82.08,
+     "max": 85.023
+    },
+    "layoutMs": {
+     "median": 310.191,
+     "min": 295.982,
+     "max": 315.618
+    },
+    "taskMs": {
+     "median": 694.878,
+     "min": 674.191,
+     "max": 711.452
+    },
+    "heapBytes": {
+     "median": 1192148,
+     "min": 1191988,
+     "max": 1194380
+    },
+    "domNodes": {
+     "median": 412,
+     "min": 412,
+     "max": 412
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.7999999523162842,
+     "max": 1.1000001430511475
+    },
+    "fcp": {
+     "median": 392,
+     "min": 388,
+     "max": 428
+    },
+    "lcp": {
+     "median": 392,
+     "min": 388,
+     "max": 428
+    },
+    "dcl": {
+     "median": 354.10000014305115,
+     "min": 351,
+     "max": 386.90000009536743
+    },
+    "load": {
+     "median": 530.7999999523163,
+     "min": 518.4000000953674,
+     "max": 560.5
+    },
+    "fontsDone": {
+     "median": 541.0999999046326,
+     "min": 529.5,
+     "max": 571.2000000476837
+    },
+    "visuallySettled": {
+     "median": 541.0999999046326,
+     "min": 529.5,
+     "max": 571.2000000476837
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 55,
+     "min": 52,
+     "max": 59
+    },
+    "longTaskTotal": {
+     "median": 409,
+     "min": 392,
+     "max": 422
+    },
+    "longestTask": {
+     "median": 307,
+     "min": 288,
+     "max": 317
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392622,
+     "min": 392622,
+     "max": 392622
+    },
+    "decodedBytes": {
+     "median": 887080,
+     "min": 887080,
+     "max": 887080
+    },
+    "scriptMs": {
+     "median": 64.64699999999999,
+     "min": 62.75,
+     "max": 66.965
+    },
+    "styleMs": {
+     "median": 79.024,
+     "min": 75.57600000000001,
+     "max": 84.323
+    },
+    "layoutMs": {
+     "median": 279.553,
+     "min": 273.825,
+     "max": 294.24
+    },
+    "taskMs": {
+     "median": 590.81,
+     "min": 580.323,
+     "max": 623.2959999999999
+    },
+    "heapBytes": {
+     "median": 1257144,
+     "min": 1256120,
+     "max": 1257180
+    },
+    "domNodes": {
+     "median": 412,
+     "min": 412,
+     "max": 412
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6644,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 204.5,
+     "end": 550.5999999046326
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 205.19999980926514,
+     "end": 565.1999998092651
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 583.5999999046326,
+     "end": 1124.5999999046326
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 616.5999999046326,
+     "end": 1211.6999998092651
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 616.7999999523163,
+     "end": 1067.2999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 617.6999998092651,
+     "end": 1098
+    }
+   ]
+  },
+  {
+   "page": "navigation.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.10000014305115,
+     "max": 166.60000014305115
+    },
+    "fcp": {
+     "median": 824,
+     "min": 808,
+     "max": 892
+    },
+    "lcp": {
+     "median": 824,
+     "min": 808,
+     "max": 892
+    },
+    "dcl": {
+     "median": 873.7000000476837,
+     "min": 866.5999999046326,
+     "max": 897.8999998569489
+    },
+    "load": {
+     "median": 1248.8000001907349,
+     "min": 1231.4000000953674,
+     "max": 1295.5999999046326
+    },
+    "fontsDone": {
+     "median": 1287.1000001430511,
+     "min": 1271.2000000476837,
+     "max": 1336
+    },
+    "visuallySettled": {
+     "median": 1287.1000001430511,
+     "min": 1271.2000000476837,
+     "max": 1336
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 67,
+     "min": 52,
+     "max": 72
+    },
+    "longTaskTotal": {
+     "median": 167,
+     "min": 165,
+     "max": 172
+    },
+    "longestTask": {
+     "median": 102,
+     "min": 100,
+     "max": 105
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 394162,
+     "min": 394162,
+     "max": 394162
+    },
+    "encodedBytes": {
+     "median": 392062,
+     "min": 392062,
+     "max": 392062
+    },
+    "decodedBytes": {
+     "median": 887447,
+     "min": 887447,
+     "max": 887447
+    },
+    "scriptMs": {
+     "median": 69.548,
+     "min": 64.747,
+     "max": 71.286
+    },
+    "styleMs": {
+     "median": 64.229,
+     "min": 60.216,
+     "max": 65.22699999999999
+    },
+    "layoutMs": {
+     "median": 340.264,
+     "min": 331.204,
+     "max": 344.44
+    },
+    "taskMs": {
+     "median": 661.5360000000001,
+     "min": 632.306,
+     "max": 673.1819999999999
+    },
+    "heapBytes": {
+     "median": 1195512,
+     "min": 1194836,
+     "max": 1196608
+    },
+    "domNodes": {
+     "median": 528,
+     "min": 528,
+     "max": 528
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.7999999523162842,
+     "min": 0.7999999523162842,
+     "max": 1
+    },
+    "fcp": {
+     "median": 400,
+     "min": 396,
+     "max": 408
+    },
+    "lcp": {
+     "median": 400,
+     "min": 396,
+     "max": 408
+    },
+    "dcl": {
+     "median": 363.2999999523163,
+     "min": 357.39999985694885,
+     "max": 367.10000014305115
+    },
+    "load": {
+     "median": 509.39999985694885,
+     "min": 410.90000009536743,
+     "max": 523.7999999523163
+    },
+    "fontsDone": {
+     "median": 540.2000000476837,
+     "min": 533.5999999046326,
+     "max": 551.5
+    },
+    "visuallySettled": {
+     "median": 540.2000000476837,
+     "min": 533.5999999046326,
+     "max": 551.5
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 60,
+     "min": 52,
+     "max": 68
+    },
+    "longTaskTotal": {
+     "median": 434,
+     "min": 417,
+     "max": 440
+    },
+    "longestTask": {
+     "median": 321,
+     "min": 315,
+     "max": 327
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 392062,
+     "min": 392062,
+     "max": 392062
+    },
+    "decodedBytes": {
+     "median": 887447,
+     "min": 887447,
+     "max": 887447
+    },
+    "scriptMs": {
+     "median": 68.13,
+     "min": 67.622,
+     "max": 71.09100000000001
+    },
+    "styleMs": {
+     "median": 66.17099999999999,
+     "min": 64.872,
+     "max": 67.481
+    },
+    "layoutMs": {
+     "median": 318.52200000000005,
+     "min": 314.05499999999995,
+     "max": 324.26500000000004
+    },
+    "taskMs": {
+     "median": 596.554,
+     "min": 586.642,
+     "max": 603.049
+    },
+    "heapBytes": {
+     "median": 1266844,
+     "min": 1265296,
+     "max": 1270844
+    },
+    "domNodes": {
+     "median": 528,
+     "min": 528,
+     "max": 528
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 6084,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.demo-note",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 207.39999985694885,
+     "end": 546.2999999523163
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 208.39999985694885,
+     "end": 561.2000000476837
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 573.5999999046326,
+     "end": 1141.5
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 600.2999999523163,
+     "end": 1224.8999998569489
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 600.5,
+     "end": 1089.7000000476837
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 601.8999998569489,
+     "end": 1123.0999999046326
+    }
+   ]
+  },
+  {
+   "page": "patterns.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.39999985694885,
+     "min": 166.19999980926514,
+     "max": 166.39999985694885
+    },
+    "fcp": {
+     "median": 924,
+     "min": 904,
+     "max": 960
+    },
+    "lcp": {
+     "median": 924,
+     "min": 904,
+     "max": 960
+    },
+    "dcl": {
+     "median": 1001.3999998569489,
+     "min": 981.2999999523163,
+     "max": 1032
+    },
+    "load": {
+     "median": 1475.2000000476837,
+     "min": 1465,
+     "max": 1531.2999999523163
+    },
+    "fontsDone": {
+     "median": 1524.2000000476837,
+     "min": 1511.8999998569489,
+     "max": 1576.2999999523163
+    },
+    "visuallySettled": {
+     "median": 1524.2000000476837,
+     "min": 1511.8999998569489,
+     "max": 1576.2999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 204,
+     "min": 193,
+     "max": 228
+    },
+    "longTaskTotal": {
+     "median": 354,
+     "min": 343,
+     "max": 378
+    },
+    "longestTask": {
+     "median": 205,
+     "min": 197,
+     "max": 216
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 401868,
+     "min": 401868,
+     "max": 401868
+    },
+    "encodedBytes": {
+     "median": 399768,
+     "min": 399768,
+     "max": 399768
+    },
+    "decodedBytes": {
+     "median": 934599,
+     "min": 934599,
+     "max": 934599
+    },
+    "scriptMs": {
+     "median": 88.934,
+     "min": 84.476,
+     "max": 90.914
+    },
+    "styleMs": {
+     "median": 93.134,
+     "min": 90.857,
+     "max": 95.77199999999999
+    },
+    "layoutMs": {
+     "median": 519.0120000000001,
+     "min": 510.726,
+     "max": 547.572
+    },
+    "taskMs": {
+     "median": 990.622,
+     "min": 970.232,
+     "max": 1021.5719999999999
+    },
+    "heapBytes": {
+     "median": 1390476,
+     "min": 1388552,
+     "max": 1396888
+    },
+    "domNodes": {
+     "median": 1132,
+     "min": 1132,
+     "max": 1132
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.7999999523162842,
+     "max": 0.9000000953674316
+    },
+    "fcp": {
+     "median": 532,
+     "min": 520,
+     "max": 536
+    },
+    "lcp": {
+     "median": 532,
+     "min": 520,
+     "max": 536
+    },
+    "dcl": {
+     "median": 469.2000000476837,
+     "min": 460.7999999523163,
+     "max": 477.2000000476837
+    },
+    "load": {
+     "median": 540.7999999523163,
+     "min": 524,
+     "max": 736.2000000476837
+    },
+    "fontsDone": {
+     "median": 755.7999999523163,
+     "min": 739,
+     "max": 773.7999999523163
+    },
+    "visuallySettled": {
+     "median": 755.7999999523163,
+     "min": 739,
+     "max": 773.7999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 130,
+     "min": 129,
+     "max": 155
+    },
+    "longTaskTotal": {
+     "median": 618,
+     "min": 606,
+     "max": 637
+    },
+    "longestTask": {
+     "median": 432,
+     "min": 426,
+     "max": 439
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 399768,
+     "min": 399768,
+     "max": 399768
+    },
+    "decodedBytes": {
+     "median": 934599,
+     "min": 934599,
+     "max": 934599
+    },
+    "scriptMs": {
+     "median": 89.237,
+     "min": 87.46600000000001,
+     "max": 90.294
+    },
+    "styleMs": {
+     "median": 92.724,
+     "min": 90.56599999999999,
+     "max": 93.207
+    },
+    "layoutMs": {
+     "median": 466.567,
+     "min": 459.077,
+     "max": 474.255
+    },
+    "taskMs": {
+     "median": 867.244,
+     "min": 851.2539999999999,
+     "max": 879.968
+    },
+    "heapBytes": {
+     "median": 1460088,
+     "min": 1458512,
+     "max": 1460192
+    },
+    "domNodes": {
+     "median": 1132,
+     "min": 1132,
+     "max": 1132
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 13790,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 224.79999995231628,
+     "end": 572.2999999523163
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 225.79999995231628,
+     "end": 572.5999999046326
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 601.5999999046326,
+     "end": 1265.1999998092651
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 637.8999998569489,
+     "end": 1357.0999999046326
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 638.1999998092651,
+     "end": 1216.2999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 639.1999998092651,
+     "end": 1242.5
+    }
+   ]
+  },
+  {
+   "page": "selection.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.5,
+     "min": 166.39999985694885,
+     "max": 166.60000014305115
+    },
+    "fcp": {
+     "median": 760,
+     "min": 728,
+     "max": 772
+    },
+    "lcp": {
+     "median": 760,
+     "min": 728,
+     "max": 772
+    },
+    "dcl": {
+     "median": 808.7999999523163,
+     "min": 774.7000000476837,
+     "max": 813.7000000476837
+    },
+    "load": {
+     "median": 1177,
+     "min": 1150.7999999523163,
+     "max": 1193
+    },
+    "fontsDone": {
+     "median": 1192.9000000953674,
+     "min": 1166.5,
+     "max": 1216.2000000476837
+    },
+    "visuallySettled": {
+     "median": 1192.9000000953674,
+     "min": 1166.5,
+     "max": 1216.2000000476837
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 37,
+     "min": 32,
+     "max": 51
+    },
+    "longTaskTotal": {
+     "median": 137,
+     "min": 132,
+     "max": 151
+    },
+    "longestTask": {
+     "median": 83,
+     "min": 80,
+     "max": 90
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 392668,
+     "min": 392668,
+     "max": 392668
+    },
+    "encodedBytes": {
+     "median": 390568,
+     "min": 390568,
+     "max": 390568
+    },
+    "decodedBytes": {
+     "median": 879282,
+     "min": 879282,
+     "max": 879282
+    },
+    "scriptMs": {
+     "median": 60.324000000000005,
+     "min": 58.59,
+     "max": 63.550999999999995
+    },
+    "styleMs": {
+     "median": 56.952000000000005,
+     "min": 55.414,
+     "max": 59.231
+    },
+    "layoutMs": {
+     "median": 255.286,
+     "min": 251.45000000000002,
+     "max": 263.155
+    },
+    "taskMs": {
+     "median": 556.085,
+     "min": 547.147,
+     "max": 570.39
+    },
+    "heapBytes": {
+     "median": 1248368,
+     "min": 1182380,
+     "max": 1249388
+    },
+    "domNodes": {
+     "median": 419,
+     "min": 419,
+     "max": 419
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.9000000953674316,
+     "min": 0.8000001907348633,
+     "max": 1.2000000476837158
+    },
+    "fcp": {
+     "median": 320,
+     "min": 312,
+     "max": 328
+    },
+    "lcp": {
+     "median": 320,
+     "min": 312,
+     "max": 328
+    },
+    "dcl": {
+     "median": 284.59999990463257,
+     "min": 278,
+     "max": 289
+    },
+    "load": {
+     "median": 399.39999985694885,
+     "min": 396.5,
+     "max": 404.2000000476837
+    },
+    "fontsDone": {
+     "median": 433.89999985694885,
+     "min": 427.2000000476837,
+     "max": 437.2000000476837
+    },
+    "visuallySettled": {
+     "median": 433.89999985694885,
+     "min": 427.2000000476837,
+     "max": 437.2000000476837
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 34,
+     "min": 32,
+     "max": 36
+    },
+    "longTaskTotal": {
+     "median": 324,
+     "min": 322,
+     "max": 330
+    },
+    "longestTask": {
+     "median": 242,
+     "min": 236,
+     "max": 248
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 390568,
+     "min": 390568,
+     "max": 390568
+    },
+    "decodedBytes": {
+     "median": 879282,
+     "min": 879282,
+     "max": 879282
+    },
+    "scriptMs": {
+     "median": 60.63,
+     "min": 58.485,
+     "max": 61.795
+    },
+    "styleMs": {
+     "median": 52.796,
+     "min": 52.068000000000005,
+     "max": 55.176
+    },
+    "layoutMs": {
+     "median": 244.022,
+     "min": 236.177,
+     "max": 247.692
+    },
+    "taskMs": {
+     "median": 480.709,
+     "min": 476.586,
+     "max": 486.67
+    },
+    "heapBytes": {
+     "median": 1247944,
+     "min": 1246172,
+     "max": 1249008
+    },
+    "domNodes": {
+     "median": 419,
+     "min": 419,
+     "max": 419
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 4590,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 212.29999995231628,
+     "end": 515
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 213.09999990463257,
+     "end": 545.0999999046326
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 544.3999998569489,
+     "end": 1044.2000000476837
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 561.7000000476837,
+     "end": 1135.8999998569489
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 561.8999998569489,
+     "end": 993.5
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 562.7999999523163,
+     "end": 1018.8999998569489
+    }
+   ]
+  },
+  {
+   "page": "surfaces.html",
+   "profile": "fast4g",
+   "cold": {
+    "ttfb": {
+     "median": 166.29999995231628,
+     "min": 166.09999990463257,
+     "max": 166.5
+    },
+    "fcp": {
+     "median": 812,
+     "min": 780,
+     "max": 836
+    },
+    "lcp": {
+     "median": 812,
+     "min": 780,
+     "max": 836
+    },
+    "dcl": {
+     "median": 857.7999999523163,
+     "min": 829.7000000476837,
+     "max": 890.7000000476837
+    },
+    "load": {
+     "median": 1235.2000000476837,
+     "min": 1186.2000000476837,
+     "max": 1249.2000000476837
+    },
+    "fontsDone": {
+     "median": 1273.4000000953674,
+     "min": 1211.8999998569489,
+     "max": 1284.2999999523163
+    },
+    "visuallySettled": {
+     "median": 1273.4000000953674,
+     "min": 1211.8999998569489,
+     "max": 1284.2999999523163
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 56,
+     "min": 53,
+     "max": 63
+    },
+    "longTaskTotal": {
+     "median": 156,
+     "min": 153,
+     "max": 163
+    },
+    "longestTask": {
+     "median": 86,
+     "min": 86,
+     "max": 90
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 393842,
+     "min": 393842,
+     "max": 393842
+    },
+    "encodedBytes": {
+     "median": 391742,
+     "min": 391742,
+     "max": 391742
+    },
+    "decodedBytes": {
+     "median": 883042,
+     "min": 883042,
+     "max": 883042
+    },
+    "scriptMs": {
+     "median": 63.359,
+     "min": 59.202999999999996,
+     "max": 69.404
+    },
+    "styleMs": {
+     "median": 53.543,
+     "min": 49.258,
+     "max": 55.178
+    },
+    "layoutMs": {
+     "median": 310.622,
+     "min": 302.419,
+     "max": 332.575
+    },
+    "taskMs": {
+     "median": 608.131,
+     "min": 583.6550000000001,
+     "max": 627.845
+    },
+    "heapBytes": {
+     "median": 1257320,
+     "min": 1256540,
+     "max": 1326220
+    },
+    "domNodes": {
+     "median": 415,
+     "min": 415,
+     "max": 415
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "warm": {
+    "ttfb": {
+     "median": 0.8999998569488525,
+     "min": 0.7999999523162842,
+     "max": 0.9000000953674316
+    },
+    "fcp": {
+     "median": 384,
+     "min": 364,
+     "max": 396
+    },
+    "lcp": {
+     "median": 384,
+     "min": 364,
+     "max": 396
+    },
+    "dcl": {
+     "median": 348.7999999523163,
+     "min": 318,
+     "max": 349.39999985694885
+    },
+    "load": {
+     "median": 475.2999999523163,
+     "min": 447.2999999523163,
+     "max": 489
+    },
+    "fontsDone": {
+     "median": 518,
+     "min": 489.59999990463257,
+     "max": 535.5
+    },
+    "visuallySettled": {
+     "median": 518,
+     "min": 489.59999990463257,
+     "max": 535.5
+    },
+    "cls": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "tbt": {
+     "median": 38,
+     "min": 37,
+     "max": 47
+    },
+    "longTaskTotal": {
+     "median": 395,
+     "min": 369,
+     "max": 409
+    },
+    "longestTask": {
+     "median": 308,
+     "min": 281,
+     "max": 312
+    },
+    "requests": {
+     "median": 7,
+     "min": 7,
+     "max": 7
+    },
+    "transferBytes": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "encodedBytes": {
+     "median": 391742,
+     "min": 391742,
+     "max": 391742
+    },
+    "decodedBytes": {
+     "median": 883042,
+     "min": 883042,
+     "max": 883042
+    },
+    "scriptMs": {
+     "median": 63.56100000000001,
+     "min": 61.536,
+     "max": 71.79599999999999
+    },
+    "styleMs": {
+     "median": 56.138,
+     "min": 49.666000000000004,
+     "max": 63.294000000000004
+    },
+    "layoutMs": {
+     "median": 299.673,
+     "min": 285.234,
+     "max": 310.45
+    },
+    "taskMs": {
+     "median": 564.098,
+     "min": 532.3729999999999,
+     "max": 574.029
+    },
+    "heapBytes": {
+     "median": 1321752,
+     "min": 1321380,
+     "max": 1322380
+    },
+    "domNodes": {
+     "median": 415,
+     "min": 415,
+     "max": 415
+    },
+    "scrollbars": {
+     "median": 1,
+     "min": 1,
+     "max": 1
+    },
+    "behaviorTimes": null,
+    "scriptRun": null
+   },
+   "bytesByKind": {
+    "html": 5764,
+    "css": 75170,
+    "js": 81240,
+    "font": 229568,
+    "other": 0
+   },
+   "lcpElement": "p.page-lede.mt-4",
+   "resources": [
+    {
+     "path": "/design_language.css",
+     "initiator": "link",
+     "transfer": 75470,
+     "encoded": 75170,
+     "decoded": 315531,
+     "start": 207,
+     "end": 534.2999999523163
+    },
+    {
+     "path": "/design_language.js",
+     "initiator": "script",
+     "transfer": 81540,
+     "encoded": 81240,
+     "decoded": 311647,
+     "start": 208.39999985694885,
+     "end": 550.2999999523163
+    },
+    {
+     "path": "/assets/fonts/Roboto.woff2",
+     "initiator": "css",
+     "transfer": 43436,
+     "encoded": 43136,
+     "decoded": 43136,
+     "start": 564.2999999523163,
+     "end": 1086.2000000476837
+    },
+    {
+     "path": "/assets/fonts/MaterialIcons.woff2",
+     "initiator": "css",
+     "transfer": 128652,
+     "encoded": 128352,
+     "decoded": 128352,
+     "start": 581.7999999523163,
+     "end": 1170
+    },
+    {
+     "path": "/assets/fonts/Sora.woff2",
+     "initiator": "css",
+     "transfer": 25584,
+     "encoded": 25284,
+     "decoded": 25284,
+     "start": 582.5,
+     "end": 1038.2999999523163
+    },
+    {
+     "path": "/assets/fonts/RobotoMono.woff2",
+     "initiator": "css",
+     "transfer": 33096,
+     "encoded": 32796,
+     "decoded": 32796,
+     "start": 584.2000000476837,
+     "end": 1068.5999999046326
+    }
+   ]
+  }
+ ]
+}

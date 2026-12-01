@@ -86,6 +86,21 @@ export function instrument(source, mode) {
     '\nperformance.mark("wf-script-end");\n';
 }
 
+/* Points a page at the kit's full files or at its minified ones, whichever
+   it links on disk, without a second copy of the page. Asked for per request,
+   with ?kit=source or ?kit=min, so one run can load the same page both ways. */
+export function useKit(html, path, kit) {
+  let count = 0;
+  /* Only in the tags that load the kit. The showcase pages also quote those
+     tags in their code samples, and a sample is content, not a reference. */
+  const out = html.replace(/(<(?:link|script)\b[^>]*?)design_language(?:\.min)?\.(css|js)(?=["'])/g, (match, before, kind) => {
+    count++;
+    return `${before}design_language.${kit === 'min' ? 'min.' : ''}${kind}`;
+  });
+  if (!count) throw new Error(`${path}: asked for ?kit=${kit}, but the page links neither the kit's stylesheet nor its script`);
+  return out;
+}
+
 export async function startServer({ root, compression = 'gzip', maxAge = 3600 } = {}) {
   const base = resolve(root);
   const cache = new Map();
@@ -108,11 +123,11 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
     state.random = options ? mulberry32(options.seed || 1) : null;
   }
 
-  async function load(path, encoding, instrumented) {
+  async function load(path, encoding, instrumented, kit, dir) {
     const info = await stat(path);
     if (!info.isFile()) throw Object.assign(new Error('Not a file'), { code: 'ENOENT' });
     const attribute = path.endsWith('.html') ? state.htmlAttribute : null;
-    const key = `${path}|${encoding}|${instrumented}|${attribute}|${info.mtimeMs}`;
+    const key = `${path}|${encoding}|${instrumented}|${attribute}|${kit}|${dir}|${info.mtimeMs}`;
     if (cache.has(key)) return cache.get(key);
     let raw = await readFile(path);
     if (instrumented) raw = Buffer.from(instrument(raw.toString('utf8'), instrumented));
@@ -120,6 +135,13 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
       const source = raw.toString('utf8');
       if (!source.includes('<html ')) throw new Error(`${path}: no <html …> tag to put ${attribute} on`);
       raw = Buffer.from(source.replace('<html ', `<html ${attribute} `));
+    }
+    if (kit) raw = Buffer.from(useKit(raw.toString('utf8'), path, kit));
+    /* ?dir=rtl: the page as a right-to-left reader would be served it. */
+    if (dir) {
+      const source = raw.toString('utf8');
+      if (!source.includes('<html ')) throw new Error(`${path}: no <html …> tag to put dir on`);
+      raw = Buffer.from(source.replace('<html ', `<html dir="${dir}" `));
     }
     const type = TYPES[extname(path).toLowerCase()] || 'application/octet-stream';
     const shrink = encoding !== 'none' && COMPRESSIBLE.test(type) && raw.length > 256;
@@ -134,9 +156,15 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
   }
 
   const server = createServer(async (request, response) => {
-    let pathname;
+    let pathname, kit = null, dir = null;
     try {
-      pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      const url = new URL(request.url, 'http://localhost');
+      pathname = decodeURIComponent(url.pathname);
+      if (pathname.endsWith('.html') || pathname.endsWith('/')) {
+        const wanted = url.searchParams.get('kit');
+        if (wanted === 'min' || wanted === 'source') kit = wanted;
+        if (url.searchParams.get('dir') === 'rtl') dir = 'rtl';
+      }
     } catch {
       response.writeHead(400).end();
       return;
@@ -156,7 +184,7 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
 
     let entry;
     try {
-      entry = await load(path, encoding, instrumented);
+      entry = await load(path, encoding, instrumented, kit, dir);
     } catch {
       response.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
       state.log.push({ path: pathname, status: 404, bytes: 0 });

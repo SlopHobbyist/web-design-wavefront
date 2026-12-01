@@ -10,6 +10,9 @@
      node tests/perf/bench.mjs sizes
 
    Common options:
+     --kit source|min               which of the kit's files the pages are served
+                                    against: the full ones or the minified ones.
+                                    Default: whichever each page links on disk
      --browser chrome|edge|<path>   which Chromium to drive (default chrome)
      --compression gzip|br|none     how the server compresses (default gzip)
      --out <file>                   where to write the JSON (default results/<mode>.json)
@@ -64,6 +67,22 @@ function resolveProfiles(value, fallback) {
   }
   return names;
 }
+
+/* With --kit every page is asked for with ?kit=source or ?kit=min, which has
+   the server point its two tags at the full files or the minified ones. */
+function kitQuery(options) {
+  const kit = options.kit === true ? undefined : options.kit;
+  if (!kit) return '';
+  if (kit !== 'source' && kit !== 'min') throw new Error(`--kit takes "source" or "min", not "${kit}".`);
+  if (kit === 'min') {
+    for (const file of ['design_language.min.css', 'design_language.min.js']) {
+      if (!existsSync(join(ROOT, file))) throw new Error(`${file} is missing. Run "node tools/minify.mjs" first.`);
+    }
+  }
+  return `?kit=${kit}`;
+}
+
+const kitName = (query) => (query ? (query.endsWith('min') ? 'minified' : 'source') : 'as each page links it');
 
 /* -------------------------------------------------------------------- stats */
 const median = (values) => {
@@ -125,7 +144,11 @@ async function runLoad(options) {
   const runs = Number(options.runs || 5);
   const server = await startServer({ root: ROOT, compression: options.compression || 'gzip' });
   const browser = await launch({ browser: options.browser, headless: !options.headed });
-  const results = { mode: 'load', env: await environment(browser, options), runs, profiles: {}, entries: [] };
+  const query = kitQuery(options);
+  const results = {
+    mode: 'load', env: await environment(browser, options), kit: kitName(query),
+    runs, profiles: {}, entries: []
+  };
 
   try {
     for (const name of profiles) {
@@ -135,7 +158,7 @@ async function runLoad(options) {
         const cold = [], warm = [];
         for (let i = 0; i < runs; i++) {
           server.setFlaky(profile.flaky ? { ...profile.flaky, seed: profile.flaky.seed + i } : null);
-          const result = await measureLoad(browser.client, `${server.origin}/${page}`, profile);
+          const result = await measureLoad(browser.client, `${server.origin}/${page}${query}`, profile);
           cold.push(result.cold);
           if (result.warm) warm.push(result.warm);
           process.stdout.write('.');
@@ -195,7 +218,11 @@ async function runRuntime(options) {
   ];
   const server = await startServer({ root: ROOT, compression: options.compression || 'gzip' });
   const browser = await launch({ browser: options.browser, headless: !options.headed });
-  const results = { mode: 'runtime', env: await environment(browser, options), profile: profile.label, runs, entries: [] };
+  const query = kitQuery(options);
+  const results = {
+    mode: 'runtime', env: await environment(browser, options), kit: kitName(query),
+    profile: profile.label, runs, entries: []
+  };
 
   try {
     for (const variant of ['kit', 'no-scrollbars']) {
@@ -203,7 +230,7 @@ async function runRuntime(options) {
          opt-out attribute, to show what share of the cost is theirs. */
       server.state.htmlAttribute = variant === 'no-scrollbars' ? 'data-scrollbar="off"' : null;
       for (const page of pages) {
-        const url = `${server.origin}/${page}`;
+        const url = `${server.origin}/${page}${query}`;
         const scrolls = [], clicks = [];
         for (let i = 0; i < runs; i++) {
           scrolls.push(await measureScroll(browser.client, url, profile));
@@ -249,14 +276,17 @@ async function runCoverage(options) {
   const pages = await resolvePages(options.pages);
   const server = await startServer({ root: ROOT, compression: 'none' });
   const browser = await launch({ browser: options.browser, headless: !options.headed });
-  const results = { mode: 'coverage', env: await environment(browser, options), entries: [] };
+  const query = kitQuery(options);
+  const results = {
+    mode: 'coverage', env: await environment(browser, options), kit: kitName(query), entries: []
+  };
   /* Across every page measured: what no page needed in order to load. */
   const union = { js: new Map(), css: new Map() };
   const asset = (path) => /\.(m?js|css)$/.test(path);
 
   try {
     for (const page of pages) {
-      const { js, css } = await measureCoverage(browser.client, `${server.origin}/${page}`, PROFILES.desktop);
+      const { js, css } = await measureCoverage(browser.client, `${server.origin}/${page}${query}`, PROFILES.desktop);
       const entry = { page, js: [], css: [] };
       for (const script of js) {
         const path = new URL(script.url).pathname;
@@ -326,6 +356,10 @@ async function runCoverage(options) {
    to read a layout property first — is reported on its own line and each
    behavior is charged only for what it does itself. */
 async function runBreakdown(options) {
+  /* The timing hooks are spliced into the source by name, and the minified
+     script has no such names left. So this mode always serves the pages
+     against the full files, whatever they link on disk. */
+  if (options.kit === 'min') throw new Error('breakdown reads the full script and cannot be run with --kit min.');
   const pages = await resolvePages(options.pages);
   const cpu = Number(options.cpu || 4);
   const runs = Number(options.runs || 5);
@@ -338,7 +372,7 @@ async function runBreakdown(options) {
     server.state.instrument = mode;
     const samples = [];
     for (let i = 0; i < runs; i++) {
-      const { cold } = await measureLoad(browser.client, `${server.origin}/${page}`, profile, { warm: false });
+      const { cold } = await measureLoad(browser.client, `${server.origin}/${page}?kit=source`, profile, { warm: false });
       samples.push(cold);
       process.stdout.write('.');
     }
@@ -395,8 +429,9 @@ async function runBreakdown(options) {
    tests/perf/README.md for what is on the page and how each one is built. */
 const COMPARE = join(HERE, 'compare');
 const CANDIDATES = [
-  { key: 'wavefront', name: 'Wavefront', page: 'wavefront/index.html' },
-  { key: 'wavefront-min', name: 'Wavefront, minified', page: 'wavefront/dist/index.html' },
+  /* One page, served against the kit's full files and then its minified ones. */
+  { key: 'wavefront', name: 'Wavefront', page: 'wavefront/index.html', query: '?kit=source' },
+  { key: 'wavefront-min', name: 'Wavefront, minified', page: 'wavefront/index.html', query: '?kit=min' },
   { key: 'bootstrap', name: 'Bootstrap', page: 'bootstrap/index.html', packages: ['bootstrap'] },
   { key: 'materialize', name: 'Materialize', page: 'materialize/index.html', packages: ['@materializecss/materialize'] },
   { key: 'mui', name: 'MUI + React', page: 'mui/dist/index.html', packages: ['@mui/material', 'react'] },
@@ -421,6 +456,7 @@ async function runCompare(options) {
     if (!existsSync(join(COMPARE, candidate.page))) {
       throw new Error(`${candidate.page} is missing. Run "npm install" and "npm run build" in tests/perf/compare first.`);
     }
+    if (candidate.query) kitQuery({ kit: 'min' });
     candidate.label = await candidateLabel(candidate);
   }
   const profiles = resolveProfiles(options.profiles, 'desktop,fast4g,slow4g');
@@ -437,7 +473,7 @@ async function runCompare(options) {
     mode: 'compare', env: await environment(browser, options), runs,
     profiles: {}, entries: [], interactions: []
   };
-  const url = (candidate) => `${server.origin}/tests/perf/compare/${candidate.page}`;
+  const url = (candidate) => `${server.origin}/tests/perf/compare/${candidate.page}${candidate.query || ''}`;
 
   try {
     for (const name of profiles) {
@@ -528,24 +564,15 @@ async function runCompare(options) {
 /* -------------------------------------------------------------------- sizes */
 async function runSizes(options) {
   const files = [
-    'design_language.css', 'design_language.js',
+    'design_language.css', 'design_language.min.css',
+    'design_language.js', 'design_language.min.js',
     'assets/fonts/Roboto.woff2', 'assets/fonts/Sora.woff2',
     'assets/fonts/RobotoMono.woff2', 'assets/fonts/MaterialIcons.woff2'
   ];
-  /* The minified preview, when tests/perf/compare has been built. Nothing in
-     the kit ships these; they show what a minification step would be worth. */
-  const preview = {
-    'design_language.css (minified preview)': 'tests/perf/compare/wavefront/dist/design_language.min.css',
-    'design_language.js (minified preview)': 'tests/perf/compare/wavefront/dist/design_language.min.js'
-  };
-  const sources = [
-    ...files.map((file) => [file, file]),
-    ...Object.entries(preview).filter(([, path]) => existsSync(join(ROOT, path)))
-  ];
   const rows = [];
   const data = [];
-  for (const [file, path] of sources) {
-    const raw = await readFile(join(ROOT, path));
+  for (const file of files) {
+    const raw = await readFile(join(ROOT, file));
     const font = file.endsWith('.woff2');
     const entry = {
       file, raw: raw.length,
