@@ -6,8 +6,8 @@
 <title>Surfaces — Design Language</title>
 <meta name="description" content="Cards, lists, expansion panels, dividers, sheets and elevation in use.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Surfaces</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -94,7 +94,7 @@
                   <h3 class="card-title">Filled</h3>
                   <p class="card-subtitle">The default card</p>
                 </div>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="More"><span class="icon icon-sm">more_vert</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="More"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button>
               </div>
               <div class="card-body">
                 Its own fill is the whole mechanism — no shadow, no border, in any state. A resting
@@ -157,8 +157,8 @@
               <div class="card-actions">
                 <button class="button button-text" type="button">Open</button>
                 <span class="spacer"></span>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Like"><span class="icon icon-sm">favorite_border</span></button>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Share"><span class="icon icon-sm">share</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Like"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#favorite_border"/></svg></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Share"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
               </div>
             </article>
 
@@ -171,7 +171,7 @@
                   <h3 class="card-title">The whole card is a link</h3>
                   <p class="card-subtitle">Lifts and tints on hover</p>
                 </div>
-                <span class="icon">arrow_forward</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg>
               </div>
             </a>
 
@@ -181,7 +181,7 @@
                 <span class="chip chip-primary" style="position: absolute; top: var(--space-3); left: var(--space-3);">New</span>
                 <button class="button button-float button-float-sm" type="button" aria-label="Play"
                         style="position: absolute; right: var(--space-3); bottom: calc(var(--space-3) * -1);">
-                  <span class="icon">play_arrow</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play_arrow"/></svg>
                 </button>
               </div>
               <div class="card-header" style="padding-top: var(--space-5);">
@@ -220,22 +220,22 @@
             <div class="stat">
               <span class="stat-label">Revenue</span>
               <span class="stat-value">$48.2k</span>
-              <span class="stat-delta stat-delta-up"><span class="icon icon-sm">trending_up</span> 12.4% vs last month</span>
+              <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#trending_up"/></svg> 12.4% vs last month</span>
             </div>
             <div class="stat">
               <span class="stat-label">Active users</span>
               <span class="stat-value">3,912</span>
-              <span class="stat-delta stat-delta-up"><span class="icon icon-sm">trending_up</span> 4.1%</span>
+              <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#trending_up"/></svg> 4.1%</span>
             </div>
             <div class="stat">
               <span class="stat-label">Churn</span>
               <span class="stat-value">2.4%</span>
-              <span class="stat-delta stat-delta-down"><span class="icon icon-sm">trending_down</span> 0.8%</span>
+              <span class="stat-delta stat-delta-down"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#trending_down"/></svg> 0.8%</span>
             </div>
             <div class="stat">
               <span class="stat-label">Open tickets</span>
               <span class="stat-value">17</span>
-              <span class="stat-delta text-muted"><span class="icon icon-sm">remove</span> No change</span>
+              <span class="stat-delta text-muted"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#remove"/></svg> No change</span>
             </div>
           </div>
 
@@ -274,19 +274,19 @@
               <ul class="list elevation-1">
                 <li class="list-subheader">Folders</li>
                 <li><a class="list-item list-item-interactive" href="#lists">
-                  <span class="icon list-item-leading">folder</span>
+                  <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg>
                   <span class="list-item-text"><span class="list-item-title">Documents</span></span>
                   <span class="list-item-trailing text-caption">24</span>
                 </a></li>
                 <li><a class="list-item list-item-interactive" href="#lists">
-                  <span class="icon list-item-leading">folder</span>
+                  <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg>
                   <span class="list-item-text"><span class="list-item-title">Photos</span></span>
                   <span class="list-item-trailing text-caption">1,204</span>
                 </a></li>
                 <li><a class="list-item list-item-interactive" href="#lists">
-                  <span class="icon list-item-leading">folder_shared</span>
+                  <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#folder_shared"/></svg>
                   <span class="list-item-text"><span class="list-item-title">Shared with me</span></span>
-                  <span class="list-item-trailing"><span class="icon icon-sm">chevron_right</span></span>
+                  <span class="list-item-trailing"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_right"/></svg></span>
                 </a></li>
               </ul>
             </div>
@@ -325,7 +325,7 @@
           <p class="demo-label mt-5">Three lines</p>
           <ul class="list list-bordered list-divided">
             <li class="list-item list-item-three-line">
-              <span class="icon list-item-leading">mail</span>
+              <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>
               <div class="list-item-text">
                 <p class="list-item-title">Quarterly planning</p>
                 <p class="list-item-subtitle">
@@ -336,7 +336,7 @@
               <span class="list-item-trailing text-caption">09:41</span>
             </li>
             <li class="list-item list-item-three-line">
-              <span class="icon list-item-leading">mail_outline</span>
+              <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#mail_outline"/></svg>
               <div class="list-item-text">
                 <p class="list-item-title">Design review notes</p>
                 <p class="list-item-subtitle">
@@ -386,7 +386,7 @@
           <p class="demo-label mt-5">Standalone, with a trailing summary</p>
           <details class="panel elevation-1" style="border-radius: var(--radius-md);">
             <summary class="panel-summary">
-              <span class="icon">person</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"/></svg>
               <span class="grow">Personal details</span>
               <span class="text-body-2 text-muted hide-sm">Ada Lovelace</span>
             </summary>
@@ -442,10 +442,10 @@
           <div class="demo-stage">
             <div class="demo-row">
               <button class="button button-outlined" type="button" data-sheet-open="sheet-bottom">
-                <span class="icon">expand_less</span> Bottom sheet
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand_less"/></svg> Bottom sheet
               </button>
               <button class="button button-outlined" type="button" data-sheet-open="sheet-side">
-                <span class="icon">chevron_left</span> Side sheet
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron_left"/></svg> Side sheet
               </button>
             </div>
           </div>
@@ -487,13 +487,13 @@
   <ul class="list">
     <li class="list-subheader">Share this page</li>
     <li><button class="list-item list-item-interactive full-width" type="button" style="border: 0; background: none; text-align: left;" data-sheet-close>
-      <span class="icon list-item-leading">link</span><span class="list-item-text"><span class="list-item-title">Copy link</span></span>
+      <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#link"/></svg><span class="list-item-text"><span class="list-item-title">Copy link</span></span>
     </button></li>
     <li><button class="list-item list-item-interactive full-width" type="button" style="border: 0; background: none; text-align: left;" data-sheet-close>
-      <span class="icon list-item-leading">mail</span><span class="list-item-text"><span class="list-item-title">Email</span></span>
+      <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg><span class="list-item-text"><span class="list-item-title">Email</span></span>
     </button></li>
     <li><button class="list-item list-item-interactive full-width" type="button" style="border: 0; background: none; text-align: left;" data-sheet-close>
-      <span class="icon list-item-leading">print</span><span class="list-item-text"><span class="list-item-title">Print</span></span>
+      <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#print"/></svg><span class="list-item-text"><span class="list-item-title">Print</span></span>
     </button></li>
   </ul>
 </div>
@@ -501,7 +501,7 @@
 <div class="sheet sheet-side" id="sheet-side" data-open="false" role="dialog" aria-modal="true" aria-label="Details">
   <div class="row justify-between mb-4">
     <span class="text-heading-3">Details</span>
-    <button class="button button-icon button-icon-sm" type="button" data-sheet-close aria-label="Close"><span class="icon">close</span></button>
+    <button class="button button-icon button-icon-sm" type="button" data-sheet-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
   </div>
   <dl class="detail-list">
     <dt>Type</dt><dd>Document</dd>

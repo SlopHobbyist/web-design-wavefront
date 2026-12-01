@@ -6,8 +6,8 @@
 <title>Navigation — Design Language</title>
 <meta name="description" content="App bars, drawers, rails, bottom navigation, tabs, menus, breadcrumbs, pagination and steppers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Navigation</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -93,11 +93,11 @@
           </p>
           <div class="demo-stage demo-stage-flush demo-stage-page stack" style="gap: 0;">
             <div class="topbar topbar-inline is-stuck">
-              <button class="button button-icon" type="button" aria-label="Menu"><span class="icon">menu</span></button>
+              <button class="button button-icon" type="button" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
               <span class="topbar-title">Inbox</span>
               <div class="topbar-actions">
-                <button class="button button-icon" type="button" aria-label="Search"><span class="icon">search</span></button>
-                <button class="button button-icon" type="button" aria-label="More"><span class="icon">more_vert</span></button>
+                <button class="button button-icon" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg></button>
+                <button class="button button-icon" type="button" aria-label="More"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button>
               </div>
             </div>
             <!-- Stands in for content scrolled up under the bar, which is the only
@@ -108,30 +108,30 @@
             </div>
 
             <div class="topbar topbar-compact topbar-surface topbar-flat topbar-inline">
-              <button class="button button-icon" type="button" aria-label="Back"><span class="icon">arrow_back</span></button>
+              <button class="button button-icon" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_back"/></svg></button>
               <span class="topbar-title">Message detail</span>
               <div class="topbar-actions">
-                <button class="button button-icon" type="button" aria-label="Archive"><span class="icon">archive</span></button>
-                <button class="button button-icon" type="button" aria-label="Delete"><span class="icon">delete</span></button>
+                <button class="button button-icon" type="button" aria-label="Archive"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#archive"/></svg></button>
+                <button class="button button-icon" type="button" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg></button>
               </div>
             </div>
 
             <div class="topbar topbar-prominent topbar-inline">
-              <button class="button button-icon" type="button" aria-label="Back"><span class="icon">arrow_back</span></button>
+              <button class="button button-icon" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_back"/></svg></button>
               <span class="topbar-title text-heading-1">Prominent</span>
               <div class="topbar-actions">
-                <button class="button button-icon" type="button" aria-label="Favorite"><span class="icon">favorite_border</span></button>
+                <button class="button button-icon" type="button" aria-label="Favorite"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#favorite_border"/></svg></button>
               </div>
             </div>
 
             <div class="p-4" style="background: var(--color-surface-sunken);">
               <p class="demo-label">Bottom bar</p>
               <div class="bottombar">
-                <button class="button button-icon" type="button" aria-label="Menu"><span class="icon">menu</span></button>
-                <button class="button button-icon" type="button" aria-label="Search"><span class="icon">search</span></button>
+                <button class="button button-icon" type="button" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
+                <button class="button button-icon" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg></button>
                 <span class="spacer"></span>
-                <button class="button button-icon" type="button" aria-label="Attach"><span class="icon">attach_file</span></button>
-                <button class="button button-float button-float-sm" type="button" aria-label="Send"><span class="icon">send</span></button>
+                <button class="button button-icon" type="button" aria-label="Attach"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#attach_file"/></svg></button>
+                <button class="button button-float button-float-sm" type="button" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"/></svg></button>
               </div>
             </div>
           </div>
@@ -147,10 +147,10 @@
           <div class="demo-stage">
             <div class="demo-row mb-5">
               <button class="button button-outlined" type="button" data-drawer-open="site-drawer">
-                <span class="icon">menu_open</span> Open the modal drawer
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu_open"/></svg> Open the modal drawer
               </button>
               <button class="button button-outlined" type="button" data-drawer-open="demo-drawer-end">
-                <span class="icon">menu_open</span> Open from the end
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu_open"/></svg> Open from the end
               </button>
             </div>
 
@@ -166,17 +166,17 @@
                 </div>
                 <div class="drawer-body">
                   <p class="drawer-section-title">Mail</p>
-                  <a class="nav-item" href="#drawer" aria-current="page"><span class="icon">inbox</span> Inbox <span class="nav-item-trailing">24</span></a>
-                  <a class="nav-item" href="#drawer"><span class="icon">star_border</span> Starred</a>
-                  <a class="nav-item" href="#drawer"><span class="icon">send</span> Sent</a>
-                  <a class="nav-item" href="#drawer"><span class="icon">drafts</span> Drafts <span class="nav-item-trailing">3</span></a>
+                  <a class="nav-item" href="#drawer" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inbox"/></svg> Inbox <span class="nav-item-trailing">24</span></a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star_border"/></svg> Starred</a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"/></svg> Sent</a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#drafts"/></svg> Drafts <span class="nav-item-trailing">3</span></a>
                   <hr class="divider mt-2 mb-2">
                   <p class="drawer-section-title">Labels</p>
-                  <a class="nav-item" href="#drawer"><span class="icon">label</span> Work</a>
-                  <a class="nav-item" href="#drawer"><span class="icon">label</span> Personal</a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#label"/></svg> Work</a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#label"/></svg> Personal</a>
                 </div>
                 <div class="drawer-footer">
-                  <a class="nav-item" href="#drawer"><span class="icon">settings</span> Settings</a>
+                  <a class="nav-item" href="#drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg> Settings</a>
                 </div>
               </nav>
               <div class="grow p-5 scroll-y" style="background: var(--color-surface-sunken);">
@@ -201,11 +201,11 @@
           <div class="demo-stage demo-stage-flush">
             <div style="display: flex; height: 400px;">
               <nav class="rail" aria-label="Sections">
-                <button class="button button-float button-float-sm button-float-flat mb-4" type="button" aria-label="Compose"><span class="icon">edit</span></button>
-                <a class="rail-item is-active" href="#rail"><span class="icon">inbox</span> Inbox</a>
-                <a class="rail-item" href="#rail"><span class="icon">star_border</span> Starred</a>
-                <a class="rail-item" href="#rail"><span class="icon">send</span> Sent</a>
-                <a class="rail-item" href="#rail"><span class="icon">delete</span> Bin</a>
+                <button class="button button-float button-float-sm button-float-flat mb-4" type="button" aria-label="Compose"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button>
+                <a class="rail-item is-active" href="#rail"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inbox"/></svg> Inbox</a>
+                <a class="rail-item" href="#rail"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star_border"/></svg> Starred</a>
+                <a class="rail-item" href="#rail"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"/></svg> Sent</a>
+                <a class="rail-item" href="#rail"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg> Bin</a>
               </nav>
               <div class="grow p-5" style="background: var(--color-surface-sunken);">
                 <p class="text-heading-3">Inbox</p>
@@ -221,14 +221,14 @@
           <p class="demo-note">Three to five top-level destinations within thumb reach on a phone.</p>
           <div class="demo-stage demo-stage-sunken">
             <nav class="bottom-nav" aria-label="Main">
-              <a class="bottom-nav-item is-active" href="#bottom"><span class="icon">home</span> Home</a>
+              <a class="bottom-nav-item is-active" href="#bottom"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> Home</a>
               <a class="bottom-nav-item" href="#bottom">
-                <span class="badge-anchor"><span class="icon">search</span></span> Explore
+                <span class="badge-anchor"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg></span> Explore
               </a>
               <a class="bottom-nav-item" href="#bottom">
-                <span class="badge-anchor"><span class="icon">notifications</span><span class="badge">7</span></span> Alerts
+                <span class="badge-anchor"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#notifications"/></svg><span class="badge">7</span></span> Alerts
               </a>
-              <a class="bottom-nav-item" href="#bottom"><span class="icon">person</span> Profile</a>
+              <a class="bottom-nav-item" href="#bottom"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"/></svg> Profile</a>
             </nav>
           </div>
         </section>
@@ -268,9 +268,9 @@
           <div class="demo-stage mt-4" data-tabs>
             <p class="demo-label">With icons, filling the width</p>
             <div class="tabs tabs-fill" role="tablist" aria-label="Library">
-              <button class="tab" type="button" role="tab" aria-controls="p-a" aria-selected="true"><span class="icon icon-sm">photo</span> Photos</button>
-              <button class="tab" type="button" role="tab" aria-controls="p-b" aria-selected="false"><span class="icon icon-sm">music_note</span> Audio</button>
-              <button class="tab" type="button" role="tab" aria-controls="p-c" aria-selected="false"><span class="icon icon-sm">movie</span> Video</button>
+              <button class="tab" type="button" role="tab" aria-controls="p-a" aria-selected="true"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#photo"/></svg> Photos</button>
+              <button class="tab" type="button" role="tab" aria-controls="p-b" aria-selected="false"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#music_note"/></svg> Audio</button>
+              <button class="tab" type="button" role="tab" aria-controls="p-c" aria-selected="false"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#movie"/></svg> Video</button>
             </div>
             <div class="tab-panel" id="p-a" role="tabpanel"><p class="text-body-2 text-muted">Photos panel.</p></div>
             <div class="tab-panel" id="p-b" role="tabpanel" hidden><p class="text-body-2 text-muted">Audio panel.</p></div>
@@ -304,34 +304,34 @@
             <div class="demo-row" style="gap: var(--space-6);">
               <div class="menu-anchor">
                 <button class="button button-outlined" type="button" data-menu="menu-basic">
-                  Actions <span class="icon">expand_more</span>
+                  Actions <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand_more"/></svg>
                 </button>
                 <div class="menu" id="menu-basic" role="menu" style="top: calc(100% + 4px); left: 0;">
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">edit</span> Edit <span class="menu-item-shortcut">⌘E</span></button>
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">content_copy</span> Duplicate <span class="menu-item-shortcut">⌘D</span></button>
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">drive_file_move</span> Move to…</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Edit <span class="menu-item-shortcut">⌘E</span></button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg> Duplicate <span class="menu-item-shortcut">⌘D</span></button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#drive_file_move"/></svg> Move to…</button>
                   <hr class="menu-divider">
-                  <button class="menu-item menu-item-danger" type="button" role="menuitem"><span class="icon icon-sm">delete</span> Delete</button>
+                  <button class="menu-item menu-item-danger" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg> Delete</button>
                 </div>
               </div>
 
               <div class="menu-anchor">
                 <button class="button button-icon" type="button" data-menu="menu-icon" aria-label="More options">
-                  <span class="icon">more_vert</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg>
                 </button>
                 <div class="menu" id="menu-icon" role="menu" style="top: 100%; left: 0;">
                   <p class="menu-label">Sort by</p>
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">check</span> Name</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Name</button>
                   <button class="menu-item" type="button" role="menuitem" style="padding-left: calc(var(--space-4) + var(--size-icon-sm) + var(--space-4));">Date modified</button>
                   <button class="menu-item" type="button" role="menuitem" style="padding-left: calc(var(--space-4) + var(--size-icon-sm) + var(--space-4));">Size</button>
                   <hr class="menu-divider">
-                  <button class="menu-item is-disabled" type="button" role="menuitem" disabled><span class="icon icon-sm">archive</span> Archive</button>
+                  <button class="menu-item is-disabled" type="button" role="menuitem" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#archive"/></svg> Archive</button>
                 </div>
               </div>
 
               <div class="menu-anchor">
                 <button class="button button-text" type="button" data-menu="menu-account">
-                  <span class="avatar avatar-sm">AL</span> Account <span class="icon">expand_more</span>
+                  <span class="avatar avatar-sm">AL</span> Account <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand_more"/></svg>
                 </button>
                 <div class="menu" id="menu-account" role="menu" style="top: 100%; left: 0; min-width: 240px;">
                   <div class="p-4">
@@ -339,11 +339,11 @@
                     <p class="text-caption text-muted">ada@example.com</p>
                   </div>
                   <hr class="menu-divider">
-                  <a class="menu-item" href="#menu" role="menuitem"><span class="icon icon-sm">person</span> Profile</a>
-                  <a class="menu-item" href="#menu" role="menuitem"><span class="icon icon-sm">settings</span> Settings</a>
-                  <a class="menu-item" href="#menu" role="menuitem"><span class="icon icon-sm">help</span> Help</a>
+                  <a class="menu-item" href="#menu" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#person"/></svg> Profile</a>
+                  <a class="menu-item" href="#menu" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg> Settings</a>
+                  <a class="menu-item" href="#menu" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#help"/></svg> Help</a>
                   <hr class="menu-divider">
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">logout</span> Sign out</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#logout"/></svg> Sign out</button>
                 </div>
               </div>
             </div>
@@ -365,7 +365,7 @@
             </nav>
             <nav aria-label="Breadcrumb with icons">
               <ol class="breadcrumbs">
-                <li><a href="#breadcrumbs"><span class="icon icon-sm">home</span></a></li>
+                <li><a href="#breadcrumbs"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#home"/></svg></a></li>
                 <li><a href="#breadcrumbs">Projects</a></li>
                 <li><span class="pagination-ellipsis">…</span></li>
                 <li><span aria-current="page">Current file</span></li>
@@ -381,13 +381,13 @@
           <div class="demo-stage stack">
             <nav aria-label="Pages">
               <ul class="pagination">
-                <li><button class="pagination-item" type="button" aria-label="Previous page" disabled><span class="icon icon-sm">chevron_left</span></button></li>
+                <li><button class="pagination-item" type="button" aria-label="Previous page" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_left"/></svg></button></li>
                 <li><button class="pagination-item is-active" type="button" aria-current="page">1</button></li>
                 <li><button class="pagination-item" type="button">2</button></li>
                 <li><button class="pagination-item" type="button">3</button></li>
                 <li><span class="pagination-ellipsis">…</span></li>
                 <li><button class="pagination-item" type="button">24</button></li>
-                <li><button class="pagination-item" type="button" aria-label="Next page"><span class="icon icon-sm">chevron_right</span></button></li>
+                <li><button class="pagination-item" type="button" aria-label="Next page"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_right"/></svg></button></li>
               </ul>
             </nav>
             <div class="row justify-between full-width">
@@ -397,8 +397,8 @@
                 <select class="select" id="per-page" style="width: auto; min-height: var(--size-control);">
                   <option>20</option><option>50</option><option>100</option>
                 </select>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Previous"><span class="icon icon-sm">chevron_left</span></button>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Next"><span class="icon icon-sm">chevron_right</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Previous"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_left"/></svg></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Next"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_right"/></svg></button>
               </div>
             </div>
           </div>
@@ -445,10 +445,10 @@
           <div class="demo-stage mt-4">
             <p class="demo-label">Vertical</p>
             <div class="stepper stepper-vertical">
-              <div class="step is-complete"><span class="step-marker icon">check</span>
+              <div class="step is-complete"><span class="step-marker"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>
                 <div><p class="step-label text-medium">Order placed</p><p class="text-caption text-muted">6 October, 09:12</p></div>
               </div>
-              <div class="step is-complete"><span class="step-marker icon">check</span>
+              <div class="step is-complete"><span class="step-marker"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>
                 <div><p class="step-label text-medium">Packed</p><p class="text-caption text-muted">6 October, 14:40</p></div>
               </div>
               <div class="step is-active"><span class="step-marker">3</span>
@@ -490,7 +490,7 @@
   <div class="drawer-header">
     <span class="text-heading-3 grow">Filters</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <div class="drawer-body stack">

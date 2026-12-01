@@ -70,7 +70,7 @@ The network figures are Chrome DevTools' own presets, so a number from here can 
 
 - **FCP**, first contentful paint: when anything first appears.
 - **LCP**, largest contentful paint: when the main content appears.
-- **Fonts in**: when the last web font finished loading. Until then text is in a fallback face and icons are blank.
+- **Fonts in**: when the last web font finished loading. Until then text is in a fallback face, and icons that come from a font are blank. The kit's own icons are an SVG sprite and are not counted here.
 - **TBT**, total blocking time: how long, after first paint, the page could not respond to input because a task ran longer than 50 ms.
 - **CLS**, cumulative layout shift: how much visible content moved after it was first drawn. Under 0.1 is considered good.
 - **Script**, **Style+layout**: main-thread time the renderer spent on each during the load.

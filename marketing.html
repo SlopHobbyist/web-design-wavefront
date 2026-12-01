@@ -6,8 +6,8 @@
 <title>Marketing — Design Language</title>
 <meta name="description" content="Landing-page bands: split heroes, logo walls, feature grids, statistics, pricing tables, testimonials, FAQs, calls to action and a site footer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Marketing</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -104,14 +104,14 @@
                   <div class="row mt-6">
                     <button class="button button-filled button-lg" type="button">Start free</button>
                     <button class="button button-outlined button-lg" type="button">
-                      <span class="icon">play_circle</span> Watch a demo
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play_circle"/></svg> Watch a demo
                     </button>
                   </div>
                   <p class="text-caption text-muted mt-4">Free for 30 days · No card needed</p>
                 </div>
                 <div class="hero-art">
                   <div class="ratio ratio-wide" style="background: var(--color-surface-sunken); display: grid; place-items: center;">
-                    <span class="icon icon-xl text-faint">insert_chart</span>
+                    <svg class="icon icon-xl text-faint" aria-hidden="true"><use href="assets/icons.svg#insert_chart"/></svg>
                   </div>
                 </div>
               </div>
@@ -155,11 +155,11 @@
             <div class="band band-tight" style="padding-inline: var(--space-6);">
               <p class="text-caption text-muted text-center mb-5">Trusted by engineering teams at</p>
               <div class="logo-wall">
-                <span class="logo-wall-item"><span class="icon">hexagon</span> Northwind</span>
-                <span class="logo-wall-item"><span class="icon">change_history</span> Apex</span>
-                <span class="logo-wall-item"><span class="icon">radio_button_unchecked</span> Orbital</span>
-                <span class="logo-wall-item"><span class="icon">square</span> Meridian</span>
-                <span class="logo-wall-item"><span class="icon">pentagon</span> Lumen</span>
+                <span class="logo-wall-item"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hexagon"/></svg> Northwind</span>
+                <span class="logo-wall-item"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#change_history"/></svg> Apex</span>
+                <span class="logo-wall-item"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> Orbital</span>
+                <span class="logo-wall-item"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#square"/></svg> Meridian</span>
+                <span class="logo-wall-item"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pentagon"/></svg> Lumen</span>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@
               </div>
               <div class="feature-grid">
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">timeline</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#timeline"/></svg></span>
                   <h4 class="feature-title">One timeline</h4>
                   <p class="feature-text">
                     Deploys, alerts, scaling events and messages on one axis, so cause and effect sit
@@ -190,7 +190,7 @@
                   </p>
                 </article>
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">undo</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#undo"/></svg></span>
                   <h4 class="feature-title">Rollback in one click</h4>
                   <p class="feature-text">
                     Every deploy keeps the artefact that preceded it. Going back is a button, not a
@@ -198,7 +198,7 @@
                   </p>
                 </article>
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">groups</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#groups"/></svg></span>
                   <h4 class="feature-title">Handover that holds</h4>
                   <p class="feature-text">
                     The next person on call opens to what happened, what was tried and what is still
@@ -206,7 +206,7 @@
                   </p>
                 </article>
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">lock</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg></span>
                   <h4 class="feature-title">Audited by default</h4>
                   <p class="feature-text">
                     Every action is attributed and immutable, which is the part auditors ask about
@@ -214,7 +214,7 @@
                   </p>
                 </article>
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">hub</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#hub"/></svg></span>
                   <h4 class="feature-title">Connects to what you run</h4>
                   <p class="feature-text">
                     Kubernetes, ECS, bare metal and the three CI systems you have not finished
@@ -222,7 +222,7 @@
                   </p>
                 </article>
                 <article class="feature">
-                  <span class="feature-icon"><span class="icon">schedule</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#schedule"/></svg></span>
                   <h4 class="feature-title">Rotas that respect sleep</h4>
                   <p class="feature-text">
                     Follow-the-sun scheduling with hard limits on consecutive nights, enforced rather
@@ -238,7 +238,7 @@
             <div class="demo-stage">
               <div class="stack stack-lg">
                 <div class="feature-row">
-                  <span class="feature-icon"><span class="icon">bolt</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bolt"/></svg></span>
                   <div>
                     <h4 class="feature-title">Faster than the dashboard you have</h4>
                     <p class="feature-text">
@@ -248,7 +248,7 @@
                   </div>
                 </div>
                 <div class="feature-row">
-                  <span class="feature-icon"><span class="icon">terminal</span></span>
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#terminal"/></svg></span>
                   <div>
                     <h4 class="feature-title">Everything is an API</h4>
                     <p class="feature-text">
@@ -325,12 +325,12 @@
                   <p class="price-amount"><span class="price-currency">$</span>0<span class="price-period">/month</span></p>
                   <p class="price-note">Up to 3 engineers</p>
                   <ul class="price-features">
-                    <li><span class="icon icon-sm">check</span> Unlimited deploys</li>
-                    <li><span class="icon icon-sm">check</span> 7 days of history</li>
-                    <li><span class="icon icon-sm">check</span> Community support</li>
-                    <li class="is-absent"><span class="icon icon-sm">close</span> On-call rotas</li>
-                    <li class="is-absent"><span class="icon icon-sm">close</span> Audit export</li>
-                    <li class="is-absent"><span class="icon icon-sm">close</span> SSO and SCIM</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Unlimited deploys</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> 7 days of history</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Community support</li>
+                    <li class="is-absent"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg> On-call rotas</li>
+                    <li class="is-absent"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg> Audit export</li>
+                    <li class="is-absent"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg> SSO and SCIM</li>
                   </ul>
                   <button class="button button-outlined button-block" type="button">Start free</button>
                 </article>
@@ -341,12 +341,12 @@
                   <p class="price-amount"><span class="price-currency">$</span>24<span class="price-period">/engineer/month</span></p>
                   <p class="price-note">Billed monthly, cancel any time</p>
                   <ul class="price-features">
-                    <li><span class="icon icon-sm">check</span> Unlimited deploys</li>
-                    <li><span class="icon icon-sm">check</span> 12 months of history</li>
-                    <li><span class="icon icon-sm">check</span> Support within 4 hours</li>
-                    <li><span class="icon icon-sm">check</span> On-call rotas</li>
-                    <li><span class="icon icon-sm">check</span> Audit export</li>
-                    <li class="is-absent"><span class="icon icon-sm">close</span> SSO and SCIM</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Unlimited deploys</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> 12 months of history</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Support within 4 hours</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> On-call rotas</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Audit export</li>
+                    <li class="is-absent"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg> SSO and SCIM</li>
                   </ul>
                   <button class="button button-filled button-block" type="button">Start free</button>
                 </article>
@@ -356,12 +356,12 @@
                   <p class="price-amount price-amount-text">Let's talk</p>
                   <p class="price-note">Annual agreement</p>
                   <ul class="price-features">
-                    <li><span class="icon icon-sm">check</span> Unlimited deploys</li>
-                    <li><span class="icon icon-sm">check</span> Unlimited history</li>
-                    <li><span class="icon icon-sm">check</span> Named engineer, 1-hour SLA</li>
-                    <li><span class="icon icon-sm">check</span> On-call rotas</li>
-                    <li><span class="icon icon-sm">check</span> Audit export</li>
-                    <li><span class="icon icon-sm">check</span> SSO and SCIM</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Unlimited deploys</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Unlimited history</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Named engineer, 1-hour SLA</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> On-call rotas</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Audit export</li>
+                    <li><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> SSO and SCIM</li>
                   </ul>
                   <button class="button button-outlined button-block" type="button">Contact sales</button>
                 </article>
@@ -439,7 +439,7 @@
             <div class="demo-stage">
               <figure class="testimonial" style="box-shadow: none; max-width: var(--size-readable); margin-inline: auto; text-align: center; align-items: center;">
                 <span class="rating rating-readonly" role="img" aria-label="5 out of 5">
-                  <span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg>
                 </span>
                 <blockquote class="testimonial-quote testimonial-lead">
                   The first on-call tool our engineers asked to keep after the trial ended.
@@ -598,9 +598,9 @@
               <div class="footer-bottom">
                 <span>© 2026 Acme Platform Ltd · 14 Finsbury Square, London EC2A 1AH</span>
                 <span class="row row-tight">
-                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on GitHub"><span class="icon icon-sm">code</span></a>
-                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on Mastodon"><span class="icon icon-sm">alternate_email</span></a>
-                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on RSS"><span class="icon icon-sm">rss_feed</span></a>
+                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on GitHub"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#code"/></svg></a>
+                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on Mastodon"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#alternate_email"/></svg></a>
+                  <a class="button button-icon button-icon-sm" href="#footer" aria-label="Acme on RSS"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#rss_feed"/></svg></a>
                 </span>
               </div>
             </footer>

@@ -6,8 +6,8 @@
 <title>Layout — Design Language</title>
 <meta name="description" content="Containers, the twelve-column grid, masonry, container queries, stacks, utilities, breakpoints and page templates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -38,22 +38,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Layout</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -230,7 +230,7 @@
             </div>
           </div>
           <div class="alert alert-warning mt-5">
-            <span class="icon">warning</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#warning"/></svg>
             <div class="alert-body">
               <strong class="alert-title">Reading order is not visual order</strong>
                 CSS columns fill top-to-bottom, left-to-right, so the item visually second from the
@@ -570,7 +570,7 @@
           </div>
 
           <p class="demo-label mt-5">Markup for the page shell</p>
-          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="layout-snippet" aria-label="Copy"><span class="icon icon-sm">content_copy</span></button><code id="layout-snippet">&lt;body class="page"&gt;
+          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="layout-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="layout-snippet">&lt;body class="page"&gt;
   &lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;
 
   &lt;header class="topbar topbar-dynamic"&gt;…&lt;/header&gt;

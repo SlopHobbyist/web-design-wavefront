@@ -69,15 +69,7 @@
   font-display: swap;
   src: url('assets/fonts/RobotoMono.woff2') format('woff2');
 }
-/* Material Icons is a placeholder glyph set, self-hosted like the text faces
-   so that the kit never reaches for a third-party host. See ICONS.txt. */
-@font-face {
-  font-family: 'Material Icons';
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url('assets/fonts/MaterialIcons.woff2') format('woff2');
-}
+/* Icons are not a face. They are symbols in assets/icons.svg; see .icon. */
 
 /* ======================================================== 01 Tokens — dark */
 /* Dark is the reference theme: these are the values the language was designed
@@ -1136,31 +1128,54 @@ hr {
 }
 .skip-link:focus { transform: translateY(0); text-decoration: none; }
 
-/* The icon font ships glyph names as text content; keep it from reflowing. */
+/* An icon is an <svg class="icon"> holding one <use> that points at a symbol
+   in the sprite, assets/icons.svg#name. It is a 1em square filled with the
+   text color, so font-size sizes it and color colors it, as they would a
+   letter. See ICONS.txt.
+
+   max-width undoes the reset's "no wider than what it is in", which is right
+   for a picture and wrong here: a narrow parent would squeeze the icon out
+   of square. */
 .icon {
-  font-family: 'Material Icons';
-  font-weight: normal;
-  font-style: normal;
   font-size: var(--size-icon);
-  line-height: 1;
   width: 1em;
   height: 1em;
+  max-width: none;
   display: inline-block;
-  overflow: hidden;
-  text-transform: none;
-  letter-spacing: normal;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  font-feature-settings: 'liga';
-  -webkit-font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
+  fill: currentColor;
   flex: none;
-  user-select: none;
 }
 .icon-sm { font-size: var(--size-icon-sm); }
 .icon-lg { font-size: var(--size-icon-lg); }
 .icon-xl { font-size: 56px; }
+
+/* A pseudo-element cannot hold a <use>, so the few icons the stylesheet draws
+   on its own carry their outline here, as a mask. The rule that wants one
+   sets --icon to it. The box is 1em wide and one line tall, the no-break
+   space being what gives it the line, and the text color shows through a
+   1em mask in the middle of it. A quarter of a pixel above the middle, in
+   fact: when the middle falls on half a pixel, that sends it up the line,
+   which is the way a browser rounds a letter, and not down it.
+
+   The two that sit in semi-bold text, the arrow on a panel and the one on a
+   sortable column, are stroked as well as filled: a pixel at the size each
+   is drawn at, which gives them the weight of the words beside them. */
+:root {
+  --icon-arrow-upward: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='1.5' d='m4 12 1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  --icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E");
+  --icon-expand-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='1.1' d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E");
+}
+.panel-summary::after,
+.breadcrumbs > li:not(:last-child)::after,
+.table-sort::after,
+.tree-item > summary::before {
+  content: '\a0';
+  width: 1em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center calc(50% - .25px) / 1em 1em no-repeat;
+          mask: var(--icon) center calc(50% - .25px) / 1em 1em no-repeat;
+}
 
 /* ============================================================ 04 Typography */
 .text-display-1,
@@ -1356,6 +1371,9 @@ hr {
 .ratio { position: relative; width: 100%; }
 .ratio::before { content: ''; display: block; padding-top: var(--ratio, 56.25%); }
 .ratio > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* An icon is not a picture to fill the box with: it stays the size it is,
+   in the top left corner. */
+.ratio > .icon { inset: 0 auto auto 0; width: 1em; height: 1em; }
 .ratio-square { --ratio: 100%; }
 .ratio-video  { --ratio: 56.25%; }
 .ratio-photo  { --ratio: 75%; }
@@ -1639,8 +1657,7 @@ hr {
 .panel-summary:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); }
 .panel-summary:focus-visible { outline-offset: -2px; }
 .panel-summary::after {
-  content: 'expand_more';
-  font-family: 'Material Icons';
+  --icon: var(--icon-expand-more);
   font-size: var(--size-icon);
   margin-left: auto;
   color: var(--color-on-surface-muted);
@@ -3287,8 +3304,7 @@ hr {
 }
 .breadcrumbs > li { display: flex; align-items: center; gap: var(--space-2); }
 .breadcrumbs > li:not(:last-child)::after {
-  content: 'chevron_right';
-  font-family: 'Material Icons';
+  --icon: var(--icon-chevron-right);
   font-size: var(--size-icon-sm);
   color: var(--color-on-surface-faint);
 }
@@ -3347,6 +3363,8 @@ hr {
   font-weight: var(--weight-semi);
   flex: none;
 }
+/* The tick of a finished step is the size of the number it replaces. */
+.step-marker .icon { font-size: 1em; }
 /* Done and current have to be told apart, and both are "not pending", so
    they split the accent between them: a finished step is the solid darker
    step, the one you are on is the tint with an accent ring inside it. */
@@ -3577,8 +3595,7 @@ hr {
   cursor: pointer;
 }
 .table-sort::after {
-  content: 'arrow_upward';
-  font-family: 'Material Icons';
+  --icon: var(--icon-arrow-upward);
   font-size: 16px;
   opacity: 0;
   transition: opacity var(--duration-fast), transform var(--duration-fast);
@@ -4151,8 +4168,7 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .tree-item > summary:hover,
 .tree-leaf:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); }
 .tree-item > summary::before {
-  content: 'chevron_right';
-  font-family: 'Material Icons';
+  --icon: var(--icon-chevron-right);
   font-size: var(--size-icon-sm);
   color: var(--color-on-surface-muted);
   transition: transform var(--duration-fast) var(--ease-standard);
@@ -4601,18 +4617,15 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
    is distinguishable from one that is only a picture. */
 .gallery-item[data-lightbox-item] { cursor: zoom-in; }
 .gallery-item[data-lightbox-item]::after {
-  content: 'zoom_in';
-  font-family: 'Material Icons';
-  font-size: var(--size-icon-sm);
+  content: '';
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-end: var(--space-2);
   width: 28px; height: 28px;
-  display: grid;
-  place-items: center;
   border-radius: var(--radius-circle);
-  background: rgba(0, 0, 0, .55);
-  color: #fff;
+  /* The magnifier is white on a dark disc in both themes, so it can be an
+     ordinary background image with its color written into it. */
+  background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14'/%3E%3Cpath d='M12 10h-2v2H9v-2H7V9h2V7h1v2h2z'/%3E%3C/svg%3E") center / var(--size-icon-sm) no-repeat;
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
@@ -5127,9 +5140,8 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 .number-step-up { grid-row: 1; }
 .number-step-down { grid-row: 2; }
 /* The glyph is the triangle the select uses for its chevron, sized to its
-   half of the field; the line box is collapsed so two of them fit stacked in
-   a compact field without the font's ascent pushing them apart. */
-.number-step .icon { font-size: 20px; line-height: 1; }
+   half of the field, so two of them fit stacked in a compact one. */
+.number-step .icon { font-size: 20px; }
 .number-step:hover { background: rgba(var(--rgb-on-surface), var(--state-hover)); color: var(--color-on-surface); }
 /* The press rule every button follows: darker while held. */
 .number-step:active { background: rgba(var(--rgb-on-surface), var(--state-pressed)); }
@@ -5549,15 +5561,12 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 /* The tick is drawn in the color the script worked out reads on this swatch,
    so selection does not vanish on a pale one or a dark one. */
 .color-swatch.is-selected::after {
-  content: 'check';
-  font-family: 'Material Icons';
-  font-size: 18px;
-  line-height: 1;
+  content: '';
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: currentColor;
+  -webkit-mask: var(--icon-check) center / 18px 18px no-repeat;
+          mask: var(--icon-check) center / 18px 18px no-repeat;
 }
 
 /* --- File field ----------------------------------------------------------- */
@@ -7400,6 +7409,24 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   .button:disabled, .input:disabled, .listbox-option[aria-disabled="true"],
   .number-step:disabled, .calendar-day[disabled], .month-picker-cell:disabled { color: GrayText; }
 
+  /* This mode leaves an <svg> alone, so an icon that a rule had colored
+     would keep that color, on a background it was not chosen for. It takes
+     the color of the text beside it, which the mode has already replaced.
+     !important because every rule that colors an icon is more specific
+     than this one. */
+  .icon { color: inherit !important; }
+
+  /* An icon the stylesheet draws through a mask is a background seen through
+     a hole, and backgrounds are what this mode repaints: it would come out
+     the color of the page. Asked for in a system color, it is left alone.
+     The lightbox hint keeps its own two colors, since it sits on a
+     photograph and not on the page. */
+  .panel-summary::after,
+  .breadcrumbs > li:not(:last-child)::after,
+  .tree-item > summary::before { background: CanvasText; }
+  .table-sort::after { background: ButtonText; }
+  .gallery-item[data-lightbox-item]::after { forced-color-adjust: none; }
+
   /* Keep the focus ring visible; the token color is ignored here. */
   :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 
@@ -7504,8 +7531,8 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
 [dir="rtl"] .pager-next { text-align: left; }
 
 /* --- Icons that point -------------------------------------------------- */
-/* Flipped by name, because the glyph is chosen in the markup as a ligature
-   and there is no attribute saying which ones are directional. */
+/* Flipped by the component they sit in, because nothing in the markup says
+   which symbols point somewhere and which depict a thing. */
 [dir="rtl"] .icon-directional,
 [dir="rtl"] .link-arrow .icon,
 [dir="rtl"] .breadcrumbs > li:not(:last-child)::after,

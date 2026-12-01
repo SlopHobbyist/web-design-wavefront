@@ -28,6 +28,11 @@
                                       its content does not change afterwards
      UI.setTheme('light'|'dark'|null) override or clear the theme
      UI.isRTL(el)                     whether text runs right to left there
+     UI.icon(name, className)         build an icon: an <svg class="icon">
+                                      drawing that symbol of the sprite, with
+                                      className ("icon-sm", say) added to it
+     UI.setIcon(icon, name)           point an icon already in the page at
+                                      another symbol
      UI.init(root)                    wire up a subtree
      UI.pages                         the site manifest, used to build nav
    ========================================================================= */
@@ -65,6 +70,52 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
   }
   function on(el, type, handler, options) { el.addEventListener(type, handler, options); }
+
+  /* ------------------------------------------------------------------ icons */
+  /* An icon is <svg class="icon"><use href="assets/icons.svg#name"></use></svg>:
+     one symbol of the sprite, drawn in the text color. See ICONS.txt.
+
+     The icons this script builds need the sprite's address. It is looked for
+     beside the script, in assets/icons.svg, which is where the stylesheet
+     looks for its fonts. A page that keeps it somewhere else says where with
+     data-icons on the script's tag. */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var SPRITE = (function () {
+    var script = document.currentScript;
+    var given = script && script.getAttribute('data-icons');
+    if (given) return given;
+    /* No tag to go by when the script was not loaded by one of its own: then
+       the sprite is looked for from the page, as the markup would. */
+    return script && script.src ? new URL('assets/icons.svg', script.src).href : 'assets/icons.svg';
+  })();
+
+  function icon(name, className) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', className ? 'icon ' + className : 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', SPRITE + '#' + name);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  /* The same, as markup, for the places that build a block from a string. */
+  function iconHTML(name, className) { return icon(name, className).outerHTML; }
+
+  /* Which symbol an icon draws, or '' when it is not one of these. */
+  function iconName(svg) {
+    var use = svg && svg.querySelector('use');
+    return use ? (use.getAttribute('href') || '').split('#')[1] || '' : '';
+  }
+
+  /* Swaps the symbol and keeps the address the page wrote, so a page that
+     reaches the sprite by its own path goes on doing so. */
+  function setIcon(svg, name) {
+    var use = svg && svg.querySelector('use');
+    if (!use) return;
+    var sprite = (use.getAttribute('href') || '').split('#')[0];
+    use.setAttribute('href', (sprite || SPRITE) + '#' + name);
+  }
 
   /* Marks a node so a behavior never binds to it twice when init re-runs. */
   function claim(el, key) {
@@ -596,8 +647,7 @@
       var dark = Theme.resolved() === 'dark';
       $$('[data-theme-toggle]').forEach(function (el) {
         el.setAttribute('aria-pressed', String(dark));
-        var icon = $('.icon', el);
-        if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+        setIcon($('.icon', el), dark ? 'light_mode' : 'dark_mode');
         var label = el.getAttribute('data-theme-label');
         if (label !== null) {
           el.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
@@ -2429,7 +2479,7 @@
             var row = document.createElement('div');
             row.className = 'file-item';
             row.innerHTML =
-              '<span class="icon icon-sm">description</span>' +
+              iconHTML('description', 'icon-sm') +
               '<span class="grow text-truncate"></span>' +
               '<span class="text-caption text-muted"></span>';
             row.children[1].textContent = file.name;
@@ -2610,8 +2660,9 @@
             step.classList.toggle('is-active', i === current);
             step.classList.toggle('is-complete', i < current);
             var marker = $('.step-marker', step);
-            if (marker) marker.textContent = i < current ? 'check' : String(i + 1);
-            if (marker) marker.classList.toggle('icon', i < current);
+            if (!marker) return;
+            marker.textContent = i < current ? '' : String(i + 1);
+            if (i < current) marker.appendChild(icon('check'));
           });
           panels.forEach(function (panel, i) { panel.hidden = i !== current; });
           $$('[data-step-prev]', wrapper).forEach(function (b) { b.disabled = current === 0; });
@@ -2666,11 +2717,7 @@
           button.setAttribute('aria-pressed', String(!pressed));
           button.classList.toggle('is-active', !pressed);
           var swap = button.getAttribute('data-icon-toggle');
-          var icon = $('.icon', button);
-          if (swap && icon) {
-            var pair = swap.split('|');
-            icon.textContent = pressed ? pair[0] : pair[1];
-          }
+          if (swap) setIcon($('.icon', button), swap.split('|')[pressed ? 0 : 1]);
         });
       });
     },
@@ -2735,8 +2782,7 @@
           link.className = 'nav-item';
           link.href = page.href;
           if (page.href === here) link.setAttribute('aria-current', 'page');
-          link.innerHTML = '<span class="icon"></span><span></span>';
-          link.children[0].textContent = page.icon;
+          link.innerHTML = iconHTML(page.icon) + '<span></span>';
           link.children[1].textContent = page.title;
           container.appendChild(link);
         });
@@ -2754,11 +2800,10 @@
             card.className = 'index-card';
             card.href = page.href;
             card.innerHTML =
-              '<span class="icon icon-lg"></span>' +
+              iconHTML(page.icon, 'icon-lg') +
               '<span class="text-heading-3"></span>' +
               '<span class="text-body-2 text-muted"></span>' +
-              '<span class="index-card-count link-arrow">Open<span class="icon icon-sm">arrow_forward</span></span>';
-            card.children[0].textContent = page.icon;
+              '<span class="index-card-count link-arrow">Open' + iconHTML('arrow_forward', 'icon-sm') + '</span>';
             card.children[1].textContent = page.title;
             card.children[2].textContent = page.blurb;
             container.appendChild(card);
@@ -2920,13 +2965,11 @@
         return node;
       }
 
-      function iconButton(icon, label, popoverId) {
+      function iconButton(name, label, popoverId) {
         var button = el('button', 'button button-icon button-icon-sm', {
           type: 'button', 'aria-label': label, 'data-popover': popoverId
         });
-        var glyph = el('span', 'icon');
-        glyph.textContent = icon;
-        button.appendChild(glyph);
+        button.appendChild(icon(name));
         return button;
       }
 
@@ -2987,11 +3030,8 @@
         var up = el('button', 'number-step number-step-up', {
           type: 'button', 'aria-label': 'Increase'
         });
-        [[down, 'arrow_drop_down'], [up, 'arrow_drop_up']].forEach(function (pair) {
-          var glyph = el('span', 'icon icon-sm');
-          glyph.textContent = pair[1];
-          pair[0].appendChild(glyph);
-        });
+        down.appendChild(icon('arrow_drop_down', 'icon-sm'));
+        up.appendChild(icon('arrow_drop_up', 'icon-sm'));
 
         wrapper.appendChild(down);
         wrapper.appendChild(input);
@@ -3296,7 +3336,7 @@
             var chip = document.createElement('span');
             chip.className = 'chip chip-primary';
             chip.innerHTML = '<span></span>' +
-              '<button class="chip-remove" type="button"><span class="icon icon-sm">close</span></button>';
+              '<button class="chip-remove" type="button">' + iconHTML('close', 'icon-sm') + '</button>';
             chip.children[0].textContent = option.dataset.label;
             var remove = chip.children[1];
             remove.setAttribute('aria-label', 'Remove ' + option.dataset.label);
@@ -3577,13 +3617,12 @@
           host.appendChild(footer);
         }
 
-        function navButton(icon, label, delta) {
+        function navButton(name, label, delta) {
           var button = document.createElement('button');
           button.type = 'button';
           button.className = 'button button-icon button-icon-sm';
           button.setAttribute('aria-label', label);
-          button.innerHTML = '<span class="icon icon-sm"></span>';
-          button.firstChild.textContent = icon;
+          button.appendChild(icon(name, 'icon-sm'));
           on(button, 'click', function () { shiftMonth(delta); });
           return button;
         }
@@ -3912,10 +3951,7 @@
         var trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'button button-outlined';
-        var glyph = document.createElement('span');
-        glyph.className = 'icon icon-sm';
-        glyph.textContent = 'attach_file';
-        trigger.appendChild(glyph);
+        trigger.appendChild(icon('attach_file', 'icon-sm'));
         trigger.appendChild(document.createTextNode(label));
 
         var name = document.createElement('span');
@@ -3925,10 +3961,7 @@
         clear.type = 'button';
         clear.className = 'button button-icon button-icon-sm';
         clear.setAttribute('aria-label', 'Clear selection');
-        var clearGlyph = document.createElement('span');
-        clearGlyph.className = 'icon icon-sm';
-        clearGlyph.textContent = 'close';
-        clear.appendChild(clearGlyph);
+        clear.appendChild(icon('close', 'icon-sm'));
 
         /* The input keeps its id so an existing <label for> still reaches it,
            and stays focusable so Tab and Space still open the dialog without
@@ -4075,15 +4108,12 @@
           host.appendChild(footer);
         }
 
-        function yearButton(icon, label, delta) {
+        function yearButton(name, label, delta) {
           var button = document.createElement('button');
           button.type = 'button';
           button.className = 'button button-icon button-icon-sm';
           button.setAttribute('aria-label', label);
-          var glyph = document.createElement('span');
-          glyph.className = 'icon icon-sm';
-          glyph.textContent = icon;
-          button.appendChild(glyph);
+          button.appendChild(icon(name, 'icon-sm'));
           on(button, 'click', function () { view += delta; render(); });
           return button;
         }
@@ -4325,15 +4355,12 @@
           if (row) { row.tabIndex = 0; row.focus(); }
         }
 
-        function navButton(icon, label, delta) {
+        function navButton(name, label, delta) {
           var button = document.createElement('button');
           button.type = 'button';
           button.className = 'button button-icon button-icon-sm';
           button.setAttribute('aria-label', label);
-          var glyph = document.createElement('span');
-          glyph.className = 'icon icon-sm';
-          glyph.textContent = icon;
-          button.appendChild(glyph);
+          button.appendChild(icon(name, 'icon-sm'));
           on(button, 'click', function () { view = addMonths(view, delta); render(); });
           return button;
         }
@@ -4665,7 +4692,7 @@
           chip.className = 'chip';
           chip.dataset.value = value;
           chip.innerHTML = '<span></span>' +
-            '<button class="chip-remove" type="button" tabindex="-1"><span class="icon icon-sm">close</span></button>';
+            '<button class="chip-remove" type="button" tabindex="-1">' + iconHTML('close', 'icon-sm') + '</button>';
           chip.children[0].textContent = value;
           var remove = chip.children[1];
           remove.setAttribute('aria-label', 'Remove ' + value);
@@ -4865,8 +4892,7 @@
           stars.forEach(function (star, index) {
             var on_ = index < upTo;
             star.classList.toggle('is-on', on_);
-            var icon = $('.icon', star);
-            if (icon) icon.textContent = on_ ? 'star' : 'star_border';
+            setIcon($('.icon', star), on_ ? 'star' : 'star_border');
           });
         }
 
@@ -5713,13 +5739,8 @@
           var row = document.createElement('button');
           row.type = 'button';
           row.className = 'menu-item';
-          var icon = $('.icon', el);
-          if (icon) {
-            var copy = document.createElement('span');
-            copy.className = 'icon icon-sm';
-            copy.textContent = icon.textContent;
-            row.appendChild(copy);
-          }
+          var name = iconName($('.icon', el));
+          if (name) row.appendChild(icon(name, 'icon-sm'));
           var text = document.createElement('span');
           text.textContent = (el.getAttribute('aria-label') ||
                               el.getAttribute('title') || el.textContent || '').trim();
@@ -6152,14 +6173,14 @@
             '<span class="lightbox-title" data-lightbox-title></span>' +
             '<span class="grow"></span>' +
             '<button class="button button-icon" type="button" data-lightbox-close aria-label="Close viewer">' +
-              '<span class="icon">close</span></button>' +
+              iconHTML('close') + '</button>' +
           '</div>' +
           '<div class="lightbox-stage">' +
             '<button class="lightbox-step lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image">' +
-              '<span class="icon">chevron_left</span></button>' +
+              iconHTML('chevron_left') + '</button>' +
             '<img class="lightbox-image" alt="" data-lightbox-image>' +
             '<button class="lightbox-step lightbox-next" type="button" data-lightbox-next aria-label="Next image">' +
-              '<span class="icon">chevron_right</span></button>' +
+              iconHTML('chevron_right') + '</button>' +
           '</div>' +
           '<div class="lightbox-footer">' +
             '<p class="lightbox-caption" data-lightbox-caption></p>' +
@@ -6659,8 +6680,7 @@
             var test = TESTS[rule.getAttribute('data-rule')];
             var met = !!(test && value && test(value));
             rule.dataset.met = String(met);
-            var icon = $('.icon', rule);
-            if (icon) icon.textContent = met ? 'check_circle' : 'radio_button_unchecked';
+            setIcon($('.icon', rule), met ? 'check_circle' : 'radio_button_unchecked');
           });
           /* The score is a summary of the rules below it, which are already
              readable, so the bar itself is decorative and the word carries
@@ -7112,6 +7132,8 @@
     refreshScrollbars: Scrollbars.refresh,
     setTheme: Theme.set,
     getTheme: Theme.resolved,
-    isRTL: isRTL
+    isRTL: isRTL,
+    icon: icon,
+    setIcon: setIcon
   };
 })();

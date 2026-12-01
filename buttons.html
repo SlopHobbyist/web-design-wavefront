@@ -6,8 +6,8 @@
 <title>Buttons — Design Language</title>
 <meta name="description" content="Every button variant, intent, size, state, group, toolbar and floating action.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Buttons</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -195,12 +195,12 @@
           </p>
           <div class="demo-stage">
             <div class="demo-row">
-              <button class="button button-filled" type="button"><span class="icon">add</span> Create</button>
-              <button class="button button-outlined" type="button"><span class="icon">download</span> Download</button>
-              <button class="button button-text" type="button"><span class="icon">share</span> Share</button>
-              <button class="button button-tonal" type="button">Continue <span class="icon">arrow_forward</span></button>
-              <button class="button button-outlined" type="button">Options <span class="icon">expand_more</span></button>
-              <button class="button button-filled button-danger" type="button"><span class="icon">delete</span> Delete</button>
+              <button class="button button-filled" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#add"/></svg> Create</button>
+              <button class="button button-outlined" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg> Download</button>
+              <button class="button button-text" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#share"/></svg> Share</button>
+              <button class="button button-tonal" type="button">Continue <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></button>
+              <button class="button button-outlined" type="button">Options <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#expand_more"/></svg></button>
+              <button class="button button-filled button-danger" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg> Delete</button>
             </div>
           </div>
         </section>
@@ -236,10 +236,10 @@
               <p class="demo-label">Toggle</p>
               <div class="demo-row">
                 <button class="button button-outlined" type="button" data-toggle-pressed aria-pressed="false" data-icon-toggle="favorite_border|favorite">
-                  <span class="icon">favorite_border</span> Favorite
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#favorite_border"/></svg> Favorite
                 </button>
                 <button class="button button-outlined" type="button" data-toggle-pressed aria-pressed="true" data-icon-toggle="bookmark_border|bookmark">
-                  <span class="icon">bookmark</span> Saved
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg> Saved
                 </button>
               </div>
             </div>
@@ -255,24 +255,24 @@
           </p>
           <div class="demo-stage">
             <div class="demo-row mb-5">
-              <button class="button button-icon" type="button" aria-label="Search"><span class="icon">search</span></button>
-              <button class="button button-icon" type="button" aria-label="Notifications"><span class="icon">notifications</span></button>
-              <button class="button button-icon" type="button" aria-label="Settings"><span class="icon">settings</span></button>
-              <button class="button button-icon" type="button" aria-label="More options"><span class="icon">more_vert</span></button>
-              <button class="button button-icon is-active" type="button" aria-label="Active"><span class="icon">push_pin</span></button>
-              <button class="button button-icon" type="button" aria-label="Delete" disabled><span class="icon">delete</span></button>
+              <button class="button button-icon" type="button" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg></button>
+              <button class="button button-icon" type="button" aria-label="Notifications"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#notifications"/></svg></button>
+              <button class="button button-icon" type="button" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg></button>
+              <button class="button button-icon" type="button" aria-label="More options"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button>
+              <button class="button button-icon is-active" type="button" aria-label="Active"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#push_pin"/></svg></button>
+              <button class="button button-icon" type="button" aria-label="Delete" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg></button>
             </div>
             <p class="demo-label">Small</p>
             <div class="demo-row mb-5">
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Edit"><span class="icon">edit</span></button>
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Copy"><span class="icon">content_copy</span></button>
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Close"><span class="icon">close</span></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
             </div>
             <p class="demo-label">Toggling</p>
             <div class="demo-row">
-              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Like" data-icon-toggle="favorite_border|favorite"><span class="icon">favorite_border</span></button>
-              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Star" data-icon-toggle="star_border|star"><span class="icon">star_border</span></button>
-              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Mute" data-icon-toggle="volume_up|volume_off"><span class="icon">volume_up</span></button>
+              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Like" data-icon-toggle="favorite_border|favorite"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#favorite_border"/></svg></button>
+              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Star" data-icon-toggle="star_border|star"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star_border"/></svg></button>
+              <button class="button button-icon" type="button" data-toggle-pressed aria-pressed="false" aria-label="Mute" data-icon-toggle="volume_up|volume_off"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#volume_up"/></svg></button>
             </div>
           </div>
         </section>
@@ -286,17 +286,17 @@
           </p>
           <div class="demo-stage">
             <div class="demo-row" style="gap: var(--space-5);">
-              <button class="button button-float button-float-sm" type="button" aria-label="Add"><span class="icon">add</span></button>
-              <button class="button button-float" type="button" aria-label="Add"><span class="icon">add</span></button>
-              <button class="button button-float button-float-lg" type="button" aria-label="Add"><span class="icon">add</span></button>
-              <button class="button button-float button-float-extended" type="button"><span class="icon">edit</span> Compose</button>
+              <button class="button button-float button-float-sm" type="button" aria-label="Add"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#add"/></svg></button>
+              <button class="button button-float" type="button" aria-label="Add"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#add"/></svg></button>
+              <button class="button button-float button-float-lg" type="button" aria-label="Add"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#add"/></svg></button>
+              <button class="button button-float button-float-extended" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg> Compose</button>
             </div>
             <hr class="divider mt-5 mb-4">
             <p class="demo-label">In place</p>
             <div class="relative" style="height: 200px; background: var(--color-surface-sunken); border-radius: var(--radius-md); overflow: hidden;">
               <div class="p-4 text-body-2 text-muted">Scrollable content sits underneath.</div>
               <button class="button button-float" type="button" aria-label="Add" style="position: absolute; right: var(--space-4); bottom: var(--space-4);">
-                <span class="icon">add</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#add"/></svg>
               </button>
             </div>
           </div>
@@ -310,10 +310,10 @@
             <div>
               <p class="demo-label">Outlined group</p>
               <div class="button-group" role="group" aria-label="Text alignment">
-                <button class="button button-outlined" type="button" aria-label="Align left"><span class="icon">format_align_left</span></button>
-                <button class="button button-outlined" type="button" aria-label="Align center"><span class="icon">format_align_center</span></button>
-                <button class="button button-outlined" type="button" aria-label="Align right"><span class="icon">format_align_right</span></button>
-                <button class="button button-outlined" type="button" aria-label="Justify"><span class="icon">format_align_justify</span></button>
+                <button class="button button-outlined" type="button" aria-label="Align left"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_left"/></svg></button>
+                <button class="button button-outlined" type="button" aria-label="Align center"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_center"/></svg></button>
+                <button class="button button-outlined" type="button" aria-label="Align right"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_right"/></svg></button>
+                <button class="button button-outlined" type="button" aria-label="Justify"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_justify"/></svg></button>
               </div>
             </div>
             <div>
@@ -329,12 +329,12 @@
               <div class="button-group menu-anchor" role="group" aria-label="Save">
                 <button class="button button-filled" type="button">Save</button>
                 <button class="button button-filled" type="button" data-menu="save-menu" aria-label="More save options">
-                  <span class="icon">arrow_drop_down</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                 </button>
                 <div class="menu" id="save-menu" role="menu" style="top: 100%; right: 0; left: auto;">
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">save</span> Save</button>
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">save_as</span> Save as…</button>
-                  <button class="menu-item" type="button" role="menuitem"><span class="icon icon-sm">history</span> Save a version</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#save"/></svg> Save</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#save_as"/></svg> Save as…</button>
+                  <button class="menu-item" type="button" role="menuitem"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#history"/></svg> Save a version</button>
                 </div>
               </div>
             </div>
@@ -353,9 +353,9 @@
               <button class="button" type="button" aria-pressed="false">Year</button>
             </div>
             <div class="segmented" role="group" aria-label="Layout">
-              <button class="button" type="button" aria-pressed="true" aria-label="Grid view"><span class="icon">grid_view</span></button>
-              <button class="button" type="button" aria-pressed="false" aria-label="List view"><span class="icon">view_list</span></button>
-              <button class="button" type="button" aria-pressed="false" aria-label="Column view"><span class="icon">view_column</span></button>
+              <button class="button" type="button" aria-pressed="true" aria-label="Grid view"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid_view"/></svg></button>
+              <button class="button" type="button" aria-pressed="false" aria-label="List view"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#view_list"/></svg></button>
+              <button class="button" type="button" aria-pressed="false" aria-label="Column view"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#view_column"/></svg></button>
             </div>
           </div>
         </section>
@@ -375,30 +375,30 @@
             <div class="toolbar" data-toolbar aria-label="Text formatting">
               <div class="toolbar-group">
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="true" aria-label="Bold">
-                  <span class="icon">format_bold</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_bold"/></svg>
                 </button>
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Italic">
-                  <span class="icon">format_italic</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_italic"/></svg>
                 </button>
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Underline">
-                  <span class="icon">format_underlined</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_underlined"/></svg>
                 </button>
               </div>
               <span class="toolbar-separator" role="separator"></span>
               <div class="toolbar-group">
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="true" aria-label="Align left">
-                  <span class="icon">format_align_left</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_left"/></svg>
                 </button>
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Align center">
-                  <span class="icon">format_align_center</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_center"/></svg>
                 </button>
                 <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Align right">
-                  <span class="icon">format_align_right</span>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_align_right"/></svg>
                 </button>
               </div>
               <span class="toolbar-separator" role="separator"></span>
               <button class="toolbar-button" type="button" aria-label="Insert link">
-                <span class="icon">link</span>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link"/></svg>
               </button>
               <span class="toolbar-spacer"></span>
               <span class="toolbar-label">Draft</span>
@@ -418,18 +418,18 @@
             </p>
             <div class="resize-box" style="min-width: 220px;">
               <div class="toolbar" data-toolbar aria-label="Document actions">
-                <button class="toolbar-button" type="button" aria-label="Undo"><span class="icon">undo</span></button>
-                <button class="toolbar-button" type="button" aria-label="Redo"><span class="icon">redo</span></button>
+                <button class="toolbar-button" type="button" aria-label="Undo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#undo"/></svg></button>
+                <button class="toolbar-button" type="button" aria-label="Redo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#redo"/></svg></button>
                 <span class="toolbar-separator" role="separator"></span>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Cut"><span class="icon">content_cut</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Copy"><span class="icon">content_copy</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Paste"><span class="icon">content_paste</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Print"><span class="icon">print</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Share"><span class="icon">share</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Delete"><span class="icon">delete</span></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Cut"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#content_cut"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Paste"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#content_paste"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Print"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#print"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Share"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#share"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-overflowable aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#delete"/></svg></button>
                 <div class="toolbar-overflow menu-anchor">
                   <button class="toolbar-button" type="button" data-menu="toolbar-more" aria-label="More actions">
-                    <span class="icon">more_horiz</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#more_horiz"/></svg>
                   </button>
                   <div class="menu menu-end toolbar-overflow-menu" id="toolbar-more" role="menu" data-open="false"></div>
                 </div>
@@ -447,12 +447,12 @@
           <div class="demo-stage">
             <div class="row" style="align-items: flex-start; gap: var(--space-5);">
               <div class="toolbar toolbar-vertical" data-toolbar aria-label="Canvas tools">
-                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="true" aria-label="Select"><span class="icon">near_me</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Draw"><span class="icon">draw</span></button>
-                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Shape"><span class="icon">category</span></button>
+                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="true" aria-label="Select"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#near_me"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Draw"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#draw"/></svg></button>
+                <button class="toolbar-button" type="button" data-toolbar-toggle aria-pressed="false" aria-label="Shape"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#category"/></svg></button>
                 <span class="toolbar-separator" role="separator"></span>
-                <button class="toolbar-button" type="button" aria-label="Zoom in"><span class="icon">zoom_in</span></button>
-                <button class="toolbar-button" type="button" aria-label="Zoom out"><span class="icon">zoom_out</span></button>
+                <button class="toolbar-button" type="button" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom_in"/></svg></button>
+                <button class="toolbar-button" type="button" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom_out"/></svg></button>
               </div>
               <div class="placeholder grow" style="min-height: 180px;">Canvas</div>
             </div>
@@ -463,11 +463,11 @@
           </p>
 
           <p class="demo-label mt-6">Markup</p>
-          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="toolbar-snippet" aria-label="Copy"><span class="icon icon-sm">content_copy</span></button><code id="toolbar-snippet">&lt;div class="toolbar" data-toolbar aria-label="Text formatting"&gt;
+          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="toolbar-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="toolbar-snippet">&lt;div class="toolbar" data-toolbar aria-label="Text formatting"&gt;
   &lt;div class="toolbar-group"&gt;
     &lt;button class="toolbar-button" type="button"
             data-toolbar-toggle aria-pressed="false" aria-label="Bold"&gt;
-      &lt;span class="icon"&gt;format_bold&lt;/span&gt;
+      &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="assets/icons.svg#format_bold"/&gt;&lt;/svg&gt;
     &lt;/button&gt;
   &lt;/div&gt;
   &lt;span class="toolbar-separator" role="separator"&gt;&lt;/span&gt;
@@ -495,7 +495,7 @@
             <p>An <a class="link" href="#links">inline link</a> inside a sentence of body text.</p>
             <p>A <a class="link link-underline" href="#links">permanently underlined</a> link for low-contrast surroundings.</p>
             <p><a class="link link-muted" href="#links">A muted link</a> for secondary navigation.</p>
-            <p><a class="link link-arrow" href="#links">A link with a trailing marker <span class="icon icon-sm">arrow_forward</span></a></p>
+            <p><a class="link link-arrow" href="#links">A link with a trailing marker <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></a></p>
             <p><a class="button button-filled" href="#links" role="button">An anchor styled as a button</a></p>
           </div>
         </section>
@@ -503,16 +503,16 @@
         <!-- ==================================================== Anatomy -->
         <section class="demo" id="anatomy">
           <div class="demo-header"><h2 class="demo-title">Markup</h2></div>
-          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="button-snippet" aria-label="Copy"><span class="icon icon-sm">content_copy</span></button><code id="button-snippet">&lt;!-- Base class plus one variant, optionally plus one intent --&gt;
+          <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="button-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="button-snippet">&lt;!-- Base class plus one variant, optionally plus one intent --&gt;
 &lt;button class="button button-filled" type="button"&gt;Label&lt;/button&gt;
 &lt;button class="button button-outlined button-danger" type="button"&gt;Delete&lt;/button&gt;
 
-&lt;!-- Icons are ligature spans; glyph-only needs a label --&gt;
+&lt;!-- An icon is one symbol of the sprite; a button with nothing else needs a label --&gt;
 &lt;button class="button button-filled" type="button"&gt;
-  &lt;span class="icon"&gt;add&lt;/span&gt; Create
+  &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="assets/icons.svg#add"/&gt;&lt;/svg&gt; Create
 &lt;/button&gt;
 &lt;button class="button button-icon" type="button" aria-label="Search"&gt;
-  &lt;span class="icon"&gt;search&lt;/span&gt;
+  &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="assets/icons.svg#search"/&gt;&lt;/svg&gt;
 &lt;/button&gt;
 
 &lt;!-- Toggling is wired by attribute, not by script --&gt;
@@ -520,7 +520,7 @@
         data-toggle-pressed aria-pressed="false"
         data-icon-toggle="favorite_border|favorite"
         aria-label="Like"&gt;
-  &lt;span class="icon"&gt;favorite_border&lt;/span&gt;
+  &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="assets/icons.svg#favorite_border"/&gt;&lt;/svg&gt;
 &lt;/button&gt;</code></pre>
         </section>
 

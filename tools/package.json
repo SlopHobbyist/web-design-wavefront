@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "minify": "node minify.mjs",
-    "check": "node minify.mjs --check"
+    "check": "node minify.mjs --check",
+    "icons": "node icons.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

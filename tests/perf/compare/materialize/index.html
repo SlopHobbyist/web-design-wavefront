@@ -8,15 +8,17 @@
 <!-- The set-up Materialize's documentation gives: the minified stylesheet,
      the Material Icons font, and the minified script at the end of the body
      followed by AutoInit.
-     The icon font is the same file the kit ships, declared the way Google
-     Fonts declares it, so both candidates pay the same price for icons. -->
+     The icon font is the Material Icons file beside this page, declared the
+     way Google Fonts declares it. It is the font the kit itself shipped
+     before its icons became an SVG sprite (Apache License 2.0, a copy of
+     which is assets/icons-LICENSE.txt). -->
 <style>
   @font-face {
     font-family: 'Material Icons';
     font-style: normal;
     font-weight: 400;
     font-display: block;
-    src: url('/assets/fonts/MaterialIcons.woff2') format('woff2');
+    src: url('MaterialIcons.woff2') format('woff2');
   }
   .material-icons {
     font-family: 'Material Icons';

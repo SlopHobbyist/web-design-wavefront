@@ -25,16 +25,18 @@
 
 First pass, Chromium only. The harness, the comparison pages and how to re-run all of this are in `tests/perf/`. Unless a row or column says "minified", a number here is for the full `design_language.css` and `design_language.js`, which is not what the showcase pages link any more: they link the minified files. What is still to do about these findings is in `TODO.md`.
 
+The size table and the comparison against other frameworks were measured again after the icon font was replaced by an SVG sprite (`TODO.md`, part 2), and findings 1 to 4 and 8 are written from that run. The showcase-page tables, and findings 5 to 7 and 9 to 11, are from the first pass and still have the icon font in them.
+
 ### What the numbers show
 
-1. **The kit loads faster than the JavaScript component frameworks on every measure.** For the same screen on Fast 4G with a 4× slower CPU, main content appears at 716 ms with the full files, against 896 ms for MUI + React and 1096 ms for Vuetify + Vue. It runs 58 ms of script where they run 212 and 225 ms, and holds 1.7 MB of JavaScript heap where they hold 4.8 and 6.6 MB. Interactions paint in 24–40 ms, against 40–72 ms for MUI and 40–64 ms for Vuetify.
-2. **With the full files, it is heavier and slower than Bootstrap and Materialize.** The same screen costs 347 KB over the wire with the kit, 201 KB with Bootstrap, 181 KB with Materialize, and 221 KB with MUI. On Slow 4G main content appears at 2.19 s, against 1.74 s for Bootstrap and 1.56 s for Materialize.
-3. **The minified files close most of that gap, in time but not in weight.** `design_language.min.js` is 110 KB against 304 KB and `design_language.min.css` is 167 KB against 308 KB. Gzipped, the two together are 59 KB against 153 KB. A page linking them is level with Bootstrap on Fast 4G (604 ms against 628 ms) and ahead of it on Slow 4G (1.65 s against 1.74 s). Materialize stays ahead on both (576 ms and 1.56 s). Each of the sixteen showcase pages is 94 KB lighter with the minified files and shows its main content 60 to 128 ms sooner on Fast 4G; script time and blocking time do not move, since the browser runs the same code either way. The page is still 253 KB, heavier than Bootstrap, Materialize and MUI, because 192 KB of that is fonts. So the README's "loads lighter than using an existing UI framework" holds by weight only against Vuetify, and by speed against everything measured except Materialize. The minified files were checked against the full ones in a browser, on every showcase page: see `tests/minify/verify.mjs`.
-4. **Fonts are over half the page weight, and they arrive last.** The comparison screen sends 192 KB of fonts out of 347 KB. The icon font alone is 125 KB, more than the stylesheet or the script. Fonts are only discovered once the stylesheet has been parsed, so on Slow 4G the page first paints at 2.2 s and the fonts land at 4.1 s (5.3 s when the connection stalls, 14 s on 3G). Until then text is in a fallback face and every icon is blank.
+1. **The kit loads faster than the JavaScript component frameworks on every measure.** For the same screen on Fast 4G with a 4× slower CPU, main content appears at 708 ms with the full files, against 920 ms for MUI + React and 1152 ms for Vuetify + Vue. It runs 68 ms of script where they run 240 and 249 ms, and holds 1.7 MB of JavaScript heap where they hold 4.7 and 6.5 MB. Interactions paint in 32–48 ms, against 48–96 ms for MUI and 48–72 ms for Vuetify.
+2. **With the full files, it is heavier and slower than Bootstrap and Materialize.** The same screen costs 237 KB over the wire with the kit, 201 KB with Bootstrap, 181 KB with Materialize, and 221 KB with MUI. On Slow 4G main content appears at 2.28 s, against 1.74 s for Bootstrap and 1.56 s for Materialize.
+3. **With the minified files it is the lightest of the five, and level with Bootstrap.** `design_language.min.js` is 110 KB against 305 KB and `design_language.min.css` is 168 KB against 311 KB. Gzipped, the two together are 60 KB against 155 KB. The same screen is then 142 KB over the wire, against 181 KB for Materialize, 201 KB for Bootstrap and 221 KB for MUI. It shows its main content level with Bootstrap on Fast 4G (628 ms against 636 ms) and on Slow 4G (1.73 s against 1.74 s). Materialize stays ahead on both (588 ms and 1.56 s). Each of the sixteen showcase pages is 94 KB lighter with the minified files and shows its main content 60 to 128 ms sooner on Fast 4G; script time and blocking time do not move, since the browser runs the same code either way. So the README's "loads lighter than using an existing UI framework" holds by weight against everything measured, as long as the minified files are the ones linked, and by speed against everything except Materialize. The minified files were checked against the full ones in a browser, on every showcase page: see `tests/minify/verify.mjs`.
+4. **The icon font was a third of the page weight and the last thing to arrive. It is gone.** The comparison screen sent 192 KB of fonts out of 347 KB, and 125 KB of that was the icon font, more than the stylesheet or the script. A font is only found once the stylesheet has been parsed, so on Slow 4G every icon was blank until 3.3 s with the minified files. Icons are now symbols in a 13.5 KB SVG sprite, and the same screen sends 110 KB less. The old page and the new one were loaded in turn, twice each (`node tests/perf/bench.mjs compare --candidates wavefront,wavefront-min`, on the commit before the change and on the one that made it). On Slow 4G with the minified files the sprite is in at 1.4 s, ahead of the first paint; the last font lands at 2.77 s where it landed at 3.35 s, and the page has finished loading 0.64 s sooner. On Fast 4G the last font lands 80 ms sooner. Style and layout take about 20 ms less at 4× slowdown (190–204 ms against 214–230 ms). What it costs is the first paint on Slow 4G, which comes about 90 ms later (1.76 s against 1.66 s): the sprite is fetched alongside the stylesheet and shares the connection with it, where the icon font waited for the stylesheet to finish. On Fast 4G and on a desktop the first paint moves by 10 ms or less. The longest task at 4× slowdown is also about 5 ms longer (56–65 ms against 51–56 ms), which puts it past 50 ms on every run and is why the tables now show a few milliseconds of blocking time for the kit where they showed none. The two text fonts are what arrives last now: 67 KB, still found only once the stylesheet has been parsed. The slow-network figures for the showcase pages (fonts landing at 4.1 s on Slow 4G, 5.3 s when the connection stalls, 14 s on 3G) are from before the change.
 5. **Content moves on the forms page when the fonts arrive.** Layout shift there is 0.14 on every throttled profile, over the 0.1 that counts as good. Every other page is under 0.04.
 6. **A stored theme choice is applied after first paint on a first visit.** The script is deferred, and it is the script that reads the stored theme, so a cold load paints in the system theme and switches up to 200 ms later. A repeat visit, with the script cached, applies it in time.
 7. **Start-up script time is almost all the page's first layout.** `design_language.js` takes 240–470 ms from its first line to the end of `UI.init()` at 4× slowdown. Of that, 160–330 ms is the first style and layout pass, forced when the script first reads geometry, and 30–85 ms is the behaviors' own work. The scrollbar behavior is a flat 22–25 ms of that on every page, whatever is on it. No other behavior is over 13 ms.
-8. **The stylesheet costs more to apply than Bootstrap's.** For the same 170-element screen, style and layout take 204 ms with the kit and 117 ms with Bootstrap (Fast 4G, 4× CPU). The minified stylesheet takes 195 ms: it is the rules that cost, not the bytes.
+8. **The stylesheet costs more to apply than Bootstrap's.** For the same screen, style and layout take 193 ms with the kit and 132 ms with Bootstrap (Fast 4G, 4× CPU). The minified stylesheet takes 190 ms: it is the rules that cost, not the bytes.
 9. **Busy pages block the main thread on a slow phone.** Blocking time on Fast 4G is 190–284 ms on forms, interactions and patterns, and 38–116 ms on the other thirteen pages.
 10. **The drawn scrollbars are cheap while scrolling and add work after interactions.** Scrolling costs 1.0 ms of script a frame with them and 0.4 ms without, with no slow frames either way. Toggling the theme or opening the drawer runs 43–90 ms of script with them and 2–8 ms without. That work lands after the frame is painted, so the response is no slower.
 11. **A page uses a small part of what it downloads.** On load, a showcase page matches 7–25% of the stylesheet's rules and executes 28–51% of the script. There is currently no way to load less than all of it.
@@ -50,7 +52,7 @@ First pass, Chromium only. The harness, the comparison pages and how to re-run a
 
 <!-- perf:start (generated by tests/perf/report.mjs; edits here are overwritten) -->
 
-Measured 2026-11-30 with Chrome 158.0.8127.37 on AMD Ryzen AI 9 HX 370 w/ Radeon 890M (24 threads), gzip compression, median of 5 runs. Times are milliseconds, sizes are KB (1024 bytes) as sent over the wire. How to reproduce, and what each column means: `tests/perf/README.md`.
+Measured 2026-12-01 with Chrome 158.0.8127.37 on AMD Ryzen AI 9 HX 370 w/ Radeon 890M (24 threads), gzip compression, median of 5 runs. Times are milliseconds, sizes are KB (1024 bytes) as sent over the wire. How to reproduce, and what each column means: `tests/perf/README.md`.
 
 ### What the kit ships
 
@@ -58,60 +60,60 @@ A page links either the two full files or the two `.min` files, never both.
 
 | File | Raw | gzip | brotli |
 | --- | ---: | ---: | ---: |
-| `design_language.css` | 308.1 | 73.4 | 58.5 |
-| `design_language.min.css` | 166.9 | 27.0 | 22.3 |
-| `design_language.js` | 304.3 | 79.3 | 65.2 |
-| `design_language.min.js` | 109.8 | 31.7 | 27.3 |
+| `design_language.css` | 311.2 | 74.8 | 59.5 |
+| `design_language.min.css` | 168.2 | 27.7 | 22.7 |
+| `design_language.js` | 305.5 | 79.9 | 65.7 |
+| `design_language.min.js` | 109.8 | 31.9 | 27.5 |
 | `assets/fonts/Roboto.woff2` | 42.1 | – | – |
 | `assets/fonts/Sora.woff2` | 24.7 | – | – |
 | `assets/fonts/RobotoMono.woff2` | 32.0 | – | – |
-| `assets/fonts/MaterialIcons.woff2` | 125.3 | – | – |
+| `assets/icons.svg` | 43.2 | 13.5 | 11.6 |
 
 ### Against other frameworks: what is sent
 
-The same screen (top bar, drawer, buttons, cards, a form, tabs, a table, a dialog, a toast) built with each, set up as its own documentation says to. Cold cache.
+The same screen (top bar, drawer, buttons, cards, a form, tabs, a table, a dialog, a toast) built with each, set up as its own documentation says to. Cold cache. "Other" is what is neither the page, a stylesheet, a script nor a font: for the kit, its icon sprite.
 
-| Candidate | Requests | Total | CSS | JS | Fonts | Uncompressed |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 6 | 347.1 | 73.4 | 79.3 | 192.2 | 813.5 |
-| Wavefront, minified | 6 | 253.1 | 27.0 | 31.7 | 192.2 | 477.7 |
-| Bootstrap 5.3.9 | 5 | 200.8 | 43.6 | 23.4 | 130.9 | 532.0 |
-| Materialize 2.4.0 | 4 | 180.9 | 19.9 | 33.1 | 125.3 | 391.6 |
-| MUI 9.6.0 + React 19.3.1 | 5 | 220.6 | 21.1 | 156.2 | 43.1 | 600.3 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 7 | 710.6 | 121.2 | 130.6 | 458.5 | 1560.2 |
+| Candidate | Requests | Total | CSS | JS | Fonts | Other | Uncompressed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wavefront | 6 | 237.3 | 74.8 | 79.9 | 66.8 | 13.5 | 736.3 |
+| Wavefront, minified | 6 | 142.1 | 27.7 | 31.9 | 66.8 | 13.5 | 397.4 |
+| Bootstrap 5.3.9 | 5 | 200.8 | 43.6 | 23.4 | 130.9 | 0.0 | 532.0 |
+| Materialize 2.4.0 | 4 | 181.0 | 19.9 | 33.1 | 125.3 | 0.0 | 391.7 |
+| MUI 9.6.0 + React 19.3.1 | 5 | 220.6 | 21.1 | 156.2 | 43.1 | 0.0 | 600.3 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 7 | 710.6 | 121.2 | 130.6 | 458.5 | 0.0 | 1560.2 |
 
 ### Against other frameworks: Desktop, unthrottled
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 76 | 76 | 82 | 0 | 0 | 13 | 42 | 0.000 | 1.6 | 64 |
-| Wavefront, minified | 60 | 60 | 77 | 0 | 0 | 13 | 42 | 0.000 | 1.6 | 64 |
-| Bootstrap 5.3.9 | 64 | 64 | 57 | 0 | 0 | 4 | 26 | 0.000 | 1.5 | 68 |
-| Materialize 2.4.0 | 64 | 64 | 52 | 0 | 0 | 5 | 28 | 0.042 | 1.5 | 56 |
-| MUI 9.6.0 + React 19.3.1 | 100 | 100 | 98 | 0 | 0 | 44 | 29 | 0.000 | 4.7 | 104 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 128 | 128 | 138 | 0 | 80 | 48 | 40 | 0.000 | 6.5 | 128 |
+| Wavefront | 60 | 60 | 85 | 0 | 0 | 14 | 38 | 0.000 | 1.6 | 72 |
+| Wavefront, minified | 64 | 64 | 77 | 0 | 0 | 13 | 37 | 0.000 | 1.6 | 68 |
+| Bootstrap 5.3.9 | 68 | 68 | 61 | 0 | 0 | 5 | 27 | 0.000 | 1.5 | 68 |
+| Materialize 2.4.0 | 64 | 64 | 57 | 0 | 0 | 5 | 29 | 0.043 | 1.5 | 64 |
+| MUI 9.6.0 + React 19.3.1 | 104 | 104 | 104 | 0 | 0 | 46 | 30 | 0.000 | 4.7 | 108 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 136 | 136 | 147 | 0 | 83 | 52 | 44 | 0.000 | 6.5 | 140 |
 
 ### Against other frameworks: Mobile, Fast 4G, 4x CPU
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 716 | 716 | 1102 | 0 | 0 | 58 | 204 | 0.000 | 1.7 | 272 |
-| Wavefront, minified | 604 | 604 | 990 | 0 | 0 | 56 | 195 | 0.000 | 1.6 | 264 |
-| Bootstrap 5.3.9 | 628 | 628 | 950 | 0 | 0 | 19 | 117 | 0.000 | 1.5 | 236 |
-| Materialize 2.4.0 | 576 | 576 | 900 | 0 | 0 | 19 | 123 | 0.000 | 1.5 | 220 |
-| MUI 9.6.0 + React 19.3.1 | 896 | 896 | 1144 | 0 | 240 | 212 | 138 | 0.188 | 4.8 | 396 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 1096 | 1096 | 1744 | 0 | 360 | 225 | 195 | 0.000 | 6.6 | 572 |
+| Wavefront | 708 | 708 | 1025 | 11 | 58 | 68 | 193 | 0.000 | 1.7 | 280 |
+| Wavefront, minified | 628 | 628 | 927 | 8 | 57 | 61 | 190 | 0.000 | 1.7 | 268 |
+| Bootstrap 5.3.9 | 636 | 636 | 974 | 0 | 0 | 22 | 132 | 0.000 | 1.5 | 252 |
+| Materialize 2.4.0 | 588 | 588 | 904 | 0 | 0 | 21 | 133 | 0.000 | 1.5 | 216 |
+| MUI 9.6.0 + React 19.3.1 | 920 | 920 | 1175 | 0 | 277 | 240 | 156 | 0.188 | 4.7 | 424 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 1152 | 1152 | 1786 | 0 | 396 | 249 | 215 | 0.000 | 6.5 | 608 |
 
 ### Against other frameworks: Mobile, Slow 4G, 4x CPU
 
 | Candidate | FCP | LCP | Fonts in | TBT | Longest task | Script | Style+layout | CLS | Heap MB | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wavefront | 2192 | 2192 | 3873 | 0 | 0 | 58 | 201 | 0.000 | 1.7 | 272 |
-| Wavefront, minified | 1652 | 1652 | 3333 | 0 | 0 | 55 | 199 | 0.000 | 1.7 | 272 |
-| Bootstrap 5.3.9 | 1744 | 1744 | 3097 | 0 | 0 | 19 | 117 | 0.000 | 1.5 | 240 |
-| Materialize 2.4.0 | 1560 | 1560 | 2860 | 0 | 0 | 20 | 125 | 0.177 | 1.5 | 212 |
-| MUI 9.6.0 + React 19.3.1 | 2520 | 2520 | 3360 | 0 | 243 | 210 | 141 | 0.188 | 4.7 | 380 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 3040 | 3040 | 6250 | 0 | 358 | 223 | 204 | 0.000 | 6.5 | 556 |
+| Wavefront | 2280 | 2280 | 3294 | 10 | 57 | 67 | 195 | 0.000 | 1.7 | 288 |
+| Wavefront, minified | 1732 | 1732 | 2758 | 6 | 56 | 65 | 193 | 0.000 | 1.7 | 284 |
+| Bootstrap 5.3.9 | 1744 | 1744 | 3103 | 0 | 0 | 21 | 131 | 0.000 | 1.5 | 256 |
+| Materialize 2.4.0 | 1560 | 1560 | 2857 | 0 | 0 | 21 | 134 | 0.177 | 1.5 | 220 |
+| MUI 9.6.0 + React 19.3.1 | 2552 | 2552 | 3381 | 0 | 271 | 236 | 161 | 0.188 | 4.6 | 428 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 3084 | 3084 | 6274 | 0 | 400 | 252 | 222 | 0.000 | 6.5 | 612 |
 
 ### Against other frameworks: interactions (Desktop viewport, 4x CPU)
 
@@ -119,12 +121,12 @@ Click to the next painted frame.
 
 | Candidate | Open dialog | Close dialog (Escape) | Open drawer |
 | --- | ---: | ---: | ---: |
-| Wavefront | 40 | 24 | 32 |
-| Wavefront, minified | 40 | 24 | 24 |
-| Bootstrap 5.3.9 | 24 | 32 | 24 |
-| Materialize 2.4.0 | 32 | 32 | 32 |
-| MUI 9.6.0 + React 19.3.1 | 72 | 40 | 72 |
-| Vuetify 4.3.5 + Vue 3.5.46 | 64 | 56 | 40 |
+| Wavefront | 40 | 32 | 32 |
+| Wavefront, minified | 48 | 32 | 32 |
+| Bootstrap 5.3.9 | 32 | 16 | 24 |
+| Materialize 2.4.0 | 32 | 16 | 24 |
+| MUI 9.6.0 + React 19.3.1 | 96 | 48 | 80 |
+| Vuetify 4.3.5 + Vue 3.5.46 | 72 | 64 | 48 |
 
 ### Showcase pages: Desktop, unthrottled
 

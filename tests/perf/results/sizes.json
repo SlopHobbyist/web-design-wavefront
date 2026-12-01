@@ -1,7 +1,7 @@
 {
  "mode": "sizes",
  "env": {
-  "date": "2026-12-01T00:08:23.684Z",
+  "date": "2026-12-01T01:41:23.095Z",
   "browser": null,
   "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
   "cores": 24,
@@ -12,27 +12,27 @@
  "files": [
   {
    "file": "design_language.css",
-   "raw": 315531,
-   "gzip": 75170,
-   "br": 59890
+   "raw": 318713,
+   "gzip": 76627,
+   "br": 60925
   },
   {
    "file": "design_language.min.css",
-   "raw": 170925,
-   "gzip": 27697,
-   "br": 22814
+   "raw": 172199,
+   "gzip": 28330,
+   "br": 23225
   },
   {
    "file": "design_language.js",
-   "raw": 311647,
-   "gzip": 81240,
-   "br": 66802
+   "raw": 312882,
+   "gzip": 81846,
+   "br": 67271
   },
   {
    "file": "design_language.min.js",
-   "raw": 112474,
-   "gzip": 32447,
-   "br": 27956
+   "raw": 112398,
+   "gzip": 32635,
+   "br": 28127
   },
   {
    "file": "assets/fonts/Roboto.woff2",
@@ -53,10 +53,10 @@
    "br": 32796
   },
   {
-   "file": "assets/fonts/MaterialIcons.woff2",
-   "raw": 128352,
-   "gzip": 128352,
-   "br": 128352
+   "file": "assets/icons.svg",
+   "raw": 44251,
+   "gzip": 13791,
+   "br": 11866
   }
  ]
 }

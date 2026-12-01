@@ -6,8 +6,8 @@
 <title>Patterns — Design Language</title>
 <meta name="description" content="Whole-screen compositions: settings, dashboards, filters and results, boards, chat, comments, schedules, authentication, error states and consent.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Patterns</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -143,7 +143,7 @@
                   <div class="settings-row-control">
                     <span class="inline-edit" data-inline-edit>
                       <button class="inline-edit-value" type="button" aria-label="Edit your display name">
-                        <span data-inline-edit-text>Ada Lovelace</span><span class="icon icon-sm">edit</span>
+                        <span data-inline-edit-text>Ada Lovelace</span><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#edit"/></svg>
                       </button>
                       <span class="inline-edit-form">
                         <input class="input inline-edit-input" type="text" value="Ada Lovelace" aria-label="Display name">
@@ -160,13 +160,13 @@
                     <div class="combobox" id="set-branch" data-combobox data-filter="none" style="width: 200px;">
                       <input class="input" id="set-branch-input" type="text" readonly value="main" aria-label="Default branch">
                       <button class="button button-icon button-icon-sm combobox-toggle" type="button" aria-label="Choose a branch">
-                        <span class="icon">arrow_drop_down</span>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                       </button>
                       <div class="combobox-popup">
                         <ul class="listbox" id="set-branch-list">
-                          <li class="listbox-option" aria-selected="true" data-value="main"><span class="listbox-option-title">main</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                          <li class="listbox-option" data-value="develop"><span class="listbox-option-title">develop</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                          <li class="listbox-option" data-value="release"><span class="listbox-option-title">release</span><span class="icon icon-sm listbox-option-check">check</span></li>
+                          <li class="listbox-option" aria-selected="true" data-value="main"><span class="listbox-option-title">main</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                          <li class="listbox-option" data-value="develop"><span class="listbox-option-title">develop</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                          <li class="listbox-option" data-value="release"><span class="listbox-option-title">release</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
                         </ul>
                       </div>
                     </div>
@@ -179,9 +179,9 @@
                   </div>
                   <div class="settings-row-control">
                     <div class="number-input number-input-sm" data-number>
-                      <button class="number-step number-step-down" type="button" aria-label="Fewer seats"><span class="icon icon-sm">arrow_drop_down</span></button>
+                      <button class="number-step number-step-down" type="button" aria-label="Fewer seats"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg></button>
                       <input class="number-input-field" type="number" value="9" min="1" max="50" aria-label="Seats">
-                      <button class="number-step number-step-up" type="button" aria-label="More seats"><span class="icon icon-sm">arrow_drop_up</span></button>
+                      <button class="number-step number-step-up" type="button" aria-label="More seats"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_up"/></svg></button>
                     </div>
                   </div>
                 </div>
@@ -193,7 +193,7 @@
               <div class="settings-list">
                 <div class="settings-row settings-row-danger">
                   <div class="settings-row-text">
-                    <p class="settings-row-title"><span class="icon icon-sm">warning</span> Delete this workspace</p>
+                    <p class="settings-row-title"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#warning"/></svg> Delete this workspace</p>
                     <p class="settings-row-description">
                       Everything in it goes with it, for everyone. This cannot be undone.
                     </p>
@@ -230,18 +230,18 @@
                 <div class="combobox" id="dash-range" data-combobox data-filter="none" style="width: 170px;">
                   <input class="input" id="dash-range-input" type="text" readonly value="Last 7 days" aria-label="Time range">
                   <button class="button button-icon button-icon-sm combobox-toggle" type="button" aria-label="Choose a range">
-                    <span class="icon">arrow_drop_down</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                   </button>
                   <div class="combobox-popup">
                     <ul class="listbox" id="dash-range-list">
-                      <li class="listbox-option" data-value="24h"><span class="listbox-option-title">Last 24 hours</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                      <li class="listbox-option" aria-selected="true" data-value="7d"><span class="listbox-option-title">Last 7 days</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                      <li class="listbox-option" data-value="30d"><span class="listbox-option-title">Last 30 days</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                      <li class="listbox-option" data-value="90d"><span class="listbox-option-title">Last quarter</span><span class="icon icon-sm listbox-option-check">check</span></li>
+                      <li class="listbox-option" data-value="24h"><span class="listbox-option-title">Last 24 hours</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                      <li class="listbox-option" aria-selected="true" data-value="7d"><span class="listbox-option-title">Last 7 days</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                      <li class="listbox-option" data-value="30d"><span class="listbox-option-title">Last 30 days</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                      <li class="listbox-option" data-value="90d"><span class="listbox-option-title">Last quarter</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
                     </ul>
                   </div>
                 </div>
-                <button class="button button-icon" type="button" aria-label="Refresh"><span class="icon">refresh</span></button>
+                <button class="button button-icon" type="button" aria-label="Refresh"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#refresh"/></svg></button>
               </div>
             </div>
 
@@ -252,7 +252,7 @@
                 <div class="widget-body">
                   <div class="stat">
                     <span class="stat-value">4.2M</span>
-                    <span class="stat-delta stat-delta-up"><span class="icon icon-sm">arrow_upward</span> 8.1%</span>
+                    <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_upward"/></svg> 8.1%</span>
                   </div>
                 </div>
               </div>
@@ -262,7 +262,7 @@
                 <div class="widget-body">
                   <div class="stat">
                     <span class="stat-value">0.31%</span>
-                    <span class="stat-delta stat-delta-down"><span class="icon icon-sm">arrow_downward</span> 0.04pp</span>
+                    <span class="stat-delta stat-delta-down"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_downward"/></svg> 0.04pp</span>
                   </div>
                 </div>
               </div>
@@ -272,7 +272,7 @@
                 <div class="widget-body">
                   <div class="stat">
                     <span class="stat-value">214<span class="text-body-2 text-muted">ms</span></span>
-                    <span class="stat-delta stat-delta-up"><span class="icon icon-sm">arrow_upward</span> 18ms</span>
+                    <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_upward"/></svg> 18ms</span>
                   </div>
                 </div>
               </div>
@@ -338,7 +338,7 @@
               <div class="widget widget-span-6">
                 <div class="widget-header">
                   <h4 class="widget-title">Recent incidents</h4>
-                  <a class="link-arrow text-caption" href="#dashboard">All <span class="icon icon-sm">arrow_forward</span></a>
+                  <a class="link-arrow text-caption" href="#dashboard">All <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></a>
                 </div>
                 <div class="widget-body widget-body-flush">
                   <ul class="list list-divided">
@@ -438,7 +438,7 @@
                   <div class="combobox" id="flt-assignee" data-combobox>
                     <input class="input" id="flt-assignee-input" type="text" placeholder="Anyone">
                     <button class="button button-icon button-icon-sm combobox-toggle" type="button" aria-label="Choose an assignee">
-                      <span class="icon">arrow_drop_down</span>
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                     </button>
                     <div class="combobox-popup">
                       <ul class="listbox" id="flt-assignee-list">
@@ -458,7 +458,7 @@
                     <div class="input-group">
                       <input class="input" type="text" placeholder="Any date" autocomplete="off" aria-label="Opened after">
                       <button class="button button-icon button-icon-sm" type="button" data-popover="flt-date-pop" aria-label="Choose a date">
-                        <span class="icon">calendar_today</span>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calendar_today"/></svg>
                       </button>
                     </div>
                     <div class="popover popover-flush" id="flt-date-pop" data-placement="bottom" aria-label="Choose a date">
@@ -475,22 +475,22 @@
                   <div class="combobox" id="flt-sort" data-combobox data-filter="none" style="width: 190px;">
                     <input class="input" id="flt-sort-input" type="text" readonly value="Newest first" aria-label="Sort results">
                     <button class="button button-icon button-icon-sm combobox-toggle" type="button" aria-label="Choose a sort order">
-                      <span class="icon">arrow_drop_down</span>
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                     </button>
                     <div class="combobox-popup">
                       <ul class="listbox" id="flt-sort-list">
-                        <li class="listbox-option" aria-selected="true" data-value="new"><span class="listbox-option-title">Newest first</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                        <li class="listbox-option" data-value="old"><span class="listbox-option-title">Oldest first</span><span class="icon icon-sm listbox-option-check">check</span></li>
-                        <li class="listbox-option" data-value="pri"><span class="listbox-option-title">Priority</span><span class="icon icon-sm listbox-option-check">check</span></li>
+                        <li class="listbox-option" aria-selected="true" data-value="new"><span class="listbox-option-title">Newest first</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                        <li class="listbox-option" data-value="old"><span class="listbox-option-title">Oldest first</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
+                        <li class="listbox-option" data-value="pri"><span class="listbox-option-title">Priority</span><svg class="icon icon-sm listbox-option-check" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></li>
                       </ul>
                     </div>
                   </div>
                 </div>
 
                 <div class="filter-summary">
-                  <span class="chip chip-primary">Open <button class="chip-remove" type="button" aria-label="Remove the Open filter"><span class="icon icon-sm">close</span></button></span>
-                  <span class="chip chip-primary">In review <button class="chip-remove" type="button" aria-label="Remove the In review filter"><span class="icon icon-sm">close</span></button></span>
-                  <span class="chip chip-primary">Critical <button class="chip-remove" type="button" aria-label="Remove the Critical filter"><span class="icon icon-sm">close</span></button></span>
+                  <span class="chip chip-primary">Open <button class="chip-remove" type="button" aria-label="Remove the Open filter"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
+                  <span class="chip chip-primary">In review <button class="chip-remove" type="button" aria-label="Remove the In review filter"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
+                  <span class="chip chip-primary">Critical <button class="chip-remove" type="button" aria-label="Remove the Critical filter"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
                 </div>
 
                 <ul class="list list-divided list-bordered">
@@ -531,13 +531,13 @@
 
                 <nav class="mt-5" aria-label="Results pages">
                   <ul class="pagination">
-                    <li><button class="pagination-item" type="button" aria-label="Previous page" disabled><span class="icon icon-sm">chevron_left</span></button></li>
+                    <li><button class="pagination-item" type="button" aria-label="Previous page" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_left"/></svg></button></li>
                     <li><button class="pagination-item" type="button" aria-current="page">1</button></li>
                     <li><button class="pagination-item" type="button">2</button></li>
                     <li><button class="pagination-item" type="button">3</button></li>
                     <li><span class="pagination-ellipsis">…</span></li>
                     <li><button class="pagination-item" type="button">9</button></li>
-                    <li><button class="pagination-item" type="button" aria-label="Next page"><span class="icon icon-sm">chevron_right</span></button></li>
+                    <li><button class="pagination-item" type="button" aria-label="Next page"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_right"/></svg></button></li>
                   </ul>
                 </nav>
               </div>
@@ -567,7 +567,7 @@
                   <p class="text-subtitle-2">#platform-oncall</p>
                   <p class="text-caption text-muted">4 people · Grace is typing…</p>
                 </div>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Channel details"><span class="icon">info</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Channel details"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#info"/></svg></button>
               </div>
 
               <div class="chat-log" id="chat-log" role="log" aria-label="Messages" aria-live="polite">
@@ -594,7 +594,7 @@
                   <span class="avatar avatar-sm">AL</span>
                   <div>
                     <div class="message-bubble">On it. Rotating the old WAL segments now.</div>
-                    <p class="message-meta">09:16 <span class="icon icon-sm">done_all</span></p>
+                    <p class="message-meta">09:16 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#done_all"/></svg></p>
                   </div>
                 </div>
 
@@ -602,7 +602,7 @@
                   <span class="avatar avatar-sm">AL</span>
                   <div>
                     <div class="message-bubble">Down to 62%. I'll raise the retention threshold so it does not come back tonight.</div>
-                    <p class="message-meta">09:21 <span class="icon icon-sm">done_all</span></p>
+                    <p class="message-meta">09:21 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#done_all"/></svg></p>
                   </div>
                 </div>
 
@@ -627,9 +627,9 @@
               </div>
 
               <form class="chat-composer" id="chat-form">
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Attach a file"><span class="icon">attach_file</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Attach a file"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#attach_file"/></svg></button>
                 <textarea class="textarea textarea-auto" id="chat-input" rows="1" placeholder="Message #platform-oncall" aria-label="Message" style="min-height: var(--size-control);"></textarea>
-                <button class="button button-icon button-icon-sm" type="submit" aria-label="Send"><span class="icon">send</span></button>
+                <button class="button button-icon button-icon-sm" type="submit" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#send"/></svg></button>
               </form>
             </div>
           </div>
@@ -664,8 +664,8 @@
                     through. Worth a test with a non-UTC input before this goes out.
                   </p>
                   <div class="comment-actions">
-                    <button class="button button-text button-sm" type="button"><span class="icon icon-sm">thumb_up</span> 4</button>
-                    <button class="button button-text button-sm" type="button" aria-label="Dislike"><span class="icon icon-sm">thumb_down</span></button>
+                    <button class="button button-text button-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_up"/></svg> 4</button>
+                    <button class="button button-text button-sm" type="button" aria-label="Dislike"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_down"/></svg></button>
                     <button class="button button-text button-sm" type="button">Reply</button>
                   </div>
 
@@ -682,8 +682,8 @@
                           is the one that always breaks.
                         </p>
                         <div class="comment-actions">
-                          <button class="button button-text button-sm" type="button"><span class="icon icon-sm">thumb_up</span> 2</button>
-                          <button class="button button-text button-sm" type="button" aria-label="Dislike"><span class="icon icon-sm">thumb_down</span></button>
+                          <button class="button button-text button-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_up"/></svg> 2</button>
+                          <button class="button button-text button-sm" type="button" aria-label="Dislike"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_down"/></svg></button>
                           <button class="button button-text button-sm" type="button">Reply</button>
                         </div>
                       </div>
@@ -701,8 +701,8 @@
                           ones people forget. Thank you.
                         </p>
                         <div class="comment-actions">
-                          <button class="button button-text button-sm" type="button"><span class="icon icon-sm">thumb_up</span> 1</button>
-                          <button class="button button-text button-sm" type="button" aria-label="Dislike"><span class="icon icon-sm">thumb_down</span></button>
+                          <button class="button button-text button-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_up"/></svg> 1</button>
+                          <button class="button button-text button-sm" type="button" aria-label="Dislike"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_down"/></svg></button>
                           <button class="button button-text button-sm" type="button">Reply</button>
                         </div>
                       </div>
@@ -720,8 +720,8 @@
                   </div>
                   <p class="comment-text">Shipping this behind the flag so we can watch it for a day first.</p>
                   <div class="comment-actions">
-                    <button class="button button-text button-sm" type="button" aria-label="Like"><span class="icon icon-sm">thumb_up</span></button>
-                    <button class="button button-text button-sm" type="button" aria-label="Dislike"><span class="icon icon-sm">thumb_down</span></button>
+                    <button class="button button-text button-sm" type="button" aria-label="Like"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_up"/></svg></button>
+                    <button class="button button-text button-sm" type="button" aria-label="Dislike"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#thumb_down"/></svg></button>
                     <button class="button button-text button-sm" type="button">Reply</button>
                   </div>
                   <div class="comment-replies">
@@ -1021,7 +1021,7 @@
               <div class="demo-stage demo-stage-sunken">
                 <div class="auth">
                   <div class="auth-card">
-                    <p class="auth-brand"><span class="icon">widgets</span> Acme</p>
+                    <p class="auth-brand"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg> Acme</p>
                     <h3 class="auth-title">Sign in</h3>
                     <p class="auth-lede">to continue to the workspace</p>
 
@@ -1043,8 +1043,8 @@
 
                     <p class="auth-divider">or</p>
                     <div class="auth-providers">
-                      <button class="button button-outlined button-block" type="button"><span class="icon">account_circle</span> Continue with Google</button>
-                      <button class="button button-outlined button-block" type="button"><span class="icon">code</span> Continue with GitHub</button>
+                      <button class="button button-outlined button-block" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#account_circle"/></svg> Continue with Google</button>
+                      <button class="button button-outlined button-block" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg> Continue with GitHub</button>
                     </div>
 
                     <p class="auth-footer">New here? <a class="link" href="#auth">Create an account</a></p>
@@ -1058,7 +1058,7 @@
               <div class="demo-stage demo-stage-sunken">
                 <div class="auth">
                   <div class="auth-card">
-                    <p class="auth-brand"><span class="icon">lock</span> Acme</p>
+                    <p class="auth-brand"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg> Acme</p>
                     <h3 class="auth-title">Check your phone</h3>
                     <p class="auth-lede">We sent a six-digit code to the number ending 4417.</p>
 
@@ -1159,7 +1159,7 @@
                     date.
                   </p>
                   <div class="error-actions">
-                    <a class="button button-filled" href="index.html"><span class="icon">home</span> Go home</a>
+                    <a class="button button-filled" href="index.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> Go home</a>
                     <button class="button button-text" type="button">Search instead</button>
                   </div>
                 </div>
@@ -1170,13 +1170,13 @@
               <p class="demo-label">Server error</p>
               <div class="demo-stage demo-stage-sunken">
                 <div class="error-page" style="padding-block: var(--space-6);">
-                  <span class="error-mark error-mark-danger"><span class="icon">error_outline</span></span>
+                  <span class="error-mark error-mark-danger"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#error_outline"/></svg></span>
                   <h3 class="error-title">Something went wrong at our end</h3>
                   <p class="error-body">
                     This was not caused by anything you did. The team has been paged automatically.
                   </p>
                   <div class="error-actions">
-                    <button class="button button-filled" type="button"><span class="icon">refresh</span> Try again</button>
+                    <button class="button button-filled" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#refresh"/></svg> Try again</button>
                     <a class="button button-text" href="#errors">Status page</a>
                   </div>
                   <p class="error-detail">Reference 7f3c91a2-4e01</p>
@@ -1188,7 +1188,7 @@
               <p class="demo-label">Offline</p>
               <div class="demo-stage demo-stage-sunken">
                 <div class="error-page" style="padding-block: var(--space-6);">
-                  <span class="error-mark error-mark-warning"><span class="icon">wifi_off</span></span>
+                  <span class="error-mark error-mark-warning"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wifi_off"/></svg></span>
                   <h3 class="error-title">You are offline</h3>
                   <p class="error-body">
                     Your last changes are saved on this device and will sync as soon as the connection
@@ -1205,7 +1205,7 @@
               <p class="demo-label">Maintenance</p>
               <div class="demo-stage demo-stage-sunken">
                 <div class="error-page" style="padding-block: var(--space-6);">
-                  <span class="error-mark"><span class="icon">construction</span></span>
+                  <span class="error-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#construction"/></svg></span>
                   <h3 class="error-title">Back at 14:00 UTC</h3>
                   <p class="error-body">
                     We are migrating the database. Everything is read-only until then.
@@ -1260,7 +1260,7 @@
               it appears once and stays gone.
             </p>
             <button class="button button-outlined" type="button" data-consent-reset="design-language-consent">
-              <span class="icon">replay</span> Show the banner again
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#replay"/></svg> Show the banner again
             </button>
           </div>
         </section>

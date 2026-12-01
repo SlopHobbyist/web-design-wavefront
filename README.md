@@ -52,11 +52,23 @@ git config core.hooksPath tools/hooks
 
 Using the kit needs none of this. The tooling is only for building it.
 
+## Icons
+
+Icons are symbols in one SVG sprite, `assets/icons.svg`, which holds the icons the kit uses and no others. A page draws one by name:
+
+```html
+<svg class="icon" aria-hidden="true"><use href="vendored/web-design-wavefront/assets/icons.svg#check"/></svg>
+```
+
+A browser only follows that link to the page's own origin, and Chrome does not follow it at all from a page opened straight off the disk. So serve the folder to look at the showcase pages (`python -m http.server`, or anything like it); opened as files they work, with no icons.
+
+The icons are placeholder art. `ICONS.txt` has the rest: sizing and labeling, building icons from a script, and how to add or remove one. `node tools/icons.mjs` checks the sprite against what the pages ask for.
+
 ## License
 
 - This repository and most contained code is licensed under GNU GPLv3. See `./LICENSE.txt` for more info.
-- Font licenses:
+- Font and icon licenses:
   - **Sora** (`Sora.woff2`): Copyright 2019 The Sora Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Sora-OFL.txt`.
   - **Roboto** (`Roboto.woff2`): Copyright 2011 The Roboto Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Roboto-OFL.txt`.
   - **Roboto Mono** (`RobotoMono.woff2`): Copyright 2015 The Roboto Mono Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/RobotoMono-OFL.txt`.
-  - **Material Icons** (`MaterialIcons.woff2`): Copyright Google. Licensed under Apache License 2.0. See `./assets/fonts/MaterialIcons-LICENSE.txt`.
+  - **Material Icons** (`assets/icons.svg`, and the few outlines in `design_language.css` that `ICONS.txt` lists): Copyright Google. Licensed under Apache License 2.0. See `./assets/icons-LICENSE.txt`.

@@ -6,8 +6,8 @@
 <title>Data display — Design Language</title>
 <meta name="description" content="Tables, chips, badges, avatars, statistics, meters, donuts, gauges, timelines and tree views.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Data display</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -98,11 +98,11 @@
             <div class="table-toolbar">
               <span class="text-heading-3 grow">Orders</span>
               <div class="search" style="max-width: 240px;">
-                <span class="icon icon-sm">search</span>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
                 <input type="search" placeholder="Filter" aria-label="Filter orders">
               </div>
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Filter"><span class="icon icon-sm">filter_list</span></button>
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Export"><span class="icon icon-sm">download</span></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Filter"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#filter_list"/></svg></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Export"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#download"/></svg></button>
             </div>
 
             <table class="table table-hover" data-sortable>
@@ -131,7 +131,7 @@
                   <td><span class="tag tag-success">Shipped</span></td>
                   <td data-sort-value="2026-10-04">4 Oct 2026</td>
                   <td class="table-numeric" data-sort-value="248.00">$248.00</td>
-                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1042"><span class="icon icon-sm">more_vert</span></button></td>
+                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1042"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button></td>
                 </tr>
                 <tr>
                   <td><label class="choice"><input type="checkbox" aria-label="Select order 1041"><span class="choice-box"></span></label></td>
@@ -140,7 +140,7 @@
                   <td><span class="tag tag-warning">Processing</span></td>
                   <td data-sort-value="2026-10-03">3 Oct 2026</td>
                   <td class="table-numeric" data-sort-value="1120.50">$1,120.50</td>
-                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1041"><span class="icon icon-sm">more_vert</span></button></td>
+                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1041"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button></td>
                 </tr>
                 <tr>
                   <td><label class="choice"><input type="checkbox" aria-label="Select order 1040"><span class="choice-box"></span></label></td>
@@ -149,7 +149,7 @@
                   <td><span class="tag tag-danger">Refunded</span></td>
                   <td data-sort-value="2026-10-01">1 Oct 2026</td>
                   <td class="table-numeric" data-sort-value="74.25">$74.25</td>
-                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1040"><span class="icon icon-sm">more_vert</span></button></td>
+                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1040"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button></td>
                 </tr>
                 <tr>
                   <td><label class="choice"><input type="checkbox" aria-label="Select order 1039"><span class="choice-box"></span></label></td>
@@ -158,7 +158,7 @@
                   <td><span class="tag tag-success">Shipped</span></td>
                   <td data-sort-value="2026-09-28">28 Sep 2026</td>
                   <td class="table-numeric" data-sort-value="512.00">$512.00</td>
-                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1039"><span class="icon icon-sm">more_vert</span></button></td>
+                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1039"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button></td>
                 </tr>
                 <tr>
                   <td><label class="choice"><input type="checkbox" aria-label="Select order 1038"><span class="choice-box"></span></label></td>
@@ -167,7 +167,7 @@
                   <td><span class="tag tag-info">Draft</span></td>
                   <td data-sort-value="2026-09-27">27 Sep 2026</td>
                   <td class="table-numeric" data-sort-value="36.80">$36.80</td>
-                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1038"><span class="icon icon-sm">more_vert</span></button></td>
+                  <td><button class="button button-icon button-icon-sm" type="button" aria-label="Actions for order 1038"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#more_vert"/></svg></button></td>
                 </tr>
               </tbody>
             </table>
@@ -179,8 +179,8 @@
               </select>
               <span>1–5 of 128</span>
               <div class="row row-tight">
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Previous page" disabled><span class="icon icon-sm">chevron_left</span></button>
-                <button class="button button-icon button-icon-sm" type="button" aria-label="Next page"><span class="icon icon-sm">chevron_right</span></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Previous page" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_left"/></svg></button>
+                <button class="button button-icon button-icon-sm" type="button" aria-label="Next page"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#chevron_right"/></svg></button>
               </div>
             </div>
           </div>
@@ -267,10 +267,10 @@
             <div>
               <p class="demo-label">With content in the slots</p>
               <div class="chip-set">
-                <span class="chip"><span class="icon icon-sm">place</span> Melbourne</span>
+                <span class="chip"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#place"/></svg> Melbourne</span>
                 <span class="chip"><span class="avatar avatar-sm chip-avatar">AL</span> Ada Lovelace</span>
-                <span class="chip">Removable <button class="chip-remove" type="button" aria-label="Remove"><span class="icon">close</span></button></span>
-                <span class="chip chip-primary"><span class="icon icon-sm">check</span> Selected</span>
+                <span class="chip">Removable <button class="chip-remove" type="button" aria-label="Remove"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
+                <span class="chip chip-primary"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Selected</span>
                 <button class="chip chip-clickable" type="button">Clickable</button>
               </div>
             </div>
@@ -278,9 +278,9 @@
               <p class="demo-label">As a recipient field</p>
               <div class="input-group" style="flex-wrap: wrap; min-height: auto; padding-block: var(--space-2);">
                 <span class="chip"><span class="avatar avatar-sm chip-avatar">GH</span> grace@example.com
-                  <button class="chip-remove" type="button" aria-label="Remove Grace"><span class="icon">close</span></button></span>
+                  <button class="chip-remove" type="button" aria-label="Remove Grace"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
                 <span class="chip"><span class="avatar avatar-sm chip-avatar">AT</span> alan@example.com
-                  <button class="chip-remove" type="button" aria-label="Remove Alan"><span class="icon">close</span></button></span>
+                  <button class="chip-remove" type="button" aria-label="Remove Alan"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></span>
                 <input class="input" type="text" placeholder="Add someone…" aria-label="Add a recipient" style="width: auto; flex: 1 1 120px;">
               </div>
             </div>
@@ -318,15 +318,15 @@
           <div class="demo-stage">
             <div class="demo-row" style="gap: var(--space-6);">
               <span class="badge-anchor">
-                <button class="button button-icon" type="button" aria-label="Notifications, 7 unread"><span class="icon">notifications</span></button>
+                <button class="button button-icon" type="button" aria-label="Notifications, 7 unread"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#notifications"/></svg></button>
                 <span class="badge">7</span>
               </span>
               <span class="badge-anchor">
-                <button class="button button-icon" type="button" aria-label="Messages, 99 or more unread"><span class="icon">mail</span></button>
+                <button class="button button-icon" type="button" aria-label="Messages, 99 or more unread"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg></button>
                 <span class="badge">99+</span>
               </span>
               <span class="badge-anchor">
-                <button class="button button-icon" type="button" aria-label="Updates available"><span class="icon">cloud_download</span></button>
+                <button class="button button-icon" type="button" aria-label="Updates available"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud_download"/></svg></button>
                 <span class="badge badge-dot badge-primary"></span>
               </span>
               <span class="badge-anchor">
@@ -354,7 +354,7 @@
             </div>
             <div class="demo-row" style="gap: var(--space-5);">
               <span class="avatar avatar-square">GH</span>
-              <span class="avatar"><span class="icon">person</span></span>
+              <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"/></svg></span>
               <span class="avatar" style="background: var(--color-secondary-soft); color: var(--color-secondary-strong);">KJ</span>
               <span class="avatar" style="background: var(--color-warning-soft); color: var(--color-on-warning-soft);">MH</span>
             </div>
@@ -384,22 +384,22 @@
             <div class="stat">
               <span class="stat-label">Monthly revenue</span>
               <span class="stat-value">$48,210</span>
-              <span class="stat-delta stat-delta-up"><span class="icon icon-sm">arrow_upward</span> 12.4%</span>
+              <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_upward"/></svg> 12.4%</span>
             </div>
             <div class="stat">
               <span class="stat-label">Sign-ups</span>
               <span class="stat-value">1,284</span>
-              <span class="stat-delta stat-delta-up"><span class="icon icon-sm">arrow_upward</span> 3.1%</span>
+              <span class="stat-delta stat-delta-up"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_upward"/></svg> 3.1%</span>
             </div>
             <div class="stat">
               <span class="stat-label">Refund rate</span>
               <span class="stat-value">1.8%</span>
-              <span class="stat-delta stat-delta-down"><span class="icon icon-sm">arrow_downward</span> 0.4%</span>
+              <span class="stat-delta stat-delta-down"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_downward"/></svg> 0.4%</span>
             </div>
             <div class="stat">
               <span class="stat-label">Response time</span>
               <span class="stat-value">214<span class="text-caption text-muted"> ms</span></span>
-              <span class="stat-delta text-muted"><span class="icon icon-sm">remove</span> Flat</span>
+              <span class="stat-delta text-muted"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#remove"/></svg> Flat</span>
             </div>
           </div>
         </section>
@@ -588,7 +588,7 @@
           </p>
 
           <div class="alert alert-info mt-5">
-            <span class="icon">info</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
             <div class="alert-body">
               <strong class="alert-title">Use these for one number, not for comparison</strong>
                 Every radial form shares one flaw: an angle is much harder to judge than a length.
@@ -614,7 +614,7 @@
           <div class="demo-stage">
             <ol class="timeline">
               <li class="timeline-item">
-                <span class="timeline-marker timeline-marker-filled"><span class="icon">check</span></span>
+                <span class="timeline-marker timeline-marker-filled"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>
                 <div class="timeline-content">
                   <p class="text-subtitle-2">Order placed</p>
                   <p class="timeline-time">6 October 2026, 09:12</p>
@@ -622,25 +622,25 @@
                 </div>
               </li>
               <li class="timeline-item">
-                <span class="timeline-marker timeline-marker-filled"><span class="icon">inventory_2</span></span>
+                <span class="timeline-marker timeline-marker-filled"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#inventory_2"/></svg></span>
                 <div class="timeline-content">
                   <p class="text-subtitle-2">Packed</p>
                   <p class="timeline-time">6 October 2026, 14:40</p>
                 </div>
               </li>
               <li class="timeline-item">
-                <span class="timeline-marker"><span class="icon">local_shipping</span></span>
+                <span class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#local_shipping"/></svg></span>
                 <div class="timeline-content">
                   <p class="text-subtitle-2">In transit</p>
                   <p class="timeline-time">Expected 8 October</p>
                   <div class="row mt-2">
                     <span class="tag tag-info">On schedule</span>
-                    <a class="link link-arrow text-body-2" href="#timeline">Track <span class="icon icon-sm">arrow_forward</span></a>
+                    <a class="link link-arrow text-body-2" href="#timeline">Track <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></a>
                   </div>
                 </div>
               </li>
               <li class="timeline-item">
-                <span class="timeline-marker" style="border-color: var(--color-border-strong);"><span class="icon" style="color: var(--color-on-surface-faint);">home</span></span>
+                <span class="timeline-marker" style="border-color: var(--color-border-strong);"><svg class="icon" style="color: var(--color-on-surface-faint);" aria-hidden="true"><use href="assets/icons.svg#home"/></svg></span>
                 <div class="timeline-content">
                   <p class="text-subtitle-2 text-faint">Delivered</p>
                 </div>
@@ -660,41 +660,41 @@
             <ul class="tree">
               <li>
                 <details class="tree-item" open>
-                  <summary><span class="icon icon-sm">folder</span> src</summary>
+                  <summary><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg> src</summary>
                   <ul>
                     <li>
                       <details class="tree-item" open>
-                        <summary><span class="icon icon-sm">folder</span> components</summary>
+                        <summary><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg> components</summary>
                         <ul>
-                          <li class="tree-leaf"><span class="icon icon-sm">description</span> button.css</li>
-                          <li class="tree-leaf"><span class="icon icon-sm">description</span> card.css</li>
-                          <li class="tree-leaf"><span class="icon icon-sm">description</span> field.css</li>
+                          <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> button.css</li>
+                          <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> card.css</li>
+                          <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> field.css</li>
                         </ul>
                       </details>
                     </li>
                     <li>
                       <details class="tree-item">
-                        <summary><span class="icon icon-sm">folder</span> tokens</summary>
+                        <summary><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg> tokens</summary>
                         <ul>
-                          <li class="tree-leaf"><span class="icon icon-sm">description</span> color.css</li>
-                          <li class="tree-leaf"><span class="icon icon-sm">description</span> type.css</li>
+                          <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> color.css</li>
+                          <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> type.css</li>
                         </ul>
                       </details>
                     </li>
-                    <li class="tree-leaf"><span class="icon icon-sm">description</span> index.css</li>
+                    <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> index.css</li>
                   </ul>
                 </details>
               </li>
               <li>
                 <details class="tree-item">
-                  <summary><span class="icon icon-sm">folder</span> docs</summary>
+                  <summary><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg> docs</summary>
                   <ul>
-                    <li class="tree-leaf"><span class="icon icon-sm">description</span> getting-started.md</li>
-                    <li class="tree-leaf"><span class="icon icon-sm">description</span> theming.md</li>
+                    <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> getting-started.md</li>
+                    <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> theming.md</li>
                   </ul>
                 </details>
               </li>
-              <li class="tree-leaf"><span class="icon icon-sm">description</span> README.md</li>
+              <li class="tree-leaf"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg> README.md</li>
             </ul>
           </div>
         </section>
@@ -831,7 +831,7 @@
             </div>
           </div>
           <div class="alert alert-warning mt-5">
-            <span class="icon">warning</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#warning"/></svg>
             <div class="alert-body">
               <p class="alert-title">What windowing costs</p>
               A row that is not in the DOM cannot be found by the browser's own

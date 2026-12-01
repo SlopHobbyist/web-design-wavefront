@@ -6,8 +6,8 @@
 <title>Forms — Design Language</title>
 <meta name="description" content="Text fields, rich text, selects, sliders, file pickers, formatted inputs, password strength and validation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Forms</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -196,17 +196,17 @@
               <div class="field">
                 <label class="field-label" for="f-site">Website</label>
                 <div class="input-group">
-                  <span class="icon icon-sm">link</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#link"/></svg>
                   <input class="input" id="f-site" type="url" placeholder="example.com">
                 </div>
               </div>
               <div class="field">
                 <label class="field-label" for="f-pass">Password</label>
                 <div class="input-group">
-                  <span class="icon icon-sm">lock</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>
                   <input class="input" id="f-pass" type="password" value="correcthorsebattery">
                   <button class="button button-icon button-icon-sm" type="button" id="f-pass-toggle" aria-label="Show password">
-                    <span class="icon icon-sm">visibility</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#visibility"/></svg>
                   </button>
                 </div>
               </div>
@@ -216,7 +216,7 @@
                   <input class="input" id="f-clear" type="text" value="Type to replace">
                   <button class="button button-icon button-icon-sm" type="button" aria-label="Clear"
                           onclick="document.getElementById('f-clear').value=''">
-                    <span class="icon icon-sm">cancel</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#cancel"/></svg>
                   </button>
                 </div>
               </div>
@@ -265,52 +265,52 @@
               <div class="toolbar" data-toolbar aria-label="Formatting">
                 <div class="toolbar-group">
                   <button class="toolbar-button" type="button" data-command="bold" aria-pressed="false" aria-label="Bold" title="Bold (Ctrl+B)">
-                    <span class="icon">format_bold</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_bold"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="italic" aria-pressed="false" aria-label="Italic" title="Italic (Ctrl+I)">
-                    <span class="icon">format_italic</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_italic"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="underline" aria-pressed="false" aria-label="Underline" title="Underline (Ctrl+U)">
-                    <span class="icon">format_underlined</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_underlined"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="strikeThrough" aria-pressed="false" aria-label="Strikethrough">
-                    <span class="icon">strikethrough_s</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#strikethrough_s"/></svg>
                   </button>
                 </div>
                 <span class="toolbar-separator" role="separator"></span>
                 <div class="toolbar-group">
                   <button class="toolbar-button" type="button" data-command="formatBlock" data-command-value="h2" aria-pressed="false" aria-label="Heading">
-                    <span class="icon">title</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#title"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="formatBlock" data-command-value="h3" aria-pressed="false" aria-label="Subheading">
-                    <span class="icon">text_fields</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#text_fields"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="formatBlock" data-command-value="blockquote" aria-pressed="false" aria-label="Quotation">
-                    <span class="icon">format_quote</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_quote"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="formatBlock" data-command-value="pre" aria-pressed="false" aria-label="Code block">
-                    <span class="icon">code</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg>
                   </button>
                 </div>
                 <span class="toolbar-separator" role="separator"></span>
                 <div class="toolbar-group">
                   <button class="toolbar-button" type="button" data-command="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list">
-                    <span class="icon">format_list_bulleted</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_list_bulleted"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="insertOrderedList" aria-pressed="false" aria-label="Numbered list">
-                    <span class="icon">format_list_numbered</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_list_numbered"/></svg>
                   </button>
                 </div>
                 <span class="toolbar-separator" role="separator"></span>
                 <div class="toolbar-group">
                   <button class="toolbar-button" type="button" data-command="createLink" aria-label="Insert link">
-                    <span class="icon">link</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="unlink" aria-label="Remove link">
-                    <span class="icon">link_off</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link_off"/></svg>
                   </button>
                   <button class="toolbar-button" type="button" data-command="removeFormat" aria-label="Clear formatting">
-                    <span class="icon">format_clear</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#format_clear"/></svg>
                   </button>
                 </div>
               </div>
@@ -362,11 +362,11 @@
               <div class="field">
                 <label class="field-label" for="f-new-pass">New password</label>
                 <div class="input-group">
-                  <span class="icon icon-sm">lock</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>
                   <input class="input" id="f-new-pass" type="password" autocomplete="new-password"
                          aria-describedby="f-new-pass-rules">
                   <button class="button button-icon button-icon-sm" type="button" id="f-new-pass-toggle" aria-label="Show password">
-                    <span class="icon icon-sm">visibility</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#visibility"/></svg>
                   </button>
                 </div>
                 <div class="strength mt-2" data-strength="f-new-pass" data-score="0">
@@ -382,19 +382,19 @@
                   </div>
                   <ul class="strength-rules" id="f-new-pass-rules">
                     <li class="strength-rule" data-rule="length" data-met="false">
-                      <span class="icon">radio_button_unchecked</span> At least 12 characters
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> At least 12 characters
                     </li>
                     <li class="strength-rule" data-rule="longer" data-met="false">
-                      <span class="icon">radio_button_unchecked</span> 16 or more is better still
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> 16 or more is better still
                     </li>
                     <li class="strength-rule" data-rule="classes" data-met="false">
-                      <span class="icon">radio_button_unchecked</span> Three of: lower, upper, number, symbol
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> Three of: lower, upper, number, symbol
                     </li>
                     <li class="strength-rule" data-rule="varied" data-met="false">
-                      <span class="icon">radio_button_unchecked</span> Not one character or pattern repeated
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> Not one character or pattern repeated
                     </li>
                     <li class="strength-rule" data-rule="uncommon" data-met="false">
-                      <span class="icon">radio_button_unchecked</span> Not a commonly used password
+                      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#radio_button_unchecked"/></svg> Not a commonly used password
                     </li>
                   </ul>
                 </div>
@@ -470,7 +470,7 @@
                 <div class="combobox" id="f-list" data-combobox data-allow-custom>
                   <input class="input" id="f-list-input" type="text" placeholder="Start typing a language" autocomplete="off">
                   <button class="button button-icon button-icon-sm combobox-toggle" type="button" aria-label="Show suggestions">
-                    <span class="icon">arrow_drop_down</span>
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow_drop_down"/></svg>
                   </button>
                   <div class="combobox-popup">
                     <ul class="listbox" id="f-list-options">
@@ -497,12 +497,12 @@
           <p class="demo-note">A filled box with room for a leading glyph, answering focus the way every other field does. Not a pill: the capsule is kept for the switch track and the scrollbar thumb, and a pill-shaped search bar beside 6px-cornered controls makes a toolbar look assembled from two kits.</p>
           <div class="demo-stage stack">
             <div class="search">
-              <span class="icon">search</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
               <input type="search" placeholder="Search everything" aria-label="Search">
-              <button class="button button-icon button-icon-sm" type="button" aria-label="Filter"><span class="icon icon-sm">tune</span></button>
+              <button class="button button-icon button-icon-sm" type="button" aria-label="Filter"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#tune"/></svg></button>
             </div>
             <div class="search" style="max-width: 320px;">
-              <span class="icon">search</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
               <input type="search" placeholder="Compact" aria-label="Search compact">
             </div>
           </div>
@@ -604,7 +604,7 @@
               <div class="field">
                 <label class="field-label" for="m-card">Card number</label>
                 <div class="input-group">
-                  <span class="icon icon-sm">credit_card</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#credit_card"/></svg>
                   <input class="input" id="m-card" type="text" autocomplete="cc-number"
                          data-mask="card" data-mask-brand="m-card-brand" placeholder="4242 4242 4242 4242">
                   <span class="card-brand" id="m-card-brand" aria-live="polite"></span>
@@ -643,7 +643,7 @@
             the same number of digits.
           </p>
           <div class="alert alert-warning mt-5">
-            <span class="icon">warning</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#warning"/></svg>
             <div class="alert-body">
               <strong class="alert-title">Do not mask an international phone number</strong>
                 There is no format that fits every country, and forcing one makes valid numbers
@@ -666,7 +666,7 @@
             <div class="field">
               <label class="field-label" for="s-vol">Volume</label>
               <div class="slider-row">
-                <span class="icon text-muted">volume_down</span>
+                <svg class="icon text-muted" aria-hidden="true"><use href="assets/icons.svg#volume_down"/></svg>
                 <input class="slider" id="s-vol" type="range" min="0" max="100" value="40">
                 <span class="slider-value" data-slider-output="s-vol" data-suffix="%">40%</span>
               </div>
@@ -702,26 +702,26 @@
           </p>
           <div class="demo-stage stack">
             <div class="file-drop" data-file-list="upload-list" tabindex="0" role="button" aria-label="Choose files">
-              <span class="icon icon-lg">cloud_upload</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="assets/icons.svg#cloud_upload"/></svg>
               <span class="text-subtitle">Drop files here, or click to browse</span>
               <span class="text-caption">PNG, JPG or PDF, up to 10 MB each</span>
               <input type="file" multiple class="visually-hidden" id="upload-input">
             </div>
             <div class="file-list" id="upload-list">
               <div class="file-item">
-                <span class="icon icon-sm">description</span>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#description"/></svg>
                 <span class="grow text-truncate">quarterly-report.pdf</span>
                 <span class="text-caption text-muted">842 KB</span>
                 <button class="button button-icon button-icon-sm" type="button" aria-label="Remove" data-dismiss=".file-item">
-                  <span class="icon icon-sm">close</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
                 </button>
               </div>
               <div class="file-item">
-                <span class="icon icon-sm">image</span>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#image"/></svg>
                 <span class="grow text-truncate">cover-art.png</span>
                 <span class="text-caption text-muted">1.4 MB</span>
                 <button class="button button-icon button-icon-sm" type="button" aria-label="Remove" data-dismiss=".file-item">
-                  <span class="icon icon-sm">close</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
                 </button>
               </div>
             </div>
@@ -766,7 +766,7 @@
               <div class="field">
                 <label class="field-label" for="v-err">Email</label>
                 <input class="input" id="v-err" type="email" value="not-an-address" aria-invalid="true" aria-describedby="v-err-msg">
-                <p class="field-error" id="v-err-msg"><span class="icon icon-sm">error</span> Enter a valid email address.</p>
+                <p class="field-error" id="v-err-msg"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#error"/></svg> Enter a valid email address.</p>
               </div>
               <div class="field">
                 <label class="field-label" for="v-ok">Username</label>
@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var hidden = field.type === 'password';
       field.type = hidden ? 'text' : 'password';
       toggle.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
-      toggle.querySelector('.icon').textContent = hidden ? 'visibility_off' : 'visibility';
+      UI.setIcon(toggle.querySelector('.icon'), hidden ? 'visibility_off' : 'visibility');
     });
   });
 

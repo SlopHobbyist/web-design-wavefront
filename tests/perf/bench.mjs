@@ -531,10 +531,10 @@ async function runCompare(options) {
   const first = results.entries.filter((e) => e.profile === profiles[0]);
   console.log(`\n### What each candidate sends — ${results.env.compression}, cold cache\n`);
   console.log(table(
-    ['Candidate', 'Requests', 'Total KB', 'HTML KB', 'CSS KB', 'JS KB', 'Fonts KB', 'Uncompressed KB', 'DOM nodes'],
+    ['Candidate', 'Requests', 'Total KB', 'HTML KB', 'CSS KB', 'JS KB', 'Fonts KB', 'Other KB', 'Uncompressed KB', 'DOM nodes'],
     first.map((e) => [
       e.label, mid(e.cold.requests), kb(mid(e.cold.encodedBytes)), kb(e.bytesByKind.html), kb(e.bytesByKind.css),
-      kb(e.bytesByKind.js), kb(e.bytesByKind.font), kb(mid(e.cold.decodedBytes)), e.domNodes
+      kb(e.bytesByKind.js), kb(e.bytesByKind.font), kb(e.bytesByKind.other), kb(mid(e.cold.decodedBytes)), e.domNodes
     ])
   ));
   for (const name of profiles) {
@@ -567,7 +567,7 @@ async function runSizes(options) {
     'design_language.css', 'design_language.min.css',
     'design_language.js', 'design_language.min.js',
     'assets/fonts/Roboto.woff2', 'assets/fonts/Sora.woff2',
-    'assets/fonts/RobotoMono.woff2', 'assets/fonts/MaterialIcons.woff2'
+    'assets/fonts/RobotoMono.woff2', 'assets/icons.svg'
   ];
   const rows = [];
   const data = [];

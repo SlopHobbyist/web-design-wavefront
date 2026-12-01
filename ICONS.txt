@@ -3,34 +3,87 @@ Icons in this kit
 
 PLACEHOLDER — not final art.
 
-The glyphs rendered by `<span class="icon">name</span>` come from Material
-Icons (Google, Apache License 2.0). They are stand-ins so that every
-component can be shown with the icon it would really carry. They are not
-part of the Wavefront design language and are expected to be replaced by a
-purpose-drawn set before this kit ships anywhere real.
+The icons are Material Icons (Google, Apache License 2.0, a copy of which is
+assets/icons-LICENSE.txt). They are stand-ins so that every component can be
+shown with the icon it would really carry. They are not part of the Wavefront
+design language and are expected to be replaced by a purpose-drawn set before
+this kit ships anywhere real.
 
-Where it lives
---------------
-assets/fonts/MaterialIcons.woff2   (128 KB, ligature-based icon font)
+Where they live
+---------------
+assets/icons.svg   (43 KB, 14 KB gzipped)
 
-Declared once in design_language.css as the `Material Icons` @font-face,
-consumed by the `.icon` class. Nothing else in the kit knows about it.
+An SVG sprite: one <symbol> for each icon the kit draws, and none for the
+icons it does not. There is no icon font any more.
+
+Using one
+---------
+  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>
+
+- The address in href is relative to the page, like any other link, so a page
+  that vendors the kit writes its own path to the sprite.
+- .icon makes it a 1em square filled with the text color. Size it with
+  .icon-sm, .icon-lg, .icon-xl or font-size, and color it with color.
+- aria-hidden="true" belongs on an icon that sits beside its own label or
+  inside a control that has an aria-label. An icon that has to speak for
+  itself takes role="img" and an aria-label in its place.
+- From a script, UI.icon('check', 'icon-sm') builds one and
+  UI.setIcon(icon, 'close') points one already in the page at another symbol.
+  The script looks for the sprite beside itself, in assets/icons.svg. If it is
+  kept somewhere else, say where on the script's tag:
+  <script src="…/design_language.min.js" data-icons="…/icons.svg" defer>
+
+What a sprite asks for that the font did not
+--------------------------------------------
+- The page and the sprite have to come from the same origin, over http or
+  https. A browser will not follow <use href> to another host, so the sprite
+  cannot sit on a CDN the page is not on. Chrome will not follow it from a
+  page opened straight off the disk (file://) either: the page works, with no
+  icons in it. Serve the folder to look at the showcase, with
+  "python -m http.server" or anything like it.
+- A stylesheet cannot use it. The few icons design_language.css draws on
+  pseudo-elements (the breadcrumb and tree chevrons, the arrow on a panel
+  and on a sortable column, the tick on a color swatch, the magnifier on a
+  gallery picture) carry their own copy of the outline, in the --icon-*
+  custom properties and the gallery rule. Changing one of those icons means
+  changing it there as well.
 
 Hard rule: no externally hosted assets
 --------------------------------------
 Nothing in this kit may reference a third-party host — no CDN fonts, no
 remote stylesheets, no remote scripts, no remote images. Everything is
-either shipped in assets/, inlined as a data: URI, or drawn in CSS. The
-icon font was downloaded for exactly this reason; the previous
-fonts.googleapis.com <link> has been removed from every page.
+either shipped in assets/, inlined as a data: URI, or drawn in CSS.
 
-If you add an icon, use the ligature name only (e.g. `check`, `menu`,
-`expand_more`). Do not hard-code a codepoint — a codepoint would have to be
-re-mapped when the real set lands, a ligature name would not.
+Adding and removing icons
+-------------------------
+The sprite holds only what is used, and a name that is not in it draws as
+nothing at all, with no error. So after adding an icon to a page, or taking
+the last use of one away:
+
+  node tools/icons.mjs            lists the names pages ask for that the
+                                  sprite lacks, and the symbols nothing uses
+  node tools/icons.mjs --prune    also takes the unused symbols out
+
+To add one, give it a line of its own in assets/icons.svg, in name order:
+
+  <symbol id="name" viewBox="0 0 24 24"><path d="…"/></symbol>
+
+with no fill or stroke on it, so that it takes the color of the text. The
+name is the Material Icons one (check, menu, expand_more), which is what the
+pages and the script already call them by.
+
+Where the outlines came from
+----------------------------
+Each is the icon's source path as Material Icons publishes it (taken from
+@mui/icons-material 9.6.0), kept only once it had been drawn beside the glyph
+of the icon font this sprite replaced and found to cover the same pixels.
+Five did not, because the published drawing has changed since that font was
+cut: account_circle, bar_chart, forward_30, replay_10 and settings. Those
+five are the font's own outlines, so every icon looks as it did.
 
 Replacing the set later
 -----------------------
-1. Drop the new font in assets/fonts/.
-2. Point the one @font-face in design_language.css at it.
-3. Reconcile the ligature names used across the pages:
-   grep -oh 'class="icon[^"]*">[a-z_]*' *.html | sort -u
+1. Replace the symbols in assets/icons.svg, keeping each id. Pages and
+   script refer to icons by id and by nothing else.
+2. Replace the outlines the stylesheet carries (see above).
+3. Replace assets/icons-LICENSE.txt, and the line about it in README.md.

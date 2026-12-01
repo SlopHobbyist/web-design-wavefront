@@ -6,8 +6,8 @@
 <title>Overview — Design Language</title>
 <meta name="description" content="A framework-free component kit covering every element a web page is likely to need, rendered in the Wavefront design language.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,23 +18,23 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Design Language</span>
   <div class="topbar-actions">
     <span class="chip chip-primary hide-sm">Wavefront</span>
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -56,7 +56,7 @@
       </p>
       <div class="row mt-6">
         <a class="button button-filled" href="foundations.html">
-          <span class="icon">palette</span> Start with foundations
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#palette"/></svg> Start with foundations
         </a>
         <a class="button button-outlined" href="buttons.html">Browse components</a>
       </div>
@@ -74,7 +74,7 @@
           <article class="col-4">
             <div class="card card-outlined full-height">
               <div class="card-header">
-                <span class="avatar"><span class="icon">style</span></span>
+                <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#style"/></svg></span>
                 <div class="card-header-text">
                   <h3 class="card-title">Tokens first</h3>
                   <p class="card-subtitle">design_language.css</p>
@@ -90,7 +90,7 @@
           <article class="col-4">
             <div class="card card-outlined full-height">
               <div class="card-header">
-                <span class="avatar"><span class="icon">code</span></span>
+                <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg></span>
                 <div class="card-header-text">
                   <h3 class="card-title">Generic names</h3>
                   <p class="card-subtitle">Markup stays portable</p>
@@ -106,7 +106,7 @@
           <article class="col-4">
             <div class="card card-outlined full-height">
               <div class="card-header">
-                <span class="avatar"><span class="icon">bolt</span></span>
+                <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bolt"/></svg></span>
                 <div class="card-header-text">
                   <h3 class="card-title">Declarative behavior</h3>
                   <p class="card-subtitle">design_language.js</p>
@@ -137,7 +137,7 @@
         <div class="grid mt-5">
           <div class="col-6">
             <p class="demo-label">Page shell</p>
-            <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="shell-snippet" aria-label="Copy"><span class="icon icon-sm">content_copy</span></button><code id="shell-snippet">&lt;link rel="stylesheet" href="design_language.min.css"&gt;
+            <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="shell-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="shell-snippet">&lt;link rel="stylesheet" href="design_language.min.css"&gt;
 &lt;script src="design_language.min.js" defer&gt;&lt;/script&gt;
 
 &lt;body class="page"&gt;
@@ -173,7 +173,7 @@
 <footer class="page-footer">
   <div class="container row justify-between">
     <span>Wavefront reference · no frameworks</span>
-    <a class="link-arrow" href="foundations.html">Foundations <span class="icon icon-sm">arrow_forward</span></a>
+    <a class="link-arrow" href="foundations.html">Foundations <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></a>
   </div>
 </footer>
 

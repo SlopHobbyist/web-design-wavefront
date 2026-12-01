@@ -6,8 +6,8 @@
 <title>Accessibility — Design Language</title>
 <meta name="description" content="The overlay contract, focus management and trapping, forced colors, right-to-left layout, reduced motion, live regions and the keyboard map for every component in the kit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Accessibility</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -205,7 +205,7 @@ UI.trapFocus(mySurface);
 UI.releaseFocus(mySurface);</code></pre>
 
           <div class="alert alert-warning mt-5">
-            <span class="icon">warning</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#warning"/></svg>
             <div class="alert-body">
               <p class="alert-title">A trap with nothing to focus is a cage</p>
               If a surface holds no focusable element, focus has to land somewhere or the keyboard is
@@ -271,7 +271,7 @@ UI.releaseFocus(mySurface);</code></pre>
             <div class="col-6">
               <div class="card card-outlined full-height">
                 <div class="card-header">
-                  <span class="avatar"><span class="icon">visibility_off</span></span>
+                  <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#visibility_off"/></svg></span>
                   <div class="card-header-text">
                     <h3 class="card-title">What disappears</h3>
                   </div>
@@ -290,7 +290,7 @@ UI.releaseFocus(mySurface);</code></pre>
             <div class="col-6">
               <div class="card card-outlined full-height">
                 <div class="card-header">
-                  <span class="avatar"><span class="icon">check_circle</span></span>
+                  <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                   <div class="card-header-text">
                     <h3 class="card-title">What replaces it</h3>
                   </div>
@@ -325,7 +325,7 @@ UI.releaseFocus(mySurface);</code></pre>
 }</code></pre>
 
           <div class="alert alert-neutral mt-5">
-            <span class="icon">info</span>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#info"/></svg>
             <div class="alert-body">
               <p class="alert-title">Testing it</p>
               In Chrome and Edge: DevTools → Rendering → "Emulate CSS media feature forced-colors".
@@ -351,7 +351,7 @@ UI.releaseFocus(mySurface);</code></pre>
           <div class="demo-stage">
             <div class="demo-row">
               <button class="button button-filled" type="button" id="rtl-toggle" aria-pressed="false">
-                <span class="icon">swap_horiz</span> Mirror this page
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#swap_horiz"/></svg> Mirror this page
               </button>
               <span class="text-body-2 text-muted" id="rtl-state" role="status">Currently left to right.</span>
             </div>
@@ -369,7 +369,7 @@ UI.releaseFocus(mySurface);</code></pre>
             <div class="col-4">
               <div class="card card-outlined full-height">
                 <div class="card-header">
-                  <span class="avatar"><span class="icon">open_in_full</span></span>
+                  <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#open_in_full"/></svg></span>
                   <div class="card-header-text">
                     <h3 class="card-title">Transforms</h3>
                     <p class="card-subtitle">Always physical</p>
@@ -387,7 +387,7 @@ UI.releaseFocus(mySurface);</code></pre>
             <div class="col-4">
               <div class="card card-outlined full-height">
                 <div class="card-header">
-                  <span class="avatar"><span class="icon icon-directional">arrow_forward</span></span>
+                  <span class="avatar"><svg class="icon icon-directional" aria-hidden="true"><use href="assets/icons.svg#arrow_forward"/></svg></span>
                   <div class="card-header-text">
                     <h3 class="card-title">Icons that point</h3>
                     <p class="card-subtitle">Some, not all</p>
@@ -405,7 +405,7 @@ UI.releaseFocus(mySurface);</code></pre>
             <div class="col-4">
               <div class="card card-outlined full-height">
                 <div class="card-header">
-                  <span class="avatar"><span class="icon">code</span></span>
+                  <span class="avatar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"/></svg></span>
                   <div class="card-header-text">
                     <h3 class="card-title">Islands of LTR</h3>
                     <p class="card-subtitle">Not everything mirrors</p>
@@ -443,31 +443,31 @@ UI.releaseFocus(mySurface);</code></pre>
           <div class="demo-stage">
             <ul class="list" style="background: none; padding: 0;">
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">The drawer and the side sheet slide in from the correct edge.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">Breadcrumb separators, pagination and &ldquo;next&rdquo; arrows point the right way.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">Clocks, printers, magnifiers and other depicted objects are <em>not</em> mirrored.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">Code blocks, paths and numbers still read left to right.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">Arrow keys move in reading order in tabs, calendars and the board.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">The native select chevron sits on the leading edge, with the padding to match.</span></span>
               </li>
               <li class="list-item" style="padding-inline: 0;">
-                <span class="list-item-leading"><span class="icon text-success">check_circle</span></span>
+                <span class="list-item-leading"><svg class="icon text-success" aria-hidden="true"><use href="assets/icons.svg#check_circle"/></svg></span>
                 <span class="list-item-text"><span class="list-item-title">Nothing is clipped at the start edge &mdash; a stray physical <code class="code-inline">margin-left</code> is the usual cause.</span></span>
               </li>
             </ul>
@@ -564,7 +564,9 @@ if (prefersReducedMotion()) return;</code></pre>
               <div class="col-6">
                 <p class="demo-label">Wrong</p>
                 <pre class="code-block"><code>&lt;button class="button button-icon"&gt;
-  &lt;span class="icon"&gt;delete&lt;/span&gt;
+  &lt;svg class="icon" aria-hidden="true"&gt;
+    &lt;use href="assets/icons.svg#delete"/&gt;
+  &lt;/svg&gt;
 &lt;/button&gt;
 
 &lt;!-- announces: "button" --&gt;</code></pre>
@@ -573,7 +575,9 @@ if (prefersReducedMotion()) return;</code></pre>
                 <p class="demo-label">Right</p>
                 <pre class="code-block"><code>&lt;button class="button button-icon"
         aria-label="Delete this draft"&gt;
-  &lt;span class="icon"&gt;delete&lt;/span&gt;
+  &lt;svg class="icon" aria-hidden="true"&gt;
+    &lt;use href="assets/icons.svg#delete"/&gt;
+  &lt;/svg&gt;
 &lt;/button&gt;
 
 &lt;!-- announces: "Delete this draft, button" --&gt;</code></pre>
@@ -584,35 +588,35 @@ if (prefersReducedMotion()) return;</code></pre>
               <p class="demo-label">The rest of the rules</p>
               <ul class="list" style="background: none; padding: 0;">
                 <li class="list-item list-item-two-line" style="padding-inline: 0;">
-                  <span class="list-item-leading"><span class="icon text-primary">label</span></span>
+                  <span class="list-item-leading"><svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#label"/></svg></span>
                   <span class="list-item-text">
                     <span class="list-item-title">The label says what happens, not what it looks like</span>
                     <span class="list-item-subtitle">"Delete this draft", never "Trash icon".</span>
                   </span>
                 </li>
                 <li class="list-item list-item-two-line" style="padding-inline: 0;">
-                  <span class="list-item-leading"><span class="icon text-primary">group</span></span>
+                  <span class="list-item-leading"><svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#group"/></svg></span>
                   <span class="list-item-text">
                     <span class="list-item-title">Repeated controls need distinguishing</span>
                     <span class="list-item-subtitle">Twelve "Edit" buttons in a table are twelve identical announcements. "Edit replicas for production" is one.</span>
                   </span>
                 </li>
                 <li class="list-item list-item-two-line" style="padding-inline: 0;">
-                  <span class="list-item-leading"><span class="icon text-primary">hide_image</span></span>
+                  <span class="list-item-leading"><svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#hide_image"/></svg></span>
                   <span class="list-item-text">
                     <span class="list-item-title">Decorative icons are hidden, not labeled</span>
                     <span class="list-item-subtitle">An icon beside its own text label is read twice unless it carries <code class="code-inline">aria-hidden="true"</code>.</span>
                   </span>
                 </li>
                 <li class="list-item list-item-two-line" style="padding-inline: 0;">
-                  <span class="list-item-leading"><span class="icon text-primary">star</span></span>
+                  <span class="list-item-leading"><svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#star"/></svg></span>
                   <span class="list-item-text">
                     <span class="list-item-title">A set of shapes gets one label, not five</span>
                     <span class="list-item-subtitle">A reported rating is <code class="code-inline">role="img"</code> with <code class="code-inline">aria-label="4.3 out of 5"</code>; five separate star icons announce as noise.</span>
                   </span>
                 </li>
                 <li class="list-item list-item-two-line" style="padding-inline: 0;">
-                  <span class="list-item-leading"><span class="icon text-primary">visibility</span></span>
+                  <span class="list-item-leading"><svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#visibility"/></svg></span>
                   <span class="list-item-text">
                     <span class="list-item-title">Visible text beats an invisible label</span>
                     <span class="list-item-subtitle">Prefer <code class="code-inline">aria-labelledby</code> pointing at text on screen, so what is read matches what is seen — which is also what voice control needs.</span>
@@ -853,7 +857,7 @@ document.addEventListener('DOMContentLoaded', function () {
     button.addEventListener('click', function () {
       target.textContent = '';
       window.setTimeout(function () {
-        target.innerHTML = '<span class="icon icon-sm">error</span> Two fields still need an answer.';
+        target.innerHTML = '<svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#error"/></svg> Two fields still need an answer.';
       }, 60);
     });
   })();

@@ -81,12 +81,13 @@ if (compare) {
   const first = compare.entries.filter((e) => e.profile === names[0]);
   say('### Against other frameworks: what is sent');
   say('The same screen (top bar, drawer, buttons, cards, a form, tabs, a table, a dialog, a toast) built with each, ' +
-    'set up as its own documentation says to. Cold cache.');
+    'set up as its own documentation says to. Cold cache. "Other" is what is neither the page, a stylesheet, a script nor a font: ' +
+    'for the kit, its icon sprite.');
   say(table(
-    ['Candidate', 'Requests', 'Total', 'CSS', 'JS', 'Fonts', 'Uncompressed'],
+    ['Candidate', 'Requests', 'Total', 'CSS', 'JS', 'Fonts', 'Other', 'Uncompressed'],
     first.map((e) => [
       e.label, mid(e.cold.requests), kb(mid(e.cold.encodedBytes)), kb(e.bytesByKind.css),
-      kb(e.bytesByKind.js), kb(e.bytesByKind.font), kb(mid(e.cold.decodedBytes))
+      kb(e.bytesByKind.js), kb(e.bytesByKind.font), kb(e.bytesByKind.other), kb(mid(e.cold.decodedBytes))
     ])
   ));
   for (const name of names) {

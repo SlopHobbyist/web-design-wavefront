@@ -6,8 +6,8 @@
 <title>Selection — Design Language</title>
 <meta name="description" content="Checkboxes, radio buttons, switches, toggle chips and selectable cards.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
-<!-- Every face, including the Material Icons placeholder glyph set, is
-     self-hosted from assets/fonts and declared in design_language.css.
+<!-- Every face is self-hosted from assets/fonts and declared in
+     design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
 <link rel="stylesheet" href="design_language.min.css">
 <script src="design_language.min.js" defer></script>
@@ -18,22 +18,22 @@
 
 <header class="topbar topbar-dynamic">
   <button class="button button-icon" type="button" data-drawer-open="site-drawer" aria-label="Open navigation">
-    <span class="icon">menu</span>
+    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
   </button>
   <span class="topbar-title">Selection</span>
   <div class="topbar-actions">
     <button class="button button-icon" type="button" data-theme-toggle data-theme-label aria-pressed="false">
-      <span class="icon">dark_mode</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
     </button>
   </div>
 </header>
 
 <aside class="drawer" id="site-drawer" data-open="false" aria-hidden="true" aria-label="Pages">
   <div class="drawer-header">
-    <span class="icon text-primary">widgets</span>
+    <svg class="icon text-primary" aria-hidden="true"><use href="assets/icons.svg#widgets"/></svg>
     <span class="text-heading-3 grow">Pages</span>
     <button class="button button-icon button-icon-sm" type="button" data-drawer-close aria-label="Close navigation">
-      <span class="icon">close</span>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
     </button>
   </div>
   <nav class="drawer-body" data-site-nav></nav>
@@ -228,7 +228,7 @@
             <p class="demo-label">As settings rows</p>
             <ul class="list list-bordered" style="background: var(--color-surface-sunken);">
               <li class="list-item list-item-two-line">
-                <span class="icon list-item-leading">wifi</span>
+                <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#wifi"/></svg>
                 <div class="list-item-text">
                   <p class="list-item-title">Wi-Fi</p>
                   <p class="list-item-subtitle">Connected to Studio-5G</p>
@@ -239,7 +239,7 @@
                 </label>
               </li>
               <li class="list-item list-item-two-line">
-                <span class="icon list-item-leading">bluetooth</span>
+                <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#bluetooth"/></svg>
                 <div class="list-item-text">
                   <p class="list-item-title">Bluetooth</p>
                   <p class="list-item-subtitle">No devices paired</p>
@@ -250,7 +250,7 @@
                 </label>
               </li>
               <li class="list-item list-item-two-line">
-                <span class="icon list-item-leading">dark_mode</span>
+                <svg class="icon list-item-leading" aria-hidden="true"><use href="assets/icons.svg#dark_mode"/></svg>
                 <div class="list-item-text">
                   <p class="list-item-title">Dark theme</p>
                   <p class="list-item-subtitle">Switches the whole site</p>
@@ -274,10 +274,10 @@
             <div>
               <p class="demo-label">Filter</p>
               <div class="chip-set">
-                <label class="choice-chip"><input type="checkbox" checked><span class="icon icon-sm">check</span> Available</label>
+                <label class="choice-chip"><input type="checkbox" checked><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Available</label>
                 <label class="choice-chip"><input type="checkbox"> On sale</label>
                 <label class="choice-chip"><input type="checkbox"> Free delivery</label>
-                <label class="choice-chip"><input type="checkbox" checked><span class="icon icon-sm">check</span> Highly rated</label>
+                <label class="choice-chip"><input type="checkbox" checked><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#check"/></svg> Highly rated</label>
                 <label class="choice-chip"><input type="checkbox"> New arrivals</label>
               </div>
             </div>
