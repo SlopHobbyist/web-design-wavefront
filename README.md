@@ -52,6 +52,24 @@ git config core.hooksPath tools/hooks
 
 Using the kit needs none of this. The tooling is only for building it.
 
+## Theme
+
+A page follows the system's light or dark setting until the visitor picks a theme with a `data-theme-toggle` button. The script remembers the choice, but it is deferred, so on its own it can apply the choice only after the page may already have been drawn: someone who picked the theme their system is not set to sees a flash of the other one.
+
+### Applying a stored theme before first paint (optional)
+
+Put this in a page's `<head>`, **above** the stylesheet's link:
+
+```html
+<script>try{const theme=localStorage.getItem('design-language-theme');if(theme)document.documentElement.setAttribute('data-theme',theme)}catch(e){}</script>
+```
+
+It has to be inline, which is why the kit cannot do this for you. A script in a file of its own would be one more request for the first paint to wait on. Below the stylesheet's link, an inline script waits for the stylesheet to arrive and holds up the rest of the page while it does.
+
+`design-language-theme` is the key the script stores the choice under. The theme button's icon is not part of this: it is whatever the markup says until the script runs.
+
+A site with a Content Security Policy that does not allow inline scripts has to allow this one, by its hash or with a nonce. A hash covers the exact text between the tags, so it changes if the line is edited or reformatted.
+
 ## Fonts
 
 The kit's three web fonts are in `assets/fonts`, and the stylesheet declares them. Linking the stylesheet is all a page has to do.

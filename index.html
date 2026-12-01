@@ -6,6 +6,10 @@
 <title>Overview — Design Language</title>
 <meta name="description" content="A framework-free component kit covering every element a web page is likely to need, rendered in the Wavefront design language.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2021'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%2393999f'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%232196f3'/%3E%3Crect x='7' y='20' width='11' height='4' rx='2' fill='%23535c65'/%3E%3C/svg%3E">
+<!-- Puts a stored theme in place before anything is drawn (README.md,
+     "Theme"). Keep it above the stylesheet: below it, it would wait for
+     the stylesheet to arrive. -->
+<script>try{const theme=localStorage.getItem('design-language-theme');if(theme)document.documentElement.setAttribute('data-theme',theme)}catch(e){}</script>
 <!-- Every face is self-hosted from assets/fonts and declared in
      design_language.css, and every icon is a symbol in assets/icons.svg.
      The kit makes no network requests to anything it does not ship. -->
@@ -137,7 +141,14 @@
         <div class="grid mt-5">
           <div class="col-6">
             <p class="demo-label">Page shell</p>
-            <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="shell-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="shell-snippet">&lt;link rel="stylesheet" href="design_language.min.css"&gt;
+            <pre class="code-block"><button class="button button-icon button-icon-sm code-copy" type="button" data-copy="shell-snippet" aria-label="Copy"><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#content_copy"/></svg></button><code id="shell-snippet">&lt;!-- Optional: a stored theme, before first paint --&gt;
+&lt;script&gt;
+  try {
+    const theme = localStorage.getItem('design-language-theme');
+    if (theme) document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+&lt;/script&gt;
+&lt;link rel="stylesheet" href="design_language.min.css"&gt;
 &lt;script src="design_language.min.js" defer&gt;&lt;/script&gt;
 
 &lt;body class="page"&gt;

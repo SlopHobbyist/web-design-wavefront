@@ -95,5 +95,21 @@ Noticed, not changed: the search box in the table toolbar on `data.html` still m
 
 ## 4. Apply a stored theme before first paint
 
+Status: done in Chromium. Firefox and Safari are still to be checked by hand.
+
 - Why: the script is deferred, and it is the script that reads the stored theme. On a first visit the page paints in the system theme and switches up to 200 ms later.
 - Fix: a few lines of inline script for the `<head>` that set `data-theme` from storage before anything is drawn. Document it as an optional snippet, since the kit cannot inline anything into a page on its own, and add it to the showcase pages.
+
+Done:
+
+- [x] A one-line inline script in the `<head>` of all sixteen showcase pages, above the stylesheet's link. Below the link it would wait for the stylesheet and hold up the parser.
+- [x] `README.md`, "Theme", documents it as optional, with where it goes and what a Content Security Policy needs. The page shell sample on the overview page has it too.
+- [x] Checked in Chrome on all sixteen pages, with the kit's script held back until the page had painted. With a stored choice opposite to the system theme (both ways round), the page used to be drawn in the system theme and then switch. It is now drawn in the stored one. With nothing stored, or with storage that throws, it follows the system as before, with no errors. The check was a one-off and is not in the repository.
+- [x] Timed `index`, `forms` and `interactions` with and without it (`bench.mjs load`, desktop, Fast 4G and Slow 4G, median of 5, nothing stored). Median first paint moved by 16 ms or less either way, and the ranges of the runs overlap. Each page is 0.2 KB more over the wire.
+
+Open:
+
+- [ ] Check it in Firefox and Safari.
+- [ ] The key, `design-language-theme`, is now written out in each page, in `README.md` and in the shell sample, as well as in the script. Renaming it means changing all of them.
+
+Noticed, not changed: the theme button's icon is whatever the markup says (a moon) until the script runs, so in the dark theme it still changes to a sun after the first paint.
