@@ -81,6 +81,19 @@ export function instrument(source, mode) {
   const timed = flush +
     'var __t0 = performance.now(); BEHAVIORS[name](root); ' +
     '(window.__behaviorTimes = window.__behaviorTimes || []).push([name, performance.now() - __t0, __t0 - __f0]);';
+  /* The behaviors hand what they need measured to a queue, which is run once
+     they have all finished (measured() in the script). It is timed the same
+     way: what the behaviors left for layout to do, and then the queue's own
+     reads, writes and the layouts between its stages. */
+  const queue = 'flushMeasured();';
+  if (source.split(queue).length !== 2) {
+    throw new Error('instrument(): expected exactly one "flushMeasured();" in design_language.js');
+  }
+  const at = source.indexOf(queue);
+  const timedQueue = flush +
+    'var __m0 = performance.now(); flushMeasured(); ' +
+    '(window.__measureTimes = window.__measureTimes || []).push([__m0, performance.now() - __m0, __m0 - __f0]);';
+  source = source.slice(0, at) + timedQueue + source.slice(at + queue.length);
   return 'performance.mark("wf-script-start");\n' +
     source.replace(call, timed) +
     '\nperformance.mark("wf-script-end");\n';

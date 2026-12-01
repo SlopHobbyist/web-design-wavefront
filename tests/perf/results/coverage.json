@@ -1,7 +1,7 @@
 {
  "mode": "coverage",
  "env": {
-  "date": "2026-12-01T07:47:15.490Z",
+  "date": "2026-12-01T19:36:15.626Z",
   "browser": "Chrome/158.0.8127.37",
   "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
   "cores": 24,
@@ -16,8 +16,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 99669
+     "bytes": 323981,
+     "used": 105413
     }
    ],
    "css": [
@@ -35,8 +35,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 95877
+     "bytes": 323981,
+     "used": 100880
     }
    ],
    "css": [
@@ -54,8 +54,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 89709
+     "bytes": 323981,
+     "used": 94712
     }
    ],
    "css": [
@@ -73,8 +73,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 97735
+     "bytes": 323981,
+     "used": 102738
     }
    ],
    "css": [
@@ -92,8 +92,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 92081
+     "bytes": 323981,
+     "used": 97084
     }
    ],
    "css": [
@@ -111,8 +111,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 159134
+     "bytes": 323981,
+     "used": 144187
     }
    ],
    "css": [
@@ -120,8 +120,8 @@
      "path": "/design_language.css",
      "bytes": 326051,
      "totalRules": 1496,
-     "usedRules": 271,
-     "usedBytes": 64617
+     "usedRules": 228,
+     "usedBytes": 57279
     }
    ]
   },
@@ -130,8 +130,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 89889
+     "bytes": 323981,
+     "used": 94892
     }
    ],
    "css": [
@@ -149,8 +149,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 89153
+     "bytes": 323981,
+     "used": 94156
     }
    ],
    "css": [
@@ -168,8 +168,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 159463
+     "bytes": 323981,
+     "used": 146477
     }
    ],
    "css": [
@@ -177,8 +177,8 @@
      "path": "/design_language.css",
      "bytes": 326051,
      "totalRules": 1496,
-     "usedRules": 320,
-     "usedBytes": 75682
+     "usedRules": 280,
+     "usedBytes": 69069
     }
    ]
   },
@@ -187,8 +187,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 89977
+     "bytes": 323981,
+     "used": 94980
     }
    ],
    "css": [
@@ -206,8 +206,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 89814
+     "bytes": 323981,
+     "used": 94817
     }
    ],
    "css": [
@@ -225,8 +225,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 94383
+     "bytes": 323981,
+     "used": 99379
     }
    ],
    "css": [
@@ -244,8 +244,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 94797
+     "bytes": 323981,
+     "used": 100615
     }
    ],
    "css": [
@@ -263,8 +263,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 115005
+     "bytes": 323981,
+     "used": 116568
     }
    ],
    "css": [
@@ -272,8 +272,8 @@
      "path": "/design_language.css",
      "bytes": 326051,
      "totalRules": 1496,
-     "usedRules": 374,
-     "usedBytes": 80436
+     "usedRules": 363,
+     "usedBytes": 78657
     }
    ]
   },
@@ -282,8 +282,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 91107
+     "bytes": 323981,
+     "used": 96110
     }
    ],
    "css": [
@@ -301,8 +301,8 @@
    "js": [
     {
      "path": "/design_language.js",
-     "bytes": 315237,
-     "used": 90085
+     "bytes": 323981,
+     "used": 95088
     }
    ],
    "css": [
@@ -320,8 +320,8 @@
   "js": [
    {
     "path": "/design_language.js",
-    "bytes": 315237,
-    "used": 198130
+    "bytes": 323981,
+    "used": 188174
    }
   ],
   "css": [
@@ -329,8 +329,8 @@
     "path": "/design_language.css",
     "bytes": 326051,
     "totalRules": 1496,
-    "usedRules": 1041,
-    "usedBytes": 168594
+    "usedRules": 1004,
+    "usedBytes": 162557
    }
   ]
  }

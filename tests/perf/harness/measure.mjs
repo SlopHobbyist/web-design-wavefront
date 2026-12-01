@@ -126,6 +126,9 @@ const COLLECT = `(() => {
     domNodes: document.getElementsByTagName('*').length,
     scrollbars: document.querySelectorAll('.scrollbar').length,
     behaviorTimes: window.__behaviorTimes || null,
+    /* Only the queue init() ran; popovers are placed again through it on
+       load and when the fonts land, after the script's own run is over. */
+    measureTimes: (window.__measureTimes || []).filter((row) => end === null || row[0] < end),
     scriptRun: start !== null && end !== null ? end - start : null
   };
 })()`;
@@ -250,6 +253,7 @@ function summariseLoad(page, renderer) {
     lcpElement: page.lcpElement,
     shifts: page.shifts,
     behaviorTimes: page.behaviorTimes,
+    measureTimes: page.measureTimes,
     scriptRun: page.scriptRun,
     resources: page.resources
   };

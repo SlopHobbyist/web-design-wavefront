@@ -2,7 +2,7 @@
 /* Where a page's style and layout time goes, from a Chrome trace.
 
      node tests/perf/profile-style.mjs [--pages a,b] [--cpu 4] [--runs 3]
-                                       [--selectors] [--kit source|min]
+                                       [--selectors] [--forced] [--kit source|min]
                                        [--attr 'data-x="y"'] [--json out.json]
 
    Loads each page at the desktop viewport with the CPU slowed down, records a
@@ -15,6 +15,14 @@
    slows style recalculation down several times over, so read that table for
    which selectors cost the most relative to each other, and the first table
    for how long things take.
+
+   --forced lists the style and layout passes the script asked for, by reading
+   a property that needs the page laid out, with the line that read it. The
+   browser would otherwise lay the page out once, on its way to the next
+   frame; a script that writes to the page between two such reads has it done
+   again each time. Use it with --kit source, so the lines are the readable
+   file's. With --json the passes are also written out in the order they
+   happened.
 
    --attr adds an attribute to every page's <html>, for an A/B run such as
    --attr 'data-scrollbar="off"'. --root serves the pages from another
@@ -72,7 +80,9 @@ async function trace(client, url, withSelectors) {
   const stop = client.onEvent((message) => {
     if (message.method === 'Tracing.dataCollected') events.push(...message.params.value);
   });
-  const categories = withSelectors ? [...BASE_CATEGORIES, 'disabled-by-default-blink.debug'] : BASE_CATEGORIES;
+  const categories = [...BASE_CATEGORIES];
+  if (withSelectors) categories.push('disabled-by-default-blink.debug');
+  if (options.forced) categories.push('disabled-by-default-devtools.timeline.stack');
   await client.send('Tracing.start', {
     transferMode: 'ReportEvents',
     traceConfig: { includedCategories: categories, recordMode: 'recordAsMuchAsPossible' }
@@ -146,6 +156,7 @@ function selfTimes(events, thread) {
   list.sort((a, b) => a.ts - b.ts || b.end - a.end);
   const totals = {};
   const passes = { style: [], layout: [] };
+  const forced = [];
   const stack = [];
   const credit = (node) => {
     const kind = KIND_OF.get(node.name);
@@ -165,10 +176,35 @@ function selfTimes(events, thread) {
     }
     if (node.name === 'UpdateLayoutTree') passes.style.push({ ts: node.ts, ms: (node.end - node.ts) / 1000, elements: node.args?.elementCount ?? node.args?.data?.elementCount });
     if (node.name === 'Layout') passes.layout.push({ ts: node.ts, ms: (node.end - node.ts) / 1000, dirty: node.args?.beginData?.dirtyObjects, total: node.args?.beginData?.totalObjects });
+    /* A style or layout pass with script somewhere above it was asked for by
+       that script, by reading a property that needs it, rather than run by
+       the browser on its way to a frame. */
+    if ((node.name === 'UpdateLayoutTree' || node.name === 'Layout') && stack.some((s) => KIND_OF.get(s.name) === 'script')) {
+      /* One read that needs both is recorded as two passes, a style pass and
+         then a layout, at the same line. */
+      const frames = node.args?.beginData?.stackTrace || node.args?.data?.stackTrace || [];
+      forced.push({ kind: node.name === 'Layout' ? 'layout' : 'style', ts: node.ts, ms: (node.end - node.ts) / 1000, frames });
+    }
     stack.push(node);
   }
   while (stack.length) credit(stack.pop());
-  return { totals, passes };
+  return { totals, passes, forced };
+}
+
+/* Forced passes grouped by where in the kit's script they were asked for.
+   Chrome records the innermost frame only: the function and the line. */
+function forcedBySite(forced) {
+  const by = new Map();
+  for (const pass of forced) {
+    const frame = pass.frames.find((fr) => /design_language(\.min)?\.js/.test(fr.url || '')) || pass.frames[0];
+    const key = frame ? `${frame.functionName || '(anonymous)'}:${frame.lineNumber}` : '(no stack)';
+    const row = by.get(key) || { site: key, ms: 0, count: 0, style: 0, layout: 0 };
+    row.ms += pass.ms;
+    row.count++;
+    row[pass.kind] += pass.ms;
+    by.set(key, row);
+  }
+  return [...by.values()].sort((a, b) => b.ms - a.ms);
 }
 
 function selectorStats(events, thread) {
@@ -219,6 +255,18 @@ try {
     console.log('largest style passes: ' + top(mid.passes.style, 5).map((p) => `${f(p.ms)}ms/${p.elements ?? '?'}el @${f((p.ts - t0) / 1000)}`).join(', '));
     console.log('largest layouts:      ' + top(mid.passes.layout, 5).map((p) => `${f(p.ms)}ms/${p.dirty ?? '?'} of ${p.total ?? '?'} @${f((p.ts - t0) / 1000)}`).join(', '));
     console.log(`style passes ${mid.passes.style.length}, layouts ${mid.passes.layout.length}`);
+
+    if (options.forced) {
+      const sites = forcedBySite(mid.forced);
+      const all = mid.forced.reduce((s, p) => s + p.ms, 0);
+      entry.forced = sites;
+      entry.forcedPasses = mid.forced;
+      console.log(`forced from script: ${f(all)} ms in ${mid.forced.length} passes`);
+      console.log('      ms  passes   style  layout  asked for at');
+      for (const r of sites.slice(0, Number(options.top || 30))) {
+        console.log(`  ${f(r.ms).padStart(6)}  ${String(r.count).padStart(6)}  ${f(r.style).padStart(6)}  ${f(r.layout).padStart(6)}  ${r.site}`);
+      }
+    }
 
     if (options.selectors) {
       const events = await trace(browser.client, url, true);

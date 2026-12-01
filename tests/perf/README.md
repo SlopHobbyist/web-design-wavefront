@@ -23,11 +23,22 @@ node tests/perf/report.mjs --write                   # regenerate the tables in 
 
 `compare` needs the other frameworks installed first; see below.
 
-`profile-style.mjs` is not part of the tables. It records a Chrome trace of each page load (desktop viewport, 4× CPU) and splits the main thread's time into style recalculation, layout, script and paint, with the largest single style and layout passes. `--selectors` also ranks the stylesheet's selectors by matching time; recording that slows style down several times over, so read it for which selectors cost the most relative to each other. `--root <dir>` serves the pages from another directory, such as a copy of the repository with one change in it, and `--attr 'data-scrollbar="off"'` adds an attribute to each page's `<html>`:
+`profile-style.mjs` is not part of the tables. It records a Chrome trace of each page load (desktop viewport, 4× CPU) and splits the main thread's time into style recalculation, layout, script and paint, with the largest single style and layout passes. `--selectors` also ranks the stylesheet's selectors by matching time; recording that slows style down several times over, so read it for which selectors cost the most relative to each other. `--forced` lists the style and layout passes the script asked for by reading a property that needs the page laid out, and the line of the script that read it; run it with `--kit source` so the lines are the readable file's. `--root <dir>` serves the pages from another directory, such as a copy of the repository with one change in it, and `--attr 'data-scrollbar="off"'` adds an attribute to each page's `<html>`:
 
 ```sh
 node tests/perf/profile-style.mjs --pages index,forms,interactions --selectors
+node tests/perf/profile-style.mjs --pages forms,interactions --kit source --forced
 ```
+
+`compare-layout.mjs` is not a benchmark. It answers the question every change made for speed has to answer first: does each page still lay out as it did? It loads every showcase page from a copy of the repository without the change and from the working tree, and compares every element's class, inline style, box, scroll position and state, then opens and closes each popover in turn and compares again. It exits 1 if anything differs. The top of the file says what it cannot see.
+
+```sh
+mkdir ../before && git archive HEAD | tar -x -C ../before
+node tests/perf/compare-layout.mjs --before ../before            # every page, at 1350 and 412 px
+node tests/perf/compare-layout.mjs --before ../before --pages forms,interactions --rtl
+```
+
+To time a change, use the same copy: run its own `tests/perf/bench.mjs` and the working tree's alternately in one session. Numbers from an earlier session drift by tens of milliseconds on the same machine, which is more than most changes are worth.
 
 ### Full files or minified files
 

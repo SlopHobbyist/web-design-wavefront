@@ -404,8 +404,14 @@ async function runBreakdown(options) {
         scriptMs: median(plain.map((s) => s.scriptMs)),
         /* The page's first style and layout pass, forced before any behavior. */
         firstLayout: median(flushed.map((s) => (s.behaviorTimes && s.behaviorTimes[0] ? s.behaviorTimes[0][2] : 0))),
-        /* Layout that one behavior invalidated and the next had to redo. */
-        relayout: median(flushed.map((s) => (s.behaviorTimes || []).slice(1).reduce((sum, row) => sum + row[2], 0))),
+        /* Laying out what the behaviors wrote. Settled after each one here;
+           as shipped it is one pass, when the queue below first reads. */
+        relayout: median(flushed.map((s) => (s.behaviorTimes || []).slice(1).reduce((sum, row) => sum + row[2], 0) +
+          (s.measureTimes || []).reduce((sum, row) => sum + row[2], 0))),
+        /* The queue of measurements the behaviors left: its reads, its
+           writes and a layout between its stages. The scrollbars' search for
+           scrollers runs here, at the last stage. */
+        measuring: median(flushed.map((s) => (s.measureTimes || []).reduce((sum, row) => sum + row[1], 0))),
         behaviorsTotal: median(flushed.map((s) => (s.behaviorTimes || []).reduce((sum, row) => sum + row[1], 0))),
         behaviors
       });
@@ -417,9 +423,9 @@ async function runBreakdown(options) {
 
   console.log(`\n\n### Script start-up — ${profile.label}, median of ${runs}\n`);
   console.log(table(
-    ['Page', 'DOM nodes', 'Script run ms', 'First layout ms', 'Re-layout between behaviors ms', 'Behaviors ms', 'Slowest behaviors (ms)'],
+    ['Page', 'DOM nodes', 'Script run ms', 'First layout ms', 'Layout of what behaviors wrote ms', 'Measuring ms', 'Behaviors ms', 'Slowest behaviors (ms)'],
     results.entries.map((e) => [
-      e.page, e.domNodes, ms(e.scriptRun), ms(e.firstLayout), ms(e.relayout), ms(e.behaviorsTotal),
+      e.page, e.domNodes, ms(e.scriptRun), ms(e.firstLayout), ms(e.relayout), ms(e.measuring), ms(e.behaviorsTotal),
       e.behaviors.slice(0, 5).map((b) => `${b.name} ${b.ms.toFixed(1)}`).join(', ')
     ])
   ));

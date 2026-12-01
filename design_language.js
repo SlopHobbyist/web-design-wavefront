@@ -131,6 +131,76 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  /* =========================================================== measuring */
+  /* Asking the browser where something is makes it lay the page out there
+     and then, if anything has been written to the page since it last did. A
+     behavior that writes, measures, and writes what it measured is harmless
+     alone. Fifty of them in a row at start-up are fifty layouts where one
+     would do: loading the forms page the script asked for some 90 style and
+     layout passes, and the interactions page 150, where each now asks for
+     under 20.
+
+     So a measurement that can wait is handed to measured() as two halves:
+     one that only reads, and one that only writes what was read. Inside
+     batchMeasured() the halves are held back until everything else has run,
+     and then every read happens before any write. Anywhere else they run on
+     the spot, one after the other, exactly as if written inline, which is
+     what an event handler wants.
+
+     The stage is for measurements that depend on other measurements. A
+     popover is placed from where its anchor sits, and its anchor moves when a
+     textarea above it grows to fit its text; so everything at one stage is
+     read and written before anything at the next is read. Each stage in use
+     costs one layout. A write may ask for another measurement, at its own
+     stage or a later one. */
+  var MEASURE_CONTENT = 0;    /* sizes content in the flow of the page */
+  var MEASURE_OVERLAY = 1;    /* places something over it; +1 per nesting */
+  var MEASURE_LAST = 1000;    /* wants the page as everything else left it */
+
+  var measureQueue = null;
+
+  function measured(stage, read, write) {
+    if (measureQueue) { measureQueue.push({ stage: stage, read: read, write: write }); return; }
+    var value = read();
+    if (write) write(value);
+  }
+
+  function flushMeasured() {
+    while (measureQueue.length) {
+      var stage = Infinity;
+      measureQueue.forEach(function (job) { if (job.stage < stage) stage = job.stage; });
+      var jobs = [], later = [];
+      measureQueue.forEach(function (job) { (job.stage === stage ? jobs : later).push(job); });
+      measureQueue = later;
+      jobs.forEach(function (job) {
+        try { job.value = job.read(); } catch (error) {
+          job.write = null;
+          console.error('[design-language] a measurement failed', error);
+        }
+      });
+      jobs.forEach(function (job) {
+        if (!job.write) return;
+        try { job.write(job.value); } catch (error) {
+          console.error('[design-language] a measurement failed', error);
+        }
+      });
+    }
+  }
+
+  /* Runs work with its measurements batched. Nested calls join the outer
+     batch, so a behavior that wires up a subtree of its own from inside
+     init() does not flush halfway through. */
+  function batchMeasured(work) {
+    if (measureQueue) { work(); return; }
+    measureQueue = [];
+    try {
+      work();
+      flushMeasured();
+    } finally {
+      measureQueue = null;
+    }
+  }
+
   /* ========================================================== direction */
   /* CSS mirrors a right-to-left layout on its own, but a key event does not:
      ArrowRight is a physical key and always will be. In a mirrored layout the
@@ -532,37 +602,24 @@
     pop.style.marginInlineEnd = '';
 
     var gutter = 8;
-    /* clientWidth, not innerWidth: the latter counts the scrollbar, which is
-       not space anything can be placed in. */
-    var viewWidth = document.documentElement.clientWidth;
-    var viewHeight = document.documentElement.clientHeight;
-    var rect = pop.getBoundingClientRect();
+    var viewWidth, viewHeight;
 
-    /* Flip to the opposite side, but only if there is actually more room
-       there — flipping into an even smaller gap helps nobody. */
-    if (preferred.indexOf('bottom') === 0 && rect.bottom > viewHeight - gutter && rect.top > rect.height) {
-      pop.classList.remove('popover-' + preferred);
-      pop.classList.add('popover-' + preferred.replace('bottom', 'top'));
-    } else if (preferred.indexOf('top') === 0 && rect.top < gutter) {
-      pop.classList.remove('popover-' + preferred);
-      pop.classList.add('popover-' + preferred.replace('top', 'bottom'));
-    } else if (preferred === 'end' && rect.right > viewWidth - gutter) {
-      pop.classList.remove('popover-end');
-      pop.classList.add('popover-start');
-    } else if (preferred === 'start' && rect.left < gutter) {
-      pop.classList.remove('popover-start');
-      pop.classList.add('popover-end');
+    /* A popover inside another popover moves when the outer one is placed,
+       so it is measured a stage later. */
+    var stage = MEASURE_OVERLAY;
+    for (var outer = pop.parentElement; outer; outer = outer.parentElement) {
+      if (outer.classList.contains('popover')) stage++;
     }
 
-    /* Then slide it along the other axis so it sits inside the viewport. An
+    /* Slides it along the other axis so it sits inside the viewport. An
        anchor near the edge of a narrow screen would otherwise push a popover
        off it — and since the popover is absolutely positioned, that widens
        the page rather than being clipped. */
-    rect = pop.getBoundingClientRect();
-    var shift = 0;
-    if (rect.right > viewWidth - gutter) shift = (viewWidth - gutter) - rect.right;
-    else if (rect.left < gutter) shift = gutter - rect.left;
-    if (shift) {
+    function slide(rect) {
+      var shift = 0;
+      if (rect.right > viewWidth - gutter) shift = (viewWidth - gutter) - rect.right;
+      else if (rect.left < gutter) shift = gutter - rect.left;
+      if (!shift) return;
       /* Which margin moves it depends on the edge it is pinned to: an element
          pinned by its end edge ignores a start margin entirely. */
       var pinnedToEnd = pop.classList.contains('popover-bottom-end') ||
@@ -571,6 +628,38 @@
       if (pinnedToEnd) pop.style.marginInlineEnd = (-shift) + 'px';
       else pop.style.marginInlineStart = shift + 'px';
     }
+
+    function box() { return pop.getBoundingClientRect(); }
+
+    measured(stage, function () {
+      /* clientWidth, not innerWidth: the latter counts the scrollbar, which
+         is not space anything can be placed in. */
+      viewWidth = document.documentElement.clientWidth;
+      viewHeight = document.documentElement.clientHeight;
+      return box();
+    }, function (rect) {
+      /* Flip to the opposite side, but only if there is actually more room
+         there — flipping into an even smaller gap helps nobody. */
+      var flipped = true;
+      if (preferred.indexOf('bottom') === 0 && rect.bottom > viewHeight - gutter && rect.top > rect.height) {
+        pop.classList.remove('popover-' + preferred);
+        pop.classList.add('popover-' + preferred.replace('bottom', 'top'));
+      } else if (preferred.indexOf('top') === 0 && rect.top < gutter) {
+        pop.classList.remove('popover-' + preferred);
+        pop.classList.add('popover-' + preferred.replace('top', 'bottom'));
+      } else if (preferred === 'end' && rect.right > viewWidth - gutter) {
+        pop.classList.remove('popover-end');
+        pop.classList.add('popover-start');
+      } else if (preferred === 'start' && rect.left < gutter) {
+        pop.classList.remove('popover-start');
+        pop.classList.add('popover-end');
+      } else {
+        flipped = false;
+      }
+      /* Only a flip moves it, so only a flip needs it measured again. */
+      if (flipped) measured(stage, box, slide);
+      else slide(rect);
+    });
   }
 
   function popoverTrigger(pop) {
@@ -582,6 +671,9 @@
   function openPopover(pop) {
     if (!pop || pop.dataset.open === 'true') return;
     closeAllPopovers(pop);
+    /* Fired before it is measured, so a panel that waits to be asked for
+       (see drawWhenShown) is in it by the time it is placed. */
+    pop.dispatchEvent(new CustomEvent('ui:beforeopen', { bubbles: false }));
     placePopover(pop);
     pop.dataset.open = 'true';
     var trigger = popoverTrigger(pop);
@@ -609,6 +701,36 @@
   function closeAllPopovers(except) {
     $$('.popover[data-open="true"]').forEach(function (pop) {
       if (pop !== except) closePopover(pop, { restoreFocus: false });
+    });
+  }
+
+  /* Draws a picker's panel: now, if it is on show, and otherwise when the
+     popover it sits in is first about to open.
+
+     A calendar is fifty-odd elements and a set of time columns eighty, and
+     every one of them used to be built, styled and laid out at start-up, in
+     a popover nobody had opened and most visitors never would. On the two
+     pages here with the most pickers, a third of the document was that. A
+     closed popover keeps its box (see placePopover), so the browser laid all
+     of it out again whenever the fonts landed or the theme changed.
+
+     The value in the field does not wait: each picker commits it at start-up
+     as before. Only the panel does, and it is in place before the popover is
+     measured, so it opens where it always did. A panel that is not in a
+     popover, or whose popover the markup has open already, is drawn straight
+     away. */
+  function drawWhenShown(host, draw) {
+    var pop = host.closest('.popover');
+    if (!pop || pop.dataset.open === 'true') { draw(); return; }
+    var drawn = false;
+    on(pop, 'ui:beforeopen', function () {
+      if (drawn) return;
+      drawn = true;
+      draw();
+      /* A panel may hold scrollers, as the time columns are. Claimed now
+         rather than when the page is next searched for new ones, so their
+         bars are there on the first frame. */
+      Scrollbars.init(host);
     });
   }
 
@@ -2276,10 +2398,46 @@
     }
 
     return {
-      init: function (root) { start(); scan(root); },
+      /* After everything else at start-up has been written and placed: a bar
+         is drawn from where its scroller ends up, and the observers started
+         here would otherwise report the other behaviors' markup as new. */
+      init: function (root) {
+        measured(MEASURE_LAST, function () { start(); scan(root); });
+      },
       refresh: refresh
     };
   })();
+
+  /* The underline under the selected tab is as wide as the tab, so it has to
+     be measured again when the tab changes width: on the frame after
+     start-up, when the window is resized, and when the web fonts land. It
+     used to miss the last of those, and sat a pixel or two off under text
+     that had changed face since, until the next resize. Every tab list on the
+     page is measured from one layout, where each used to ask for its own. */
+  var tabIndicators = [];
+  var tabIndicatorsFrame = 0;
+  var tabIndicatorsWatched = false;
+
+  function replaceTabIndicators() {
+    if (tabIndicatorsFrame) return;
+    tabIndicatorsFrame = window.requestAnimationFrame(function () {
+      tabIndicatorsFrame = 0;
+      batchMeasured(function () {
+        tabIndicators.forEach(function (place) { place(); });
+      });
+    });
+  }
+
+  function watchTabIndicators() {
+    if (!tabIndicators.length) return;
+    replaceTabIndicators();
+    if (tabIndicatorsWatched) return;
+    tabIndicatorsWatched = true;
+    on(window, 'resize', replaceTabIndicators);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(replaceTabIndicators);
+    }
+  }
 
   var BEHAVIORS = {
 
@@ -2336,8 +2494,12 @@
         }
 
         function moveIndicator(tab) {
-          indicator.style.width = tab.offsetWidth + 'px';
-          indicator.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+          measured(MEASURE_CONTENT, function () {
+            return { width: tab.offsetWidth, left: tab.offsetLeft };
+          }, function (box) {
+            indicator.style.width = box.width + 'px';
+            indicator.style.transform = 'translateX(' + box.left + 'px)';
+          });
         }
 
         function select(tab) {
@@ -2370,13 +2532,14 @@
         list.setAttribute('role', 'tablist');
         var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
         select(initial);
-        /* Fonts and layout settle after first paint; re-measure then. */
-        window.requestAnimationFrame(function () { moveIndicator(initial); });
-        on(window, 'resize', function () {
+        /* Measured again whenever the tabs may have changed size under it:
+           see replaceTabIndicators. */
+        tabIndicators.push(function () {
           var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
           if (current) moveIndicator(current);
         });
       });
+      watchTabIndicators();
     },
 
     /* data-menu="id" anchors a .menu to its trigger; outside click or Escape
@@ -2479,7 +2642,9 @@
         if (!claim(area, 'Autosize')) return;
         function resize() {
           area.style.height = 'auto';
-          area.style.height = area.scrollHeight + 'px';
+          measured(MEASURE_CONTENT, function () { return area.scrollHeight; }, function (height) {
+            area.style.height = height + 'px';
+          });
         }
         on(area, 'input', resize);
         resize();
@@ -2775,7 +2940,11 @@
     stickyBar: function (root) {
       $$('.topbar-dynamic', root).forEach(function (bar) {
         if (!claim(bar, 'Sticky')) return;
-        function update() { bar.classList.toggle('is-stuck', window.scrollY > 4); }
+        function update() {
+          measured(MEASURE_CONTENT, function () { return window.scrollY > 4; }, function (stuck) {
+            bar.classList.toggle('is-stuck', stuck);
+          });
+        }
         on(window, 'scroll', update, { passive: true });
         update();
       });
@@ -3779,7 +3948,7 @@
           });
         }
 
-        render();
+        drawWhenShown(host, render);
         commit();
       });
     },
@@ -3832,10 +4001,14 @@
         function revealInColumn(option) {
           var list = option.closest('.time-column');
           if (!list) return;
-          var listBox = list.getBoundingClientRect();
-          var optionBox = option.getBoundingClientRect();
-          list.scrollTop += (optionBox.top - listBox.top)
-                          - (list.clientHeight - optionBox.height) / 2;
+          measured(MEASURE_CONTENT, function () {
+            var listBox = list.getBoundingClientRect();
+            var optionBox = option.getBoundingClientRect();
+            return list.scrollTop + (optionBox.top - listBox.top)
+                                  - (list.clientHeight - optionBox.height) / 2;
+          }, function (top) {
+            list.scrollTop = top;
+          });
         }
 
         /* The columns are built ONCE and then only re-marked.
@@ -3947,7 +4120,7 @@
 
         if (pop) on(pop, 'ui:open', render);
 
-        render();
+        drawWhenShown(host, render);
         commit();
       });
     },
@@ -4169,7 +4342,7 @@
 
         if (pop) on(pop, 'ui:open', render);
 
-        render();
+        drawWhenShown(host, render);
         commit();
       });
     },
@@ -4444,7 +4617,7 @@
           });
         }
 
-        render();
+        drawWhenShown(host, render);
         commit();
       });
     },
@@ -4625,37 +4798,44 @@
           host.appendChild(sliderRow('Saturation', 1, 100, function (v) { return v + '%'; }));
           host.appendChild(sliderRow('Lightness', 2, 100, function (v) { return v + '%'; }));
 
-          var palette = presets();
-          if (palette.length) {
-            var heading = document.createElement('p');
-            heading.className = 'color-panel-heading';
-            heading.textContent = 'From the palette';
-            host.appendChild(heading);
+          /* The palette is read off the page's computed style, which is a
+             measurement like any other: see measured(). If the panel has
+             been drawn again by the time it comes back, that one has its own
+             on the way. */
+          var drawing = host.firstChild;
+          measured(MEASURE_CONTENT, presets, function (palette) {
+            if (host.firstChild !== drawing) return;
+            if (palette.length) {
+              var heading = document.createElement('p');
+              heading.className = 'color-panel-heading';
+              heading.textContent = 'From the palette';
+              host.appendChild(heading);
 
-            var grid = document.createElement('div');
-            grid.className = 'color-swatches';
-            grid.setAttribute('role', 'group');
-            grid.setAttribute('aria-label', 'Palette colors');
-            palette.forEach(function (hex) {
-              var button = document.createElement('button');
-              button.type = 'button';
-              button.className = 'color-swatch';
-              button.setAttribute('data-value', hex);
-              button.setAttribute('aria-label', hex);
-              button.setAttribute('aria-pressed', String(hex === current));
-              button.style.background = hex;
-              button.style.color = contrastInk(hex);
-              on(button, 'click', function () {
-                commit(hex);
-                paintTracks();
-                refresh();
+              var grid = document.createElement('div');
+              grid.className = 'color-swatches';
+              grid.setAttribute('role', 'group');
+              grid.setAttribute('aria-label', 'Palette colors');
+              palette.forEach(function (hex) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'color-swatch';
+                button.setAttribute('data-value', hex);
+                button.setAttribute('aria-label', hex);
+                button.setAttribute('aria-pressed', String(hex === current));
+                button.style.background = hex;
+                button.style.color = contrastInk(hex);
+                on(button, 'click', function () {
+                  commit(hex);
+                  paintTracks();
+                  refresh();
+                });
+                grid.appendChild(button);
               });
-              grid.appendChild(button);
-            });
-            host.appendChild(grid);
-          }
+              host.appendChild(grid);
+            }
 
-          refresh();
+            refresh();
+          });
         }
 
         if (field) {
@@ -4674,7 +4854,7 @@
         if (pop) on(pop, 'ui:open', render);
 
         swatches.forEach(function (node) { node.style.background = current; });
-        render();
+        drawWhenShown(host, render);
         commit(current);
       });
     },
@@ -5874,7 +6054,11 @@
 
         /* Without this, Enter produces a <div> in Chromium and a <br> run in
            Safari; with it, all three engines produce paragraphs. */
-        try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
+        measured(MEASURE_CONTENT, function () {
+          /* Not a measurement, but the browser lays the page out before it
+             runs any command, as it does for the queries in refresh(). */
+          try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
+        });
 
         var BLOCKS = { h2: 'H2', h3: 'H3', p: 'P', blockquote: 'BLOCKQUOTE', pre: 'PRE' };
 
@@ -5891,19 +6075,26 @@
            was rather than reporting a wrong state. */
         function refresh() {
           if (!bar) return;
-          $$('[data-command]', bar).forEach(function (button) {
-            var command = button.getAttribute('data-command');
-            var value = button.getAttribute('data-command-value');
-            var active = false;
-            try {
-              if (command === 'formatBlock') {
-                var block = String(document.queryCommandValue('formatBlock') || '').toUpperCase();
-                active = block === BLOCKS[String(value).toLowerCase()];
-              } else {
-                active = document.queryCommandState(command);
-              }
-            } catch (e) { return; }
-            button.setAttribute('aria-pressed', String(!!active));
+          var buttons = $$('[data-command]', bar);
+          /* Every state is asked for before any button is marked. Each query
+             lays the page out first if it has changed, and marking a button
+             changes it. */
+          measured(MEASURE_CONTENT, function () {
+            return buttons.map(function (button) {
+              var command = button.getAttribute('data-command');
+              var value = button.getAttribute('data-command-value');
+              try {
+                if (command === 'formatBlock') {
+                  var block = String(document.queryCommandValue('formatBlock') || '').toUpperCase();
+                  return block === BLOCKS[String(value).toLowerCase()];
+                }
+                return !!document.queryCommandState(command);
+              } catch (e) { return null; }
+            });
+          }, function (states) {
+            buttons.forEach(function (button, index) {
+              if (states[index] !== null) button.setAttribute('aria-pressed', String(states[index]));
+            });
           });
         }
 
@@ -7053,7 +7244,9 @@
     placementQueued = true;
     window.requestAnimationFrame(function () {
       placementQueued = false;
-      $$('.popover').forEach(placePopover);
+      /* Together, so that all of them are measured from one layout and not
+         from one each. */
+      batchMeasured(function () { $$('.popover').forEach(placePopover); });
     });
   }
   on(window, 'resize', replaceAllPopovers);
@@ -7130,12 +7323,16 @@
 
   function init(root) {
     root = root || document;
-    GENERATORS.forEach(function (name) {
-      if (BEHAVIORS[name]) runBehavior(name, root);
-    });
-    Object.keys(BEHAVIORS).forEach(function (name) {
-      if (GENERATORS.indexOf(name) > -1) return;
-      runBehavior(name, root);
+    /* Every behavior writes what it has to first; what they need measured is
+       read afterwards, from one layout per stage. See measured(). */
+    batchMeasured(function () {
+      GENERATORS.forEach(function (name) {
+        if (BEHAVIORS[name]) runBehavior(name, root);
+      });
+      Object.keys(BEHAVIORS).forEach(function (name) {
+        if (GENERATORS.indexOf(name) > -1) return;
+        runBehavior(name, root);
+      });
     });
   }
 

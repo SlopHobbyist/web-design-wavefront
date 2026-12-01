@@ -197,12 +197,15 @@ if (runtime) {
 if (breakdown) {
   say(`### Script start-up (${breakdown.profile})`);
   say('"Script run" is the top of `design_language.js` to the end of `UI.init()`. "First layout" is the ' +
-    'page\'s first style and layout pass, which the script forces by reading geometry. "Behaviors" is what is left ' +
-    'when each behavior is charged only for its own work.');
+    'page\'s first style and layout pass, which the script forces by reading geometry. "Layout of what behaviors ' +
+    'wrote" is laying out the markup and attributes the behaviors add. "Measuring" is the queue of measurements ' +
+    'they leave for the end: its reads, its writes, a layout between its stages, and the scrollbars\' search for ' +
+    'scrollers. "Behaviors" is what is left when each behavior is charged only for its own work.');
   say(table(
-    ['Page', 'DOM nodes', 'Script run', 'First layout', 'Re-layout between behaviors', 'Behaviors', 'Slowest behaviors'],
+    ['Page', 'DOM nodes', 'Script run', 'First layout', 'Layout of what behaviors wrote', 'Measuring', 'Behaviors', 'Slowest behaviors'],
     breakdown.entries.map((e) => [
-      e.page.replace('.html', ''), e.domNodes, ms(e.scriptRun), ms(e.firstLayout), ms(e.relayout), ms(e.behaviorsTotal),
+      e.page.replace('.html', ''), e.domNodes, ms(e.scriptRun), ms(e.firstLayout), ms(e.relayout),
+      e.measuring === undefined ? '–' : ms(e.measuring), ms(e.behaviorsTotal),
       e.behaviors.slice(0, 4).map((b) => `${b.name} ${b.ms.toFixed(0)}`).join(', ')
     ])
   ));

@@ -25,7 +25,7 @@ Open:
 - [x] The showcase tables in `TESTING.md` were measured again against the minified files on 2026-12-01 (about 27 minutes of machine time).
 - [ ] The 15% of the script the check never runs. `node tests/minify/verify.mjs --coverage` gives the figure; a coverage report by function would say which behaviors those are.
 
-Noticed while building the check, not caused by minifying: `navigation.html` does not always lay out the same way twice (run `verify.mjs` a few times and it reports nodes "set aside as not the same from one load to the next"). With the full files only, a `.container.section` comes out with side margins of 0 on one load and 50px on another, and two `.tabs-indicator` bars are a pixel wider or narrower. `data.html` and `media.html` each have one node that does the same. My guess is that something is measured before the page has finished settling; I have not traced it.
+Noticed while building the check, not caused by minifying: `navigation.html` does not always lay out the same way twice (run `verify.mjs` a few times and it reports nodes "set aside as not the same from one load to the next"). With the full files only, a `.container.section` comes out with side margins of 0 on one load and 50px on another, and two `.tabs-indicator` bars are a pixel wider or narrower. `data.html` and `media.html` each have one node that does the same. My guess is that something is measured before the page has finished settling; I have not traced it. Since part 7 the tab indicators are measured again when the fonts land, which should settle those two. The page still needs two or three looks to pass `verify.mjs` at a phone's width, as it does with the script from before part 7, and once it failed all three on a hidden scrollbar whose stored position was a pixel apart. Loaded and left alone it comes out the same every time (nine loads at 390 px and nine at 1350), so what varies comes from the steps `verify.mjs` takes it through.
 
 ## 2. Subset or replace the icon font
 
@@ -151,5 +151,35 @@ Status: looked into, nothing changed. Finding 8 in `TESTING.md` read as the styl
 
 Open:
 
-- [ ] Re-layout between behaviors at start-up is 64–75 ms on `forms` and `interactions` (`TESTING.md`, script start-up table): behaviors that write to the page and the next one reading geometry. Batching reads ahead of writes across behaviors could take most of it; it needs a look at which behaviors do it.
+- [x] Re-layout between behaviors at start-up. Done in part 7.
 - [ ] Fewer weights, or fewer families, would shape less on first use and on the swap. That is a design decision, not a performance one.
+
+## 7. Start-up on pages with many components
+
+Status: done in Chromium. Firefox and Safari are still to be checked by hand.
+
+- Why: `forms` and `interactions` blocked the main thread for 230–330 ms on a slow phone, twice what any other page did (`TESTING.md`, finding 9). Two things were behind it. The script asked the browser to lay the page out again and again while it started up: about 90 style and layout passes on `forms` and 150 on `interactions`, where one or two would do. And a third of each page was picker panels inside popovers nobody had opened: 324 of 1071 elements on `forms`, 681 of 2053 on `interactions`.
+- Must hold: every page lays out as it did, and every popover opens where it did, the size it was, showing what it showed.
+
+Done:
+
+- [x] Measurements at start-up are queued and read together. A behavior that needs a size or a position hands over a function that reads and one that writes what was read (`measured()` in the script). `UI.init()` runs every behavior first, then the queue: all the reads, then all the writes. The queue has stages, for a measurement that depends on another: content is sized first (auto-growing textareas, tab indicators, the time columns' scroll position, the editor's toolbar state, the color panel's palette), popovers are placed from where that leaves their anchors, and the scrollbars are found last. Outside `UI.init()` the two halves run on the spot, as before.
+- [x] Popovers placed together (at start-up, on `load`, when the fonts land, on resize) are measured from one layout. Each used to be measured twice on its own; the second measurement is now only taken for a popover that flipped sides.
+- [x] A picker's panel is built when its popover is first about to open: the calendar, the time columns, the month and week grids, the color panel, and both halves of the date and time picker. The field's value is still set at start-up. A panel that is not in a popover, or whose popover is open in the markup, is built at start-up as before. `drawWhenShown()` in the script does it; popovers fire a new event for it, `ui:beforeopen`, before they are measured.
+- [x] Every tab list's indicator is re-measured from one layout, on the frame after start-up and on resize, and now also when the web fonts land. It did not follow the fonts before, and could sit a pixel or two off until the next resize.
+- [x] `tests/perf/profile-style.mjs --forced` lists the style and layout passes the script asks for and the line that asked. It is how the passes above were found and counted.
+- [x] `tests/perf/compare-layout.mjs` loads every page from a copy of the repository without a change and from the working tree, and says whether they lay out the same. It is the check below, kept.
+- [x] Checked against the committed script on all sixteen pages at 1350 and 412 px, and four of them right-to-left: every element outside a closed popover has the same class, inline style, box, scroll position and state. Each popover was then opened and closed in turn. Open, each has the same placement, size, contents, focus and scroll positions, and the same bars are drawn. Afterwards the whole page, closed popovers included, matches element for element. What differs is the number in the ids the color panel gives its sliders, which now count from a lower start. `tests/minify/verify.mjs` passes.
+- [x] Measured, HEAD against the change, run alternately in one session (Fast 4G, 4× CPU, minified files, median of 7, two rounds each). Total blocking time: `forms` 256 and 234 → 149 and 139 ms, `interactions` 306 and 330 → 186 and 175, `patterns` 164 and 162 → 149 and 145, `index` unchanged. Script during load: `forms` 107 and 99 → 81 and 80 ms, `interactions` 126 and 127 → 98 and 93. Style and layout: `forms` about 100 ms less, `interactions` about 85. First paint is within one 8 ms step of where it was on all four. On a repeat visit `forms` finishes loading 117 ms sooner and `interactions` 94 ms. The queue on its own, before the panels were deferred, took 24 ms of blocking time off `forms` and 37 ms off `interactions`; the panels are the larger part.
+
+What is not the same as it was:
+
+- A closed picker's panel is empty until the picker has been opened once. A page's own script that reached into one before then finds nothing there.
+- The first time a picker opens it builds its panel, so that click paints later than it did: at 4× CPU, 48 → 64 ms for a date picker and 24 → 40 ms for a time picker. Later opens are as they were.
+- Toggling the theme has fewer elements to restyle on pages with pickers: on `interactions`, 160 → 112 ms to the next paint at 4× CPU with two of its pickers opened.
+
+Open:
+
+- [ ] Check in Firefox and Safari.
+- [ ] The scrollbars still measure one scroller at a time: each one that needs a gutter writes its padding and the next one's read lays the page out again. It is 1–2 ms a scroller at 4× CPU, a frame after start-up. Doing it in stages means sorting nested scrollers by depth, since an outer gutter narrows what is inside it.
+- [ ] Menus, comboboxes and the command palette keep their markup in the page while closed, because a page writes it there. Nothing was done about those.
