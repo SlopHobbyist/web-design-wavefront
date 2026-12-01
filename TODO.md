@@ -52,7 +52,7 @@ Open:
 
 - [ ] Check the sprite in Firefox and Safari.
 - [ ] A page opened straight from disk shows no icons in Chrome, which will not load a sprite over `file://`. The font did load that way. The showcase has to be served to be looked at now; `README.md` says so. If opening the pages as files matters, the way back is to inline the sprite into each page, which costs 14 KB a page and wants a build step.
-- [ ] The first paint on Slow 4G is about 90 ms later than it was (1.76 s against 1.66 s on the comparison page, minified files). The sprite is fetched alongside the stylesheet and shares the connection with it; the icon font waited until the stylesheet was in. Nothing moves on Fast 4G or a desktop. The benchmark's server speaks HTTP/1.1, and whether HTTP/2, which can put the stylesheet first, takes this away is not measured. It belongs with part 3, which is about the order things load in.
+- [ ] The first paint on Slow 4G is about 90 ms later than it was (1.76 s against 1.66 s on the comparison page, minified files). The sprite is fetched alongside the stylesheet and shares the connection with it; the icon font waited until the stylesheet was in. Nothing moves on Fast 4G or a desktop. The benchmark's server speaks HTTP/1.1, and whether HTTP/2, which can put the stylesheet first, takes this away is not measured. Part 3 did not settle it. It did show the same effect at a larger size when the fonts are preloaded beside the stylesheet.
 - [ ] The showcase tables in `TESTING.md` were measured with the icon font. Only the size table and the comparison against other frameworks have been measured again.
 
 What is not the same as it was:
@@ -66,10 +66,32 @@ Noticed, not changed: the placeholder icon in the first hero on `marketing.html`
 
 ## 3. Load fonts earlier, and stop the page moving when they arrive
 
+Status: the page no longer moves enough to matter, in Chrome on Windows. Fonts are not loaded earlier: preloading them was measured and left off the showcase pages. Other browsers and systems are still to be checked.
+
 - Why: the browser only finds out about the fonts once it has parsed the stylesheet, so they are the last thing to load. On Slow 4G the page paints at 2.2 s and the fonts land at 4.1 s. When they do, the forms page shifts: layout shift is 0.14 there, over the 0.1 that counts as good.
-- Preload: document a `<link rel="preload" as="font" type="font/woff2" crossorigin>` line for each face a page uses, and add it to the showcase pages.
-- Fallback metrics: give each face a fallback `@font-face` with `size-adjust`, `ascent-override` and `descent-override` matched to it, so text set in the fallback takes up the same room.
-- Find what moves on the forms page specifically. The shift is ten times larger there than on any other page, so it is probably one component and not the fonts in general.
+
+Done:
+
+- [x] Fallback metrics. Each web font has a fallback face matched to it with `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`: Arial (or Liberation Sans, Arimo) for Roboto and Sora, with a rule for each weight; Consolas, or Menlo, Courier New and others of that width, for Roboto Mono. Line height and baseline match exactly. A sample sentence comes within 1.4% of the same width. Each is limited to the characters its web font has, so other scripts and symbols are drawn as before.
+- [x] `tools/font-fallbacks.mjs` works the numbers out from the font files and the showcase pages' text. `--check` says whether the stylesheet still agrees with it.
+- [x] Found what moved on the forms page. It was not a component: the first paragraph took three lines in the fallback and four in Roboto. The matched fallback alone does not fix a line that overflows by a few pixels, so the paragraph is also a few words shorter. That fixes this page; any line that only just fits can still do the same.
+- [x] Found a second page over 0.1, at a width the benchmark does not have (surfaces, 0.12 at 768 px). `--size-readable` and the other text widths were in `ch`, which changes with the font. They are now in `em`, at what `ch` came to in the web font. The one visible difference once fonts are in: `.readable` on medium-weight text, such as a subtitle, is 1% narrower than it was (about 6 px).
+- [x] `tests/fonts/shift.mjs` measures the shift on every page at seven widths. No page is over 0.1; the worst is 0.030, where it was 0.137. `TESTING.md` has the table.
+- [x] Preload: the three lines are documented in `README.md`, as optional, with what they cost. `bench.mjs load --preload` measures it.
+
+Decided against, for now:
+
+- [ ] Preload on the showcase pages. It was the plan, and it makes the first paint 240–480 ms later on both phone profiles, to bring the fonts in 80–130 ms sooner on Fast 4G and 590–800 ms sooner on Slow 4G, with next to no layout shift left to remove. `TESTING.md`, "Fonts: layout shift and preloading", has the figures and what is known about why. To add it anyway, paste the lines from `README.md` after the stylesheet link in each page.
+
+Open:
+
+- [ ] Time preloading on a host that speaks HTTP/2 or HTTP/3 and sends the stylesheet first, over a real or shaped connection. It could change the answer on slow networks. Chrome's own throttling would not show it.
+- [ ] If preloading is ever wanted by default, look at the script first. Much of the cost on Fast 4G is the script's start-up landing ahead of the first paint, and that is mostly the page's first layout (`TESTING.md`, finding 7).
+- [ ] Android has none of the fonts named, so Sora headings still fall back to the system's Roboto at its own width. A rule built on `local('Roboto')` might cover it, if Chrome and Firefox there resolve that name. It needs a device to check.
+- [ ] The fallback faces have only been seen on Windows. Check them on macOS, iOS and Linux, and that Firefox and Safari treat the four descriptors the same way. Check which of them Safari honors at all.
+- [ ] The showcase and comparison tables in `TESTING.md` were not measured again. The minified stylesheet is 0.6 KB larger after gzip.
+
+Noticed, not changed: the search box in the table toolbar on `data.html` still moves about 16 px sideways when the fonts arrive. An `<input>` takes its natural width from the font's metrics. It is too small an area to register in layout shift.
 
 ## 4. Apply a stored theme before first paint
 

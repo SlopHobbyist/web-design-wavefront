@@ -101,6 +101,22 @@ export function useKit(html, path, kit) {
   return out;
 }
 
+/* Adds the preload tags README.md documents to a page's <head>, after its
+   stylesheet, so a page can be timed with and without them without a second
+   copy of it. Asked for per request, with ?preload=fonts. The fonts are found
+   where the stylesheet's own link says the kit is. */
+export function preloadFonts(html, path) {
+  const link = /<link rel="stylesheet" href="([^"]*)design_language(?:\.min)?\.css">/.exec(html);
+  if (!link) throw new Error(`${path}: asked for ?preload=fonts, but the page does not link the kit's stylesheet`);
+  if (/<link rel="preload"[^>]*\bas="font"/.test(html.slice(0, html.indexOf('</head>')))) {
+    throw new Error(`${path}: asked for ?preload=fonts, but the page preloads fonts already`);
+  }
+  const tags = ['Roboto', 'Sora', 'RobotoMono'].map((name) =>
+    `<link rel="preload" href="${link[1]}assets/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`);
+  const at = link.index + link[0].length;
+  return `${html.slice(0, at)}\n${tags.join('\n')}${html.slice(at)}`;
+}
+
 export async function startServer({ root, compression = 'gzip', maxAge = 3600 } = {}) {
   const base = resolve(root);
   const cache = new Map();
@@ -123,11 +139,11 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
     state.random = options ? mulberry32(options.seed || 1) : null;
   }
 
-  async function load(path, encoding, instrumented, kit, dir) {
+  async function load(path, encoding, instrumented, kit, dir, preload) {
     const info = await stat(path);
     if (!info.isFile()) throw Object.assign(new Error('Not a file'), { code: 'ENOENT' });
     const attribute = path.endsWith('.html') ? state.htmlAttribute : null;
-    const key = `${path}|${encoding}|${instrumented}|${attribute}|${kit}|${dir}|${info.mtimeMs}`;
+    const key = `${path}|${encoding}|${instrumented}|${attribute}|${kit}|${dir}|${preload}|${info.mtimeMs}`;
     if (cache.has(key)) return cache.get(key);
     let raw = await readFile(path);
     if (instrumented) raw = Buffer.from(instrument(raw.toString('utf8'), instrumented));
@@ -137,6 +153,7 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
       raw = Buffer.from(source.replace('<html ', `<html ${attribute} `));
     }
     if (kit) raw = Buffer.from(useKit(raw.toString('utf8'), path, kit));
+    if (preload) raw = Buffer.from(preloadFonts(raw.toString('utf8'), path));
     /* ?dir=rtl: the page as a right-to-left reader would be served it. */
     if (dir) {
       const source = raw.toString('utf8');
@@ -156,7 +173,7 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
   }
 
   const server = createServer(async (request, response) => {
-    let pathname, kit = null, dir = null;
+    let pathname, kit = null, dir = null, preload = false;
     try {
       const url = new URL(request.url, 'http://localhost');
       pathname = decodeURIComponent(url.pathname);
@@ -164,6 +181,7 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
         const wanted = url.searchParams.get('kit');
         if (wanted === 'min' || wanted === 'source') kit = wanted;
         if (url.searchParams.get('dir') === 'rtl') dir = 'rtl';
+        preload = url.searchParams.get('preload') === 'fonts';
       }
     } catch {
       response.writeHead(400).end();
@@ -184,7 +202,7 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
 
     let entry;
     try {
-      entry = await load(path, encoding, instrumented, kit, dir);
+      entry = await load(path, encoding, instrumented, kit, dir, preload);
     } catch {
       response.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
       state.log.push({ path: pathname, status: 404, bytes: 0 });

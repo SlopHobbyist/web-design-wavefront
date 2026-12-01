@@ -10,6 +10,8 @@
      node tests/perf/bench.mjs sizes
 
    Common options:
+     --preload                      load only: serve each page with the three font
+                                    preload tags README.md documents
      --kit source|min               which of the kit's files the pages are served
                                     against: the full ones or the minified ones.
                                     Default: whichever each page links on disk
@@ -144,9 +146,10 @@ async function runLoad(options) {
   const runs = Number(options.runs || 5);
   const server = await startServer({ root: ROOT, compression: options.compression || 'gzip' });
   const browser = await launch({ browser: options.browser, headless: !options.headed });
-  const query = kitQuery(options);
+  const kit = kitQuery(options);
+  const query = options.preload ? `${kit ? `${kit}&` : '?'}preload=fonts` : kit;
   const results = {
-    mode: 'load', env: await environment(browser, options), kit: kitName(query),
+    mode: 'load', env: await environment(browser, options), kit: kitName(kit), preload: Boolean(options.preload),
     runs, profiles: {}, entries: []
   };
 

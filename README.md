@@ -52,6 +52,32 @@ git config core.hooksPath tools/hooks
 
 Using the kit needs none of this. The tooling is only for building it.
 
+## Fonts
+
+The kit's three web fonts are in `assets/fonts`, and the stylesheet declares them. Linking the stylesheet is all a page has to do.
+
+Until a web font arrives, its text is set in a font already on the machine (Arial for Roboto and Sora; Consolas, Menlo, Courier New or the like for Roboto Mono), resized to take up the same room. Lines mostly wrap where they will wrap, and the page mostly stays still when the web font takes over. This is automatic: each of `--font-sans`, `--font-display` and `--font-mono` names its stand-in straight after the web font. If you set one of those yourself and keep the kit's web font in it, keep the stand-in too.
+
+Two things can still make a page move. A line that only just fits can wrap differently in the two fonts, because they match in width over a stretch of text, not letter for letter. And a width in `ch` changes with the font it is measured in, so wrap your own text to a width in `em` or to `var(--size-readable)`. On Android, which has none of the stand-ins, text falls back to the system fonts as before.
+
+### Preloading (optional)
+
+A browser only learns of the fonts once it has read the stylesheet. These lines in a page's `<head>`, after the stylesheet's, have it ask for them at once:
+
+```html
+<link rel="preload" href="vendored/web-design-wavefront/assets/fonts/Roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendored/web-design-wavefront/assets/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendored/web-design-wavefront/assets/fonts/RobotoMono.woff2" as="font" type="font/woff2" crossorigin>
+```
+
+**Measure before you keep them.** They trade a later first paint for earlier fonts, and on the showcase pages that was a bad trade. On a simulated phone, the page first appeared 0.24 to 0.48 seconds later. The fonts arrived 0.1 seconds sooner on Fast 4G and 0.6 to 0.8 seconds sooner on Slow 4G. On an unthrottled desktop the page appeared 30 to 65 ms later. There was hardly any movement left for them to prevent. That is why the showcase pages leave them out. They may be worth it for a page where text in the right face matters more than text early, or one that still moves without them. This was measured in Chrome over HTTP/1.1 only; `TESTING.md` has the figures.
+
+If you use them, list only the fonts the page draws on its first screen, point each `href` at the same file the stylesheet loads, and keep `crossorigin`, even though the fonts are on your own site. Without it the browser downloads each font twice.
+
+### Changing a font
+
+The stand-ins' measurements are worked out from the font files. After replacing a file in `assets/fonts`, run `node tools/font-fallbacks.mjs` and paste what it prints over the rules in `design_language.css`, then run `node tests/fonts/shift.mjs` to see how far each showcase page moves when its fonts arrive late. Both need Chrome or Edge; the first also needs Arial, Consolas and Courier New, which in practice means Windows.
+
 ## Icons
 
 Icons are symbols in one SVG sprite, `assets/icons.svg`, which holds the icons the kit uses and no others. A page draws one by name:

@@ -12,6 +12,7 @@ From the repository root:
 node tests/perf/bench.mjs sizes                      # file sizes, raw and compressed
 node tests/perf/bench.mjs load                       # every showcase page, desktop and Fast 4G
 node tests/perf/bench.mjs load --pages index,forms,interactions --profiles slow4g,3g,flaky
+node tests/perf/bench.mjs load --preload             # the same pages, with the fonts preloaded
 node tests/perf/bench.mjs breakdown                  # where script start-up time goes
 node tests/perf/bench.mjs coverage                   # how much of the CSS and JS a page uses
 node tests/perf/bench.mjs runtime                    # scrolling and interaction cost
@@ -27,6 +28,10 @@ node tests/perf/report.mjs --write                   # regenerate the tables in 
 The showcase pages link `design_language.min.css` and `design_language.min.js`. Left alone, the benchmark measures them that way. `--kit source` serves the same pages against the full `design_language.css` and `design_language.js`, and `--kit min` against the minified ones whatever the page links. The pages on disk are not changed; the benchmark's server rewrites the two tags as it serves them.
 
 The tables in `TESTING.md` were measured against the full files, apart from the rows and columns that say "minified". To regenerate them as they are, pass `--kit source` to `load`, `coverage` and `runtime`. `breakdown` always uses the full script, because that is where its timing hooks go. `compare` always measures the kit both ways.
+
+### Preloading the fonts
+
+The showcase pages do not preload their fonts. `load --preload` has the server add the three tags `../../README.md` documents to each page's `<head>` as it serves it. Run it and a plain `load` one after the other, with `--out` for each, to see what the tags do to a page. Add `--runs`, `--pages` and `--profiles` as usual.
 
 `load` writes `results/load.json` unless told otherwise, and the report reads four differently named files, so pass `--out` for those:
 
