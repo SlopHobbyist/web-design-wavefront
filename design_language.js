@@ -158,9 +158,15 @@
   var MEASURE_LAST = 1000;    /* wants the page as everything else left it */
 
   var measureQueue = null;
+  /* Start-up's queue, between the task that filled it and the task that
+     reads it. See startUp(). */
+  var heldQueue = null;
 
   function measured(stage, read, write) {
     if (measureQueue) { measureQueue.push({ stage: stage, read: read, write: write }); return; }
+    /* Whatever start-up left unmeasured comes first: this measurement may
+       stand on it. */
+    settleHeld();
     var value = read();
     if (write) write(value);
   }
@@ -187,17 +193,62 @@
     }
   }
 
-  /* Runs work with its measurements batched. Nested calls join the outer
-     batch, so a behavior that wires up a subtree of its own from inside
-     init() does not flush halfway through. */
-  function batchMeasured(work) {
-    if (measureQueue) { work(); return; }
-    measureQueue = [];
+  function flushQueue(queue) {
+    measureQueue = queue;
     try {
-      work();
       flushMeasured();
     } finally {
       measureQueue = null;
+    }
+  }
+
+  /* Reads a queue that was held back, if one is waiting. Called by the task
+     start-up asked for, and by anything that measures before that task has
+     run: a click that opens a popover, a page's own call to UI.init(). */
+  function settleHeld() {
+    var queue = heldQueue;
+    if (!queue) return;
+    heldQueue = null;
+    flushQueue(queue);
+  }
+
+  /* Runs work with its measurements batched. Nested calls join the outer
+     batch, so a behavior that wires up a subtree of its own from inside
+     init() does not flush halfway through.
+
+     Given a second function, it does not read the queue itself. It holds the
+     queue and hands that function the job of reading it, which is how
+     start-up puts the reading in a task of its own. */
+  function batchMeasured(work, later) {
+    if (measureQueue) { work(); return; }
+    settleHeld();
+    var queue = measureQueue = [];
+    try {
+      work();
+    } finally {
+      measureQueue = null;
+    }
+    if (later && queue.length) {
+      heldQueue = queue;
+      later(settleHeld);
+    } else {
+      flushQueue(queue);
+    }
+  }
+
+  /* Runs a function in a task of its own, as soon as the browser will have
+     it: after any input that is waiting, and ahead of ordinary timers. */
+  function inOwnTask(fn) {
+    if (window.scheduler && window.scheduler.postTask) {
+      window.scheduler.postTask(fn, { priority: 'user-blocking' });
+    } else if (window.MessageChannel) {
+      /* A timer would do, but a browser may hold one back by a few
+         milliseconds, and by a second in a tab nobody is looking at. */
+      var channel = new window.MessageChannel();
+      channel.port1.onmessage = function () { channel.port1.close(); fn(); };
+      channel.port2.postMessage(0);
+    } else {
+      window.setTimeout(fn, 0);
     }
   }
 
@@ -1517,7 +1568,46 @@
        start-up only what has changed is asked again. */
     function sweep(root) {
       var nodes = root.querySelectorAll('*');
-      for (var i = 0; i < nodes.length; i++) consider(nodes[i]);
+      var closed = null;
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        /* In document order, so what is inside a closed surface follows it
+           directly, and the first element that is not inside ends it. */
+        if (closed) {
+          if (closed.contains(el)) continue;
+          closed = null;
+        }
+        consider(el);
+        if (el.matches && el.matches(CLOSED)) closed = el;
+      }
+    }
+
+    /* The inside of a closed drawer, menu or list popup is left out of the
+       search. The stylesheet has the browser skip their contents while they
+       are closed (content-visibility), and asked for the style of something
+       it is not rendering, the browser works it out there and then, one
+       element at a time: 6-15ms at start-up, at a 4x CPU slowdown, for one
+       navigation drawer and a few menus. The surface itself is still asked;
+       a drawer is a scroller.
+
+       What is inside is searched when the surface opens, by the observer in
+       start(), which is before the frame that shows it. A scroller found
+       then has never been written to, so it skips the frame measure() would
+       otherwise spend taking a gutter off before reading its padding, and
+       has its gutter on the first frame. */
+    var CLOSED = '.drawer:not(.drawer-docked):not([data-open="true"]), ' +
+                 '.menu:not([data-open="true"]), ' +
+                 '.combobox:not([data-open="true"]) .combobox-popup';
+    var opening = false;
+
+    function searchOpened(target) {
+      if (!target.matches || target.getAttribute('data-open') !== 'true') return;
+      /* A combobox carries data-open on its box, and it is the popup inside
+         that was skipped. */
+      var surface = target.matches('.combobox') ? target.querySelector('.combobox-popup') : target;
+      if (!surface || !surface.matches('.drawer, .menu, .combobox-popup')) return;
+      opening = true;
+      try { sweep(surface); } finally { opening = false; }
     }
 
     function consider(el) {
@@ -1647,8 +1737,30 @@
       return list;
     }
 
+    /* Whether the browser is laying the element out at all. It is not, inside
+       a closed drawer, menu or list popup: the stylesheet has it skip their
+       contents (content-visibility) until they open. Nor under display:
+       none. A closed popover is not one of these; it keeps its boxes. */
+    function rendered(el) {
+      return !el.checkVisibility || el.checkVisibility();
+    }
+
     function measure(controller, style) {
       var el = controller.el;
+
+      /* Asking a scroller that is not rendered what overflows would have the
+         browser lay its contents out to answer, which is the work being
+         skipped. So it waits, and draw() comes back for it on the frame it
+         is first rendered. */
+      if (!rendered(el)) {
+        controller.unmeasured = true;
+        /* It has never been written to, so its own padding can be read the
+           moment it is wanted, with no frame spent taking a gutter off. */
+        if (controller.baseWidth === -1) controller.baseWidth = window.innerWidth;
+        return;
+      }
+      controller.unmeasured = false;
+
       style = style || window.getComputedStyle(el);
 
       controller.rtl = style.direction === 'rtl';
@@ -1888,6 +2000,15 @@
     function draw(controller) {
       var el = controller.el;
       if (!el.isConnected) { release(controller); return; }
+      /* Left unmeasured because nothing was rendering it: see measure().
+         Ahead of the checks below on purpose. Something that fades in from
+         nothing is rendered on the frame it opens and not yet painted, and
+         that is the frame its gutter has to go in: a frame later, what is
+         inside would be seen to move over for it. */
+      if (controller.unmeasured) {
+        if (!rendered(el)) { hideBars(controller); return; }
+        measure(controller);
+      }
       if (!painted(el)) { hideBars(controller); return; }
       /* A cached zero is re-read rather than trusted: it belongs to a surface
          that was closed, and one that opens without a transition (reduced
@@ -1898,8 +2019,9 @@
       if (controller.fade <= 0) { hideBars(controller); return; }
       var live = liveAxes(controller);
       /* An axis that started or stopped overflowing needs its gutter put in
-         or taken out, which is measure()'s job, not this pass's. */
-      if (live.y !== controller.live.y || live.x !== controller.live.x) {
+         or taken out, which is measure()'s job, not this pass's. So does a
+         scroller that was not rendered when measure() last came by. */
+      if (controller.unmeasured || live.y !== controller.live.y || live.x !== controller.live.x) {
         measure(controller);
         live = controller.live;
       }
@@ -2186,7 +2308,12 @@
         authored: {},
         written: {},
         base: {},
-        baseWidth: -1,
+        /* -1 has measure() take two frames over the first gutter, as it does
+           after a resize. A scroller found as its surface opens has no need;
+           see searchOpened(). */
+        baseWidth: opening ? window.innerWidth : -1,
+        /* Not rendered when measure() last came by; see there. */
+        unmeasured: false,
         size: 10,
         minThumb: 28,
         broken: false,
@@ -2351,7 +2478,12 @@
           var opened = false, changed = false;
           for (var i = 0; i < records.length; i++) {
             var record = records[i];
-            if (record.type === 'attributes') { opened = true; changed = true; continue; }
+            if (record.type === 'attributes') {
+              opened = true;
+              changed = true;
+              if (record.attributeName === 'data-open') searchOpened(record.target);
+              continue;
+            }
             /* New markup is asked whether it scrolls; anything else only
                needs measuring again. The bars going in and out of the page
                are neither, and are left out. */
@@ -2393,6 +2525,8 @@
     }
 
     function refresh() {
+      /* A page may call this before start-up's own search has run. */
+      settleHeld();
       scan(document);
       scheduleMeasure();
     }
@@ -7321,28 +7455,93 @@
     }
   }
 
+  function runBehaviors(root) {
+    GENERATORS.forEach(function (name) {
+      if (BEHAVIORS[name]) runBehavior(name, root);
+    });
+    Object.keys(BEHAVIORS).forEach(function (name) {
+      if (GENERATORS.indexOf(name) > -1) return;
+      runBehavior(name, root);
+    });
+  }
+
   function init(root) {
     root = root || document;
     /* Every behavior writes what it has to first; what they need measured is
        read afterwards, from one layout per stage. See measured(). */
-    batchMeasured(function () {
-      GENERATORS.forEach(function (name) {
-        if (BEHAVIORS[name]) runBehavior(name, root);
-      });
-      Object.keys(BEHAVIORS).forEach(function (name) {
-        if (GENERATORS.indexOf(name) > -1) return;
-        runBehavior(name, root);
-      });
-    });
+    batchMeasured(function () { runBehaviors(root); });
+  }
+
+  /* The first init, which the script runs for itself. It is init() in two
+     tasks: the behaviors in this one, and what they left to be measured in
+     the next.
+
+     Together they were the longest thing the script did, 60-150ms on a phone
+     (a 4x CPU slowdown), and nothing else could happen until both were done:
+     no tap answered, no frame drawn. Handing the thread back in between lets
+     a tap in. It takes the first task under 50ms on a page with few
+     components, and 10-20ms off it on the others.
+
+     It cannot do more than that, because the first task is not all script.
+     When the parser finishes, which is in the same task as a deferred
+     script, Chrome styles and lays out whatever is waiting: here, everything
+     the behaviors have just written. Only the measuring is left to move.
+
+     Every behavior has run, and every listener is bound, before this task
+     ends, as before, so a page's own DOMContentLoaded listener finds the
+     same markup and can count on the same order of listeners. What comes a
+     task later is what measuring writes: an auto-growing textarea's height,
+     a popover's side, the scrollbars. A measurement asked for in between
+     settles the queue first (settleHeld()), so nothing measures a page that
+     is half way there. tests/startup/settle.mjs checks both halves of that. */
+  function startUp() {
+    batchMeasured(function () { runBehaviors(document); }, inOwnTask);
+  }
+
+  /* The stylesheet has the browser skip what is inside a closed drawer, menu
+     or list popup (content-visibility), which takes all of it out of the
+     page load. Left at that, it would put the first layout of each on the
+     click that opens it: opening the navigation drawer for the first time
+     took 8-24ms longer to paint on a slow phone (a 4x CPU slowdown).
+
+     So each one is laid out ahead of time, once the page has loaded and its
+     fonts are in, in moments the browser says it has nothing else to do.
+     Asking for a size inside one is what has it laid out, and the browser
+     keeps the result until the surface opens. One per idle moment, since
+     there is no telling how long one will take. A surface opened before its
+     turn comes is simply laid out then, as any other is. */
+  var SKIPPED_WHILE_CLOSED = '.drawer:not(.drawer-docked), .menu, .combobox-popup';
+
+  function layOutClosedSurfaces() {
+    if (!window.requestIdleCallback) return;
+    var waiting = $$(SKIPPED_WHILE_CLOSED);
+    function next() {
+      var surface = waiting.shift();
+      if (!surface) return;
+      /* Free, for one that is open or was never skipped. */
+      if (surface.firstElementChild) surface.firstElementChild.getBoundingClientRect();
+      if (waiting.length) window.requestIdleCallback(next);
+    }
+    if (waiting.length) window.requestIdleCallback(next);
+  }
+
+  function whenLoaded(run) {
+    function fontsFirst() {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      else run();
+    }
+    if (document.readyState === 'complete') fontsFirst();
+    else on(window, 'load', fontsFirst);
   }
 
   Theme.init();
 
   if (document.readyState === 'loading') {
-    on(document, 'DOMContentLoaded', function () { init(document); });
+    on(document, 'DOMContentLoaded', startUp);
   } else {
-    init(document);
+    startUp();
   }
+  whenLoaded(layOutClosedSurfaces);
 
   window.UI = {
     pages: PAGES,

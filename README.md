@@ -42,6 +42,7 @@ npm ci --prefix tools            # once: installs the two minifiers
 node tools/minify.mjs --watch    # rebuild on every save, while working
 node tools/minify.mjs            # or rebuild once
 node tests/minify/verify.mjs     # do the minified files behave the same? needs Chrome or Edge; about ten minutes, or --quick
+node tests/startup/settle.mjs    # after a change to how the script starts up: is everything still measured? under a minute
 ```
 
 A pre-commit hook refuses a commit whose minified files or maps were not built from the sources being committed with them. It takes well under a second and needs nothing installed but Node. Turn it on once per clone:

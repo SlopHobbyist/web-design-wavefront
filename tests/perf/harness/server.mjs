@@ -94,6 +94,17 @@ export function instrument(source, mode) {
     'var __m0 = performance.now(); flushMeasured(); ' +
     '(window.__measureTimes = window.__measureTimes || []).push([__m0, performance.now() - __m0, __m0 - __f0]);';
   source = source.slice(0, at) + timedQueue + source.slice(at + queue.length);
+  /* The script reads the queue of its first init in a task of its own, and
+     the browser may lay the page out and draw it in between. That is what
+     ships and what the plain mode times. "flush" is there to charge each part
+     for its own work, so it has the queue read on the spot instead: otherwise
+     the layout of what the behaviors wrote is charged to nobody on the loads
+     where the browser got to it first. */
+  const hold = 'later(settleHeld);';
+  if (source.split(hold).length !== 2) {
+    throw new Error('instrument(): expected exactly one "later(settleHeld);" in design_language.js');
+  }
+  if (mode === 'flush') source = source.replace(hold, 'settleHeld();');
   return 'performance.mark("wf-script-start");\n' +
     source.replace(call, timed) +
     '\nperformance.mark("wf-script-end");\n';
@@ -130,7 +141,7 @@ export function preloadFonts(html, path) {
   return `${html.slice(0, at)}\n${tags.join('\n')}${html.slice(at)}`;
 }
 
-export async function startServer({ root, compression = 'gzip', maxAge = 3600 } = {}) {
+export async function startServer({ root, compression = 'gzip', maxAge = 3600, port: wanted = 0 } = {}) {
   const base = resolve(root);
   const cache = new Map();
 
@@ -255,7 +266,11 @@ export async function startServer({ root, compression = 'gzip', maxAge = 3600 } 
     }
   });
 
-  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  /* A port of the system's choosing, unless one was asked for. */
+  await new Promise((done, fail) => {
+    server.once('error', fail);
+    server.listen(wanted, '127.0.0.1', done);
+  });
   const { port } = server.address();
 
   return {

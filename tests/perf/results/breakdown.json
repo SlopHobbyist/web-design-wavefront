@@ -1,7 +1,7 @@
 {
  "mode": "breakdown",
  "env": {
-  "date": "2026-12-01T19:30:50.911Z",
+  "date": "2026-12-02T01:53:20.114Z",
   "browser": "Chrome/158.0.8127.37",
   "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
   "cores": 24,
@@ -16,24 +16,24 @@
    "page": "accessibility.html",
    "domNodes": 782,
    "scrollbars": 1,
-   "scriptRun": 293.2999999523163,
-   "scriptMs": 66.15,
-   "firstLayout": 242.79999995231628,
-   "relayout": 16.90000033378601,
-   "measuring": 9,
-   "behaviorsTotal": 16.299999952316284,
+   "scriptRun": 49.5,
+   "scriptMs": 73.424,
+   "firstLayout": 275,
+   "relayout": 16.09999990463257,
+   "measuring": 11.5,
+   "behaviorsTotal": 17.600000143051147,
    "behaviors": [
     {
-     "name": "datepicker",
-     "ms": 4.200000047683716
+     "name": "siteNav",
+     "ms": 4.699999809265137
     },
     {
-     "name": "siteNav",
-     "ms": 3.6000001430511475
+     "name": "datepicker",
+     "ms": 3.5999999046325684
     },
     {
      "name": "popover",
-     "ms": 1
+     "ms": 1.2000000476837158
     },
     {
      "name": "picker",
@@ -49,6 +49,10 @@
     },
     {
      "name": "theme",
+     "ms": 0.5
+    },
+    {
+     "name": "stickyBar",
      "ms": 0.40000009536743164
     },
     {
@@ -56,11 +60,11 @@
      "ms": 0.40000009536743164
     },
     {
-     "name": "mask",
-     "ms": 0.2999999523162842
+     "name": "drawer",
+     "ms": 0.20000004768371582
     },
     {
-     "name": "drawer",
+     "name": "sheet",
      "ms": 0.20000004768371582
     },
     {
@@ -72,52 +76,60 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "stickyBar",
-     "ms": 0.20000004768371582
-    },
-    {
      "name": "siteIndex",
      "ms": 0.20000004768371582
     },
     {
-     "name": "speedDial",
+     "name": "timepicker",
      "ms": 0.20000004768371582
     },
     {
-     "name": "infiniteList",
+     "name": "mask",
      "ms": 0.20000004768371582
+    },
+    {
+     "name": "radial",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "reorder",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "copy",
+     "ms": 0.10000014305114746
     },
     {
      "name": "tabs",
-     "ms": 0.19999980926513672
+     "ms": 0.09999990463256836
     },
     {
-     "name": "sheet",
-     "ms": 0.19999980926513672
+     "name": "slider",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "stepper",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "datetimepicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "numberStepper",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "consent",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.09999990463256836
     },
     {
      "name": "fileField",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "timepicker",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "palette",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "autosize",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "combobox",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "colorpicker",
-     "ms": 0.09999990463256836
+     "ms": 0
     },
     {
      "name": "press",
@@ -128,7 +140,7 @@
      "ms": 0
     },
     {
-     "name": "slider",
+     "name": "autosize",
      "ms": 0
     },
     {
@@ -140,19 +152,11 @@
      "ms": 0
     },
     {
-     "name": "copy",
-     "ms": 0
-    },
-    {
      "name": "tableSort",
      "ms": 0
     },
     {
      "name": "tableSelect",
-     "ms": 0
-    },
-    {
-     "name": "stepper",
      "ms": 0
     },
     {
@@ -172,7 +176,7 @@
      "ms": 0
     },
     {
-     "name": "datetimepicker",
+     "name": "combobox",
      "ms": 0
     },
     {
@@ -184,11 +188,11 @@
      "ms": 0
     },
     {
-     "name": "tagInput",
+     "name": "colorpicker",
      "ms": 0
     },
     {
-     "name": "numberStepper",
+     "name": "tagInput",
      "ms": 0
     },
     {
@@ -200,11 +204,11 @@
      "ms": 0
     },
     {
-     "name": "inlineEdit",
+     "name": "speedDial",
      "ms": 0
     },
     {
-     "name": "reorder",
+     "name": "inlineEdit",
      "ms": 0
     },
     {
@@ -212,11 +216,11 @@
      "ms": 0
     },
     {
-     "name": "virtualList",
+     "name": "infiniteList",
      "ms": 0
     },
     {
-     "name": "consent",
+     "name": "virtualList",
      "ms": 0
     },
     {
@@ -228,7 +232,7 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
+     "name": "palette",
      "ms": 0
     },
     {
@@ -237,10 +241,6 @@
     },
     {
      "name": "strength",
-     "ms": 0
-    },
-    {
-     "name": "radial",
      "ms": 0
     },
     {
@@ -253,44 +253,52 @@
    "page": "buttons.html",
    "domNodes": 533,
    "scrollbars": 1,
-   "scriptRun": 231.70000004768372,
-   "scriptMs": 54.507,
-   "firstLayout": 183.29999995231628,
-   "relayout": 6.800000429153442,
-   "measuring": 7.099999904632568,
-   "behaviorsTotal": 11.700000047683716,
+   "scriptRun": 40.90000009536743,
+   "scriptMs": 62.572,
+   "firstLayout": 202,
+   "relayout": 5.700000047683716,
+   "measuring": 8.099999904632568,
+   "behaviorsTotal": 14.000000476837158,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.5999999046325684
+     "ms": 4.900000095367432
     },
     {
      "name": "toolbar",
-     "ms": 1.0999999046325684
+     "ms": 1.2000000476837158
+    },
+    {
+     "name": "scrollSpy",
+     "ms": 0.8999998569488525
     },
     {
      "name": "picker",
      "ms": 0.7999999523162842
     },
     {
-     "name": "scrollSpy",
-     "ms": 0.7999999523162842
-    },
-    {
      "name": "menu",
-     "ms": 0.6000001430511475
-    },
-    {
-     "name": "pager",
      "ms": 0.5999999046325684
     },
     {
      "name": "theme",
-     "ms": 0.5
+     "ms": 0.40000009536743164
     },
     {
-     "name": "mask",
-     "ms": 0.39999985694885254
+     "name": "pager",
+     "ms": 0.40000009536743164
+    },
+    {
+     "name": "carousel",
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "fileField",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "drawer",
+     "ms": 0.20000004768371582
     },
     {
      "name": "tabs",
@@ -305,7 +313,7 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "carousel",
+     "name": "pressable",
      "ms": 0.20000004768371582
     },
     {
@@ -313,40 +321,52 @@
      "ms": 0.20000004768371582
     },
     {
+     "name": "siteIndex",
+     "ms": 0.20000004768371582
+    },
+    {
      "name": "popover",
      "ms": 0.20000004768371582
     },
     {
-     "name": "lightbox",
+     "name": "mask",
      "ms": 0.20000004768371582
     },
     {
-     "name": "drawer",
+     "name": "copy",
      "ms": 0.19999980926513672
-    },
-    {
-     "name": "pressable",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "sheet",
-     "ms": 0.10000014305114746
     },
     {
      "name": "segmented",
      "ms": 0.10000014305114746
     },
     {
-     "name": "siteIndex",
+     "name": "radial",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "sheet",
      "ms": 0.09999990463256836
     },
     {
-     "name": "datetimepicker",
+     "name": "tagInput",
      "ms": 0.09999990463256836
     },
     {
-     "name": "fileField",
-     "ms": 0
+     "name": "inlineEdit",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "virtualList",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "scrollbar",
+     "ms": 0.09999990463256836
     },
     {
      "name": "press",
@@ -366,10 +386,6 @@
     },
     {
      "name": "fileDrop",
-     "ms": 0
-    },
-    {
-     "name": "copy",
      "ms": 0
     },
     {
@@ -397,6 +413,10 @@
      "ms": 0
     },
     {
+     "name": "datetimepicker",
+     "ms": 0
+    },
+    {
      "name": "datepicker",
      "ms": 0
     },
@@ -417,10 +437,6 @@
      "ms": 0
     },
     {
-     "name": "tagInput",
-     "ms": 0
-    },
-    {
      "name": "numberStepper",
      "ms": 0
     },
@@ -437,10 +453,6 @@
      "ms": 0
     },
     {
-     "name": "inlineEdit",
-     "ms": 0
-    },
-    {
      "name": "reorder",
      "ms": 0
     },
@@ -450,10 +462,6 @@
     },
     {
      "name": "infiniteList",
-     "ms": 0
-    },
-    {
-     "name": "virtualList",
      "ms": 0
     },
     {
@@ -475,14 +483,6 @@
     {
      "name": "strength",
      "ms": 0
-    },
-    {
-     "name": "radial",
-     "ms": 0
-    },
-    {
-     "name": "scrollbar",
-     "ms": 0
     }
    ]
   },
@@ -490,16 +490,16 @@
    "page": "content.html",
    "domNodes": 425,
    "scrollbars": 1,
-   "scriptRun": 320.5,
-   "scriptMs": 48.491,
-   "firstLayout": 288.39999985694885,
-   "relayout": 5.099999904632568,
-   "measuring": 6.6000001430511475,
-   "behaviorsTotal": 10.200000047683716,
+   "scriptRun": 36,
+   "scriptMs": 55.955,
+   "firstLayout": 318.59999990463257,
+   "relayout": 3.700000286102295,
+   "measuring": 8.400000095367432,
+   "behaviorsTotal": 10.800000190734863,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 4
     },
     {
      "name": "scrollSpy",
@@ -511,18 +511,22 @@
     },
     {
      "name": "pager",
-     "ms": 0.5
+     "ms": 0.5999999046325684
     },
     {
      "name": "theme",
      "ms": 0.40000009536743164
     },
     {
-     "name": "dialog",
-     "ms": 0.39999985694885254
+     "name": "stickyBar",
+     "ms": 0.2999999523162842
     },
     {
      "name": "drawer",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "tabs",
      "ms": 0.20000004768371582
     },
     {
@@ -530,15 +534,11 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "slider",
+     "name": "copy",
      "ms": 0.20000004768371582
     },
     {
-     "name": "stickyBar",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "mask",
+     "name": "popover",
      "ms": 0.20000004768371582
     },
     {
@@ -546,47 +546,59 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "fileField",
-     "ms": 0.10000014305114746
+     "name": "menu",
+     "ms": 0.19999980926513672
     },
     {
-     "name": "tabs",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "popover",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "copy",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "stepper",
-     "ms": 0.09999990463256836
+     "name": "dialog",
+     "ms": 0.19999980926513672
     },
     {
      "name": "siteIndex",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "mask",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "stepper",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "numberStepper",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "sheet",
      "ms": 0.09999990463256836
     },
     {
-     "name": "palette",
+     "name": "carousel",
      "ms": 0.09999990463256836
     },
     {
-     "name": "scrollbar",
+     "name": "weekpicker",
      "ms": 0.09999990463256836
+    },
+    {
+     "name": "reorder",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "fileField",
+     "ms": 0
     },
     {
      "name": "press",
      "ms": 0
     },
     {
-     "name": "menu",
-     "ms": 0
-    },
-    {
-     "name": "sheet",
+     "name": "slider",
      "ms": 0
     },
     {
@@ -607,10 +619,6 @@
     },
     {
      "name": "tableSelect",
-     "ms": 0
-    },
-    {
-     "name": "carousel",
      "ms": 0
     },
     {
@@ -650,19 +658,11 @@
      "ms": 0
     },
     {
-     "name": "weekpicker",
-     "ms": 0
-    },
-    {
      "name": "colorpicker",
      "ms": 0
     },
     {
      "name": "tagInput",
-     "ms": 0
-    },
-    {
-     "name": "numberStepper",
      "ms": 0
     },
     {
@@ -679,10 +679,6 @@
     },
     {
      "name": "inlineEdit",
-     "ms": 0
-    },
-    {
-     "name": "reorder",
      "ms": 0
     },
     {
@@ -710,7 +706,7 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
+     "name": "palette",
      "ms": 0
     },
     {
@@ -720,6 +716,10 @@
     {
      "name": "strength",
      "ms": 0
+    },
+    {
+     "name": "scrollbar",
+     "ms": 0
     }
    ]
   },
@@ -727,47 +727,51 @@
    "page": "data.html",
    "domNodes": 1068,
    "scrollbars": 1,
-   "scriptRun": 85.90000009536743,
-   "scriptMs": 67.675,
-   "firstLayout": 38.09999990463257,
-   "relayout": 11.100000143051147,
-   "measuring": 11,
-   "behaviorsTotal": 15.700000286102295,
+   "scriptRun": 97.09999966621399,
+   "scriptMs": 78.706,
+   "firstLayout": 38.90000009536743,
+   "relayout": 9.700000286102295,
+   "measuring": 13.599999904632568,
+   "behaviorsTotal": 17.399999856948853,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 4
+     "ms": 3.9000000953674316
     },
     {
      "name": "virtualList",
-     "ms": 2.4000000953674316
+     "ms": 2.6000001430511475
+    },
+    {
+     "name": "scrollSpy",
+     "ms": 1.2000000476837158
     },
     {
      "name": "radial",
      "ms": 1
     },
     {
-     "name": "scrollSpy",
-     "ms": 0.7999999523162842
-    },
-    {
      "name": "picker",
      "ms": 0.6999998092651367
     },
     {
-     "name": "pager",
+     "name": "tableSort",
      "ms": 0.6000001430511475
     },
     {
-     "name": "tableSort",
-     "ms": 0.5999999046325684
+     "name": "tableSelect",
+     "ms": 0.6000001430511475
     },
     {
      "name": "loadMore",
      "ms": 0.5999999046325684
     },
     {
-     "name": "tableSelect",
+     "name": "pager",
+     "ms": 0.5
+    },
+    {
+     "name": "dialog",
      "ms": 0.40000009536743164
     },
     {
@@ -779,15 +783,15 @@
      "ms": 0.39999985694885254
     },
     {
-     "name": "dialog",
-     "ms": 0.39999985694885254
+     "name": "stickyBar",
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "popover",
+     "ms": 0.2999999523162842
     },
     {
      "name": "drawer",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "tabs",
      "ms": 0.20000004768371582
     },
     {
@@ -795,23 +799,7 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "carousel",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "stickyBar",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "popover",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "consent",
+     "name": "slider",
      "ms": 0.20000004768371582
     },
     {
@@ -820,26 +808,38 @@
     },
     {
      "name": "fileField",
-     "ms": 0.10000014305114746
+     "ms": 0.19999980926513672
     },
     {
-     "name": "palette",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "sheet",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "slider",
-     "ms": 0.09999990463256836
+     "name": "carousel",
+     "ms": 0.19999980926513672
     },
     {
      "name": "datetimepicker",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "sheet",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "siteIndex",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "colorpicker",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "tabs",
      "ms": 0.09999990463256836
     },
     {
-     "name": "reorder",
+     "name": "toolbar",
      "ms": 0.09999990463256836
     },
     {
@@ -907,10 +907,6 @@
      "ms": 0
     },
     {
-     "name": "colorpicker",
-     "ms": 0
-    },
-    {
      "name": "tagInput",
      "ms": 0
     },
@@ -935,7 +931,11 @@
      "ms": 0
     },
     {
-     "name": "toolbar",
+     "name": "reorder",
+     "ms": 0
+    },
+    {
+     "name": "consent",
      "ms": 0
     },
     {
@@ -943,7 +943,7 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
+     "name": "palette",
      "ms": 0
     },
     {
@@ -964,16 +964,16 @@
    "page": "feedback.html",
    "domNodes": 478,
    "scrollbars": 1,
-   "scriptRun": 196.5,
-   "scriptMs": 57.863,
-   "firstLayout": 163.09999990463257,
-   "relayout": 8.200000524520874,
-   "measuring": 11,
-   "behaviorsTotal": 12.799999713897705,
+   "scriptRun": 44.00000023841858,
+   "scriptMs": 63.891000000000005,
+   "firstLayout": 180.79999995231628,
+   "relayout": 7.3999998569488525,
+   "measuring": 14.399999856948853,
+   "behaviorsTotal": 11.90000033378601,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 3.5
     },
     {
      "name": "dialog",
@@ -981,50 +981,42 @@
     },
     {
      "name": "scrollSpy",
-     "ms": 0.8000001907348633
+     "ms": 0.9000000953674316
     },
     {
      "name": "picker",
-     "ms": 0.7000000476837158
+     "ms": 0.7999999523162842
     },
     {
      "name": "progressRing",
-     "ms": 0.6999998092651367
-    },
-    {
-     "name": "pager",
-     "ms": 0.5999999046325684
+     "ms": 0.7999999523162842
     },
     {
      "name": "theme",
-     "ms": 0.40000009536743164
+     "ms": 0.5
+    },
+    {
+     "name": "pager",
+     "ms": 0.5
     },
     {
      "name": "stickyBar",
      "ms": 0.40000009536743164
     },
     {
-     "name": "toast",
-     "ms": 0.3000001907348633
-    },
-    {
-     "name": "mask",
-     "ms": 0.3000001907348633
-    },
-    {
      "name": "drawer",
-     "ms": 0.2999999523162842
-    },
-    {
-     "name": "dismiss",
-     "ms": 0.2999999523162842
-    },
-    {
-     "name": "tabs",
      "ms": 0.20000004768371582
     },
     {
-     "name": "menu",
+     "name": "toast",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "dismiss",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "mask",
      "ms": 0.20000004768371582
     },
     {
@@ -1032,11 +1024,19 @@
      "ms": 0.19999980926513672
     },
     {
-     "name": "popover",
+     "name": "tabs",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "menu",
      "ms": 0.19999980926513672
     },
     {
      "name": "carousel",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "autosize",
      "ms": 0.10000014305114746
     },
     {
@@ -1044,11 +1044,23 @@
      "ms": 0.10000014305114746
     },
     {
-     "name": "sheet",
-     "ms": 0.09999990463256836
+     "name": "popover",
+     "ms": 0.10000014305114746
     },
     {
-     "name": "stepper",
+     "name": "loadMore",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "strength",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "radial",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "fileDrop",
      "ms": 0.09999990463256836
     },
     {
@@ -1056,7 +1068,15 @@
      "ms": 0.09999990463256836
     },
     {
-     "name": "datepicker",
+     "name": "monthpicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "otp",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "palette",
      "ms": 0.09999990463256836
     },
     {
@@ -1064,19 +1084,15 @@
      "ms": 0
     },
     {
+     "name": "sheet",
+     "ms": 0
+    },
+    {
      "name": "slider",
      "ms": 0
     },
     {
-     "name": "autosize",
-     "ms": 0
-    },
-    {
      "name": "counter",
-     "ms": 0
-    },
-    {
-     "name": "fileDrop",
      "ms": 0
     },
     {
@@ -1092,6 +1108,10 @@
      "ms": 0
     },
     {
+     "name": "stepper",
+     "ms": 0
+    },
+    {
      "name": "pressable",
      "ms": 0
     },
@@ -1104,11 +1124,11 @@
      "ms": 0
     },
     {
-     "name": "timepicker",
+     "name": "datepicker",
      "ms": 0
     },
     {
-     "name": "monthpicker",
+     "name": "timepicker",
      "ms": 0
     },
     {
@@ -1132,10 +1152,6 @@
      "ms": 0
     },
     {
-     "name": "otp",
-     "ms": 0
-    },
-    {
      "name": "speedDial",
      "ms": 0
     },
@@ -1145,10 +1161,6 @@
     },
     {
      "name": "reorder",
-     "ms": 0
-    },
-    {
-     "name": "loadMore",
      "ms": 0
     },
     {
@@ -1172,23 +1184,11 @@
      "ms": 0
     },
     {
-     "name": "palette",
-     "ms": 0
-    },
-    {
      "name": "lightbox",
      "ms": 0
     },
     {
      "name": "board",
-     "ms": 0
-    },
-    {
-     "name": "strength",
-     "ms": 0
-    },
-    {
-     "name": "radial",
      "ms": 0
     },
     {
@@ -1201,79 +1201,87 @@
    "page": "forms.html",
    "domNodes": 772,
    "scrollbars": 1,
-   "scriptRun": 110.90000009536743,
-   "scriptMs": 73.909,
-   "firstLayout": 35,
-   "relayout": 32.90000009536743,
-   "measuring": 10.299999952316284,
-   "behaviorsTotal": 30.09999990463257,
+   "scriptRun": 66.30000019073486,
+   "scriptMs": 84.377,
+   "firstLayout": 67.40000009536743,
+   "relayout": 35.90000009536743,
+   "measuring": 12.700000047683716,
+   "behaviorsTotal": 36.700000047683716,
    "behaviors": [
     {
      "name": "picker",
-     "ms": 6.700000047683716
+     "ms": 9.299999952316284
     },
     {
      "name": "siteNav",
-     "ms": 3.5
+     "ms": 3.0999999046325684
     },
     {
      "name": "fileField",
-     "ms": 1.9000000953674316
-    },
-    {
-     "name": "popover",
-     "ms": 1.5
+     "ms": 2.5
     },
     {
      "name": "datetimepicker",
-     "ms": 1.5
+     "ms": 1.7999999523162842
     },
     {
      "name": "strength",
-     "ms": 1.2000000476837158
+     "ms": 1.5
+    },
+    {
+     "name": "datepicker",
+     "ms": 1.3000001907348633
+    },
+    {
+     "name": "popover",
+     "ms": 1.2999999523162842
+    },
+    {
+     "name": "autosize",
+     "ms": 1.0999999046325684
+    },
+    {
+     "name": "combobox",
+     "ms": 1.0999999046325684
     },
     {
      "name": "weekpicker",
      "ms": 1
     },
     {
-     "name": "combobox",
-     "ms": 0.9000000953674316
-    },
-    {
-     "name": "datepicker",
-     "ms": 0.9000000953674316
-    },
-    {
      "name": "editor",
-     "ms": 0.8999998569488525
+     "ms": 0.9000000953674316
+    },
+    {
+     "name": "scrollSpy",
+     "ms": 0.7999999523162842
+    },
+    {
+     "name": "timepicker",
+     "ms": 0.7999999523162842
     },
     {
      "name": "colorpicker",
      "ms": 0.7999999523162842
     },
     {
-     "name": "scrollSpy",
+     "name": "mask",
      "ms": 0.7000000476837158
     },
     {
      "name": "monthpicker",
-     "ms": 0.6000001430511475
-    },
-    {
-     "name": "timepicker",
-     "ms": 0.5999999046325684
+     "ms": 0.6999998092651367
     },
     {
      "name": "toolbar",
-     "ms": 0.5999999046325684
+     "ms": 0.6999998092651367
     },
     {
-     "name": "autosize",
-     "ms": 0.5
+     "name": "numberStepper",
+     "ms": 0.6000001430511475
     },
     {
-     "name": "fileDrop",
+     "name": "slider",
      "ms": 0.5
     },
     {
@@ -1281,16 +1289,12 @@
      "ms": 0.5
     },
     {
-     "name": "mask",
-     "ms": 0.5
+     "name": "theme",
+     "ms": 0.39999985694885254
     },
     {
-     "name": "slider",
-     "ms": 0.40000009536743164
-    },
-    {
-     "name": "numberStepper",
-     "ms": 0.40000009536743164
+     "name": "fileDrop",
+     "ms": 0.39999985694885254
     },
     {
      "name": "drawer",
@@ -1301,15 +1305,31 @@
      "ms": 0.2999999523162842
     },
     {
-     "name": "theme",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "menu",
-     "ms": 0.20000004768371582
-    },
-    {
      "name": "stickyBar",
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "tabs",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "carousel",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "dismiss",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "siteIndex",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "tagInput",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "palette",
      "ms": 0.20000004768371582
     },
     {
@@ -1317,27 +1337,11 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "carousel",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "scrollbar",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "dialog",
+     "name": "menu",
      "ms": 0.10000014305114746
     },
     {
-     "name": "copy",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "dismiss",
+     "name": "toast",
      "ms": 0.10000014305114746
     },
     {
@@ -1345,35 +1349,23 @@
      "ms": 0.10000014305114746
     },
     {
-     "name": "press",
+     "name": "dialog",
      "ms": 0.09999990463256836
+    },
+    {
+     "name": "otp",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "press",
+     "ms": 0
     },
     {
      "name": "sheet",
-     "ms": 0.09999990463256836
+     "ms": 0
     },
     {
-     "name": "toast",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "tagInput",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "reorder",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "palette",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "board",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "tabs",
+     "name": "copy",
      "ms": 0
     },
     {
@@ -1405,15 +1397,15 @@
      "ms": 0
     },
     {
-     "name": "otp",
-     "ms": 0
-    },
-    {
      "name": "speedDial",
      "ms": 0
     },
     {
      "name": "inlineEdit",
+     "ms": 0
+    },
+    {
+     "name": "reorder",
      "ms": 0
     },
     {
@@ -1430,6 +1422,14 @@
     },
     {
      "name": "consent",
+     "ms": 0
+    },
+    {
+     "name": "board",
+     "ms": 0
+    },
+    {
+     "name": "scrollbar",
      "ms": 0
     }
    ]
@@ -1438,55 +1438,51 @@
    "page": "foundations.html",
    "domNodes": 571,
    "scrollbars": 1,
-   "scriptRun": 272.59999990463257,
-   "scriptMs": 51.482,
-   "firstLayout": 239.40000009536743,
-   "relayout": 5.200000047683716,
-   "measuring": 5.700000047683716,
-   "behaviorsTotal": 11,
+   "scriptRun": 35.10000014305115,
+   "scriptMs": 56.885999999999996,
+   "firstLayout": 263.2999999523163,
+   "relayout": 3.299999713897705,
+   "measuring": 7.5,
+   "behaviorsTotal": 12.100000619888306,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.700000047683716
+     "ms": 4.799999952316284
     },
     {
      "name": "scrollSpy",
-     "ms": 0.8999998569488525
+     "ms": 1
     },
     {
      "name": "picker",
      "ms": 0.7999999523162842
     },
     {
-     "name": "pager",
-     "ms": 0.5999999046325684
-    },
-    {
-     "name": "theme",
+     "name": "dialog",
      "ms": 0.5
     },
     {
-     "name": "dialog",
+     "name": "pager",
+     "ms": 0.5
+    },
+    {
+     "name": "theme",
      "ms": 0.40000009536743164
     },
     {
      "name": "stickyBar",
-     "ms": 0.2999999523162842
+     "ms": 0.40000009536743164
     },
     {
      "name": "drawer",
      "ms": 0.20000004768371582
     },
     {
-     "name": "tabs",
+     "name": "toast",
      "ms": 0.20000004768371582
     },
     {
-     "name": "popover",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "reorder",
+     "name": "lightbox",
      "ms": 0.20000004768371582
     },
     {
@@ -1494,48 +1490,48 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "toast",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "datetimepicker",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "sheet",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "slider",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "carousel",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "lightbox",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "board",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "strength",
-     "ms": 0.09999990463256836
-    },
-    {
      "name": "radial",
-     "ms": 0.09999990463256836
+     "ms": 0.20000004768371582
     },
     {
      "name": "fileField",
-     "ms": 0
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "copy",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "siteIndex",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "tabs",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "slider",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "weekpicker",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "popover",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "colorpicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "speedDial",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "reorder",
+     "ms": 0.09999990463256836
     },
     {
      "name": "press",
@@ -1543,6 +1539,10 @@
     },
     {
      "name": "menu",
+     "ms": 0
+    },
+    {
+     "name": "sheet",
      "ms": 0
     },
     {
@@ -1558,15 +1558,15 @@
      "ms": 0
     },
     {
-     "name": "copy",
-     "ms": 0
-    },
-    {
      "name": "tableSort",
      "ms": 0
     },
     {
      "name": "tableSelect",
+     "ms": 0
+    },
+    {
+     "name": "carousel",
      "ms": 0
     },
     {
@@ -1594,6 +1594,10 @@
      "ms": 0
     },
     {
+     "name": "datetimepicker",
+     "ms": 0
+    },
+    {
      "name": "datepicker",
      "ms": 0
     },
@@ -1603,14 +1607,6 @@
     },
     {
      "name": "monthpicker",
-     "ms": 0
-    },
-    {
-     "name": "weekpicker",
-     "ms": 0
-    },
-    {
-     "name": "colorpicker",
      "ms": 0
     },
     {
@@ -1627,10 +1623,6 @@
     },
     {
      "name": "otp",
-     "ms": 0
-    },
-    {
-     "name": "speedDial",
      "ms": 0
     },
     {
@@ -1663,6 +1655,14 @@
     },
     {
      "name": "palette",
+     "ms": 0
+    },
+    {
+     "name": "board",
+     "ms": 0
+    },
+    {
+     "name": "strength",
      "ms": 0
     },
     {
@@ -1675,32 +1675,28 @@
    "page": "index.html",
    "domNodes": 297,
    "scrollbars": 1,
-   "scriptRun": 181.20000004768372,
-   "scriptMs": 50.34,
-   "firstLayout": 128.89999985694885,
-   "relayout": 13.600000143051147,
-   "measuring": 6.299999952316284,
-   "behaviorsTotal": 13.500000238418579,
+   "scriptRun": 37.19999980926514,
+   "scriptMs": 57.187000000000005,
+   "firstLayout": 134.29999995231628,
+   "relayout": 15.200000047683716,
+   "measuring": 7,
+   "behaviorsTotal": 15,
    "behaviors": [
     {
-     "name": "siteNav",
-     "ms": 4.1000001430511475
+     "name": "siteIndex",
+     "ms": 5.199999809265137
     },
     {
-     "name": "siteIndex",
-     "ms": 3.6000001430511475
+     "name": "siteNav",
+     "ms": 4.900000095367432
     },
     {
      "name": "picker",
      "ms": 0.7999999523162842
     },
     {
-     "name": "stickyBar",
+     "name": "pager",
      "ms": 0.40000009536743164
-    },
-    {
-     "name": "theme",
-     "ms": 0.39999985694885254
     },
     {
      "name": "dialog",
@@ -1708,38 +1704,42 @@
     },
     {
      "name": "mask",
+     "ms": 0.39999985694885254
+    },
+    {
+     "name": "theme",
      "ms": 0.2999999523162842
     },
     {
      "name": "drawer",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "tabs",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "slider",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "pager",
-     "ms": 0.20000004768371582
+     "ms": 0.2999999523162842
     },
     {
      "name": "toast",
-     "ms": 0.10000014305114746
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "stickyBar",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "reorder",
+     "ms": 0.20000004768371582
     },
     {
      "name": "copy",
-     "ms": 0.10000014305114746
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "popover",
+     "ms": 0.19999980926513672
     },
     {
      "name": "fileField",
      "ms": 0.09999990463256836
     },
     {
-     "name": "popover",
+     "name": "slider",
      "ms": 0.09999990463256836
     },
     {
@@ -1747,11 +1747,23 @@
      "ms": 0.09999990463256836
     },
     {
-     "name": "reorder",
+     "name": "rating",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "loadMore",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "toolbar",
      "ms": 0.09999990463256836
     },
     {
      "name": "press",
+     "ms": 0
+    },
+    {
+     "name": "tabs",
      "ms": 0
     },
     {
@@ -1843,10 +1855,6 @@
      "ms": 0
     },
     {
-     "name": "rating",
-     "ms": 0
-    },
-    {
      "name": "otp",
      "ms": 0
     },
@@ -1859,10 +1867,6 @@
      "ms": 0
     },
     {
-     "name": "loadMore",
-     "ms": 0
-    },
-    {
      "name": "infiniteList",
      "ms": 0
     },
@@ -1872,10 +1876,6 @@
     },
     {
      "name": "consent",
-     "ms": 0
-    },
-    {
-     "name": "toolbar",
      "ms": 0
     },
     {
@@ -1912,91 +1912,91 @@
    "page": "interactions.html",
    "domNodes": 1431,
    "scrollbars": 1,
-   "scriptRun": 224.09999990463257,
-   "scriptMs": 81.38199999999999,
-   "firstLayout": 14.5,
-   "relayout": 42.49999952316284,
-   "measuring": 15.5,
-   "behaviorsTotal": 38.99999976158142,
+   "scriptRun": 79.09999990463257,
+   "scriptMs": 98.01400000000001,
+   "firstLayout": 150.10000014305115,
+   "relayout": 46.50000047683716,
+   "measuring": 18.09999990463257,
+   "behaviorsTotal": 44.69999980926514,
    "behaviors": [
     {
      "name": "picker",
-     "ms": 6.299999952316284
+     "ms": 7.8999998569488525
     },
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 5
     },
     {
      "name": "datepicker",
-     "ms": 3.0999999046325684
+     "ms": 3.200000047683716
     },
     {
      "name": "combobox",
-     "ms": 2.1000001430511475
+     "ms": 2.799999952316284
+    },
+    {
+     "name": "reorder",
+     "ms": 2.200000047683716
     },
     {
      "name": "popover",
+     "ms": 2.0999999046325684
+    },
+    {
+     "name": "weekpicker",
      "ms": 2
     },
     {
      "name": "datetimepicker",
-     "ms": 1.7999999523162842
-    },
-    {
-     "name": "weekpicker",
-     "ms": 1.5999999046325684
-    },
-    {
-     "name": "reorder",
-     "ms": 1.4000000953674316
-    },
-    {
-     "name": "rating",
-     "ms": 1.2999999523162842
-    },
-    {
-     "name": "timepicker",
-     "ms": 1.2000000476837158
+     "ms": 1.8000001907348633
     },
     {
      "name": "scrollSpy",
-     "ms": 1.1999998092651367
+     "ms": 1.2000000476837158
     },
     {
-     "name": "monthpicker",
-     "ms": 1.0999999046325684
+     "name": "colorpicker",
+     "ms": 1.2000000476837158
     },
     {
      "name": "numberStepper",
-     "ms": 1
+     "ms": 1.2000000476837158
+    },
+    {
+     "name": "rating",
+     "ms": 1.2000000476837158
+    },
+    {
+     "name": "monthpicker",
+     "ms": 1.1999998092651367
+    },
+    {
+     "name": "timepicker",
+     "ms": 1.0999999046325684
     },
     {
      "name": "otp",
      "ms": 1
     },
     {
-     "name": "colorpicker",
-     "ms": 0.9000000953674316
-    },
-    {
      "name": "palette",
-     "ms": 0.9000000953674316
+     "ms": 1
     },
     {
      "name": "tagInput",
-     "ms": 0.6000001430511475
+     "ms": 0.8999998569488525
     },
     {
      "name": "pager",
-     "ms": 0.5999999046325684
-    },
-    {
-     "name": "drawer",
-     "ms": 0.40000009536743164
+     "ms": 0.7000000476837158
     },
     {
      "name": "menu",
+     "ms": 0.6000001430511475
+    },
+    {
+     "name": "drawer",
      "ms": 0.40000009536743164
     },
     {
@@ -2012,27 +2012,47 @@
      "ms": 0.39999985694885254
     },
     {
-     "name": "stickyBar",
+     "name": "theme",
      "ms": 0.39999985694885254
     },
     {
-     "name": "theme",
+     "name": "stickyBar",
      "ms": 0.2999999523162842
+    },
+    {
+     "name": "tabs",
+     "ms": 0.20000004768371582
     },
     {
      "name": "dialog",
      "ms": 0.20000004768371582
     },
     {
-     "name": "slider",
+     "name": "toast",
      "ms": 0.20000004768371582
     },
     {
-     "name": "copy",
+     "name": "counter",
      "ms": 0.20000004768371582
     },
     {
-     "name": "siteIndex",
+     "name": "tableSort",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "carousel",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "loadMore",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "mask",
      "ms": 0.20000004768371582
     },
     {
@@ -2040,39 +2060,31 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "tabs",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "toast",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "loadMore",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "lightbox",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "mask",
-     "ms": 0.10000014305114746
-    },
-    {
      "name": "sheet",
-     "ms": 0.09999990463256836
+     "ms": 0.19999980926513672
     },
     {
-     "name": "tableSelect",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "carousel",
-     "ms": 0.09999990463256836
+     "name": "siteIndex",
+     "ms": 0.19999980926513672
     },
     {
      "name": "infiniteList",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "board",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "scrollbar",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "pressable",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "toolbar",
      "ms": 0.09999990463256836
     },
     {
@@ -2080,11 +2092,11 @@
      "ms": 0
     },
     {
-     "name": "autosize",
+     "name": "slider",
      "ms": 0
     },
     {
-     "name": "counter",
+     "name": "autosize",
      "ms": 0
     },
     {
@@ -2092,7 +2104,11 @@
      "ms": 0
     },
     {
-     "name": "tableSort",
+     "name": "copy",
+     "ms": 0
+    },
+    {
+     "name": "tableSelect",
      "ms": 0
     },
     {
@@ -2108,10 +2124,6 @@
      "ms": 0
     },
     {
-     "name": "pressable",
-     "ms": 0
-    },
-    {
      "name": "segmented",
      "ms": 0
     },
@@ -2124,23 +2136,11 @@
      "ms": 0
     },
     {
-     "name": "toolbar",
-     "ms": 0
-    },
-    {
      "name": "editor",
      "ms": 0
     },
     {
-     "name": "board",
-     "ms": 0
-    },
-    {
      "name": "strength",
-     "ms": 0
-    },
-    {
-     "name": "scrollbar",
      "ms": 0
     }
    ]
@@ -2149,51 +2149,51 @@
    "page": "layout.html",
    "domNodes": 522,
    "scrollbars": 1,
-   "scriptRun": 230.40000009536743,
-   "scriptMs": 54.553999999999995,
-   "firstLayout": 196,
-   "relayout": 6.499999761581421,
-   "measuring": 7.200000047683716,
-   "behaviorsTotal": 10.999999761581421,
+   "scriptRun": 36.40000009536743,
+   "scriptMs": 58.923,
+   "firstLayout": 217.5,
+   "relayout": 4.500000238418579,
+   "measuring": 8.599999904632568,
+   "behaviorsTotal": 11.199999809265137,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 4.8999998569488525
     },
     {
      "name": "scrollSpy",
-     "ms": 1
+     "ms": 0.9000000953674316
     },
     {
      "name": "picker",
-     "ms": 0.7000000476837158
-    },
-    {
-     "name": "pager",
-     "ms": 0.6000001430511475
+     "ms": 0.7999999523162842
     },
     {
      "name": "theme",
-     "ms": 0.40000009536743164
-    },
-    {
-     "name": "dialog",
-     "ms": 0.40000009536743164
-    },
-    {
-     "name": "stickyBar",
-     "ms": 0.39999985694885254
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.2999999523162842
-    },
-    {
-     "name": "fileField",
-     "ms": 0.20000004768371582
+     "ms": 0.6999998092651367
     },
     {
      "name": "drawer",
+     "ms": 0.40000009536743164
+    },
+    {
+     "name": "pager",
+     "ms": 0.40000009536743164
+    },
+    {
+     "name": "popover",
+     "ms": 0.39999985694885254
+    },
+    {
+     "name": "dialog",
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "stickyBar",
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "menu",
      "ms": 0.20000004768371582
     },
     {
@@ -2201,55 +2201,59 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "autosize",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "mask",
+     "name": "combobox",
      "ms": 0.20000004768371582
     },
     {
      "name": "tabs",
-     "ms": 0.09999990463256836
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "siteIndex",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "mask",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "slider",
+     "ms": 0.10000014305114746
     },
     {
      "name": "copy",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "tagInput",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "radial",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "carousel",
      "ms": 0.09999990463256836
     },
     {
-     "name": "stepper",
+     "name": "loadMore",
      "ms": 0.09999990463256836
     },
     {
-     "name": "popover",
+     "name": "virtualList",
      "ms": 0.09999990463256836
     },
     {
-     "name": "combobox",
+     "name": "lightbox",
      "ms": 0.09999990463256836
     },
     {
-     "name": "datetimepicker",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "weekpicker",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "reorder",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "palette",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "press",
+     "name": "fileField",
      "ms": 0
     },
     {
-     "name": "menu",
+     "name": "press",
      "ms": 0
     },
     {
@@ -2257,7 +2261,7 @@
      "ms": 0
     },
     {
-     "name": "slider",
+     "name": "autosize",
      "ms": 0
     },
     {
@@ -2277,7 +2281,7 @@
      "ms": 0
     },
     {
-     "name": "carousel",
+     "name": "stepper",
      "ms": 0
     },
     {
@@ -2297,6 +2301,10 @@
      "ms": 0
     },
     {
+     "name": "datetimepicker",
+     "ms": 0
+    },
+    {
      "name": "datepicker",
      "ms": 0
     },
@@ -2309,11 +2317,11 @@
      "ms": 0
     },
     {
-     "name": "colorpicker",
+     "name": "weekpicker",
      "ms": 0
     },
     {
-     "name": "tagInput",
+     "name": "colorpicker",
      "ms": 0
     },
     {
@@ -2337,15 +2345,11 @@
      "ms": 0
     },
     {
-     "name": "loadMore",
+     "name": "reorder",
      "ms": 0
     },
     {
      "name": "infiniteList",
-     "ms": 0
-    },
-    {
-     "name": "virtualList",
      "ms": 0
     },
     {
@@ -2361,7 +2365,7 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
+     "name": "palette",
      "ms": 0
     },
     {
@@ -2370,10 +2374,6 @@
     },
     {
      "name": "strength",
-     "ms": 0
-    },
-    {
-     "name": "radial",
      "ms": 0
     },
     {
@@ -2386,51 +2386,51 @@
    "page": "marketing.html",
    "domNodes": 596,
    "scrollbars": 1,
-   "scriptRun": 255.70000004768372,
-   "scriptMs": 50.098,
-   "firstLayout": 231.79999995231628,
-   "relayout": 6.800000190734863,
-   "measuring": 8.599999904632568,
-   "behaviorsTotal": 11.499999761581421,
+   "scriptRun": 38.299999952316284,
+   "scriptMs": 59.583999999999996,
+   "firstLayout": 49.40000009536743,
+   "relayout": 4.3999998569488525,
+   "measuring": 9.099999904632568,
+   "behaviorsTotal": 11.999999761581421,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.9000000953674316
-    },
-    {
-     "name": "picker",
-     "ms": 0.7999999523162842
+     "ms": 4.6000001430511475
     },
     {
      "name": "scrollSpy",
      "ms": 0.7999999523162842
     },
     {
+     "name": "picker",
+     "ms": 0.6999998092651367
+    },
+    {
      "name": "pager",
-     "ms": 0.5999999046325684
+     "ms": 0.6000001430511475
     },
     {
      "name": "theme",
-     "ms": 0.5
-    },
-    {
-     "name": "dialog",
      "ms": 0.40000009536743164
     },
     {
-     "name": "segmented",
+     "name": "dialog",
      "ms": 0.39999985694885254
+    },
+    {
+     "name": "segmented",
+     "ms": 0.2999999523162842
     },
     {
      "name": "stickyBar",
-     "ms": 0.39999985694885254
+     "ms": 0.2999999523162842
+    },
+    {
+     "name": "mask",
+     "ms": 0.2999999523162842
     },
     {
      "name": "drawer",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "tabs",
      "ms": 0.20000004768371582
     },
     {
@@ -2438,43 +2438,67 @@
      "ms": 0.20000004768371582
     },
     {
+     "name": "siteIndex",
+     "ms": 0.20000004768371582
+    },
+    {
      "name": "carousel",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "tagInput",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "mask",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "radial",
-     "ms": 0.20000004768371582
+     "ms": 0.19999980926513672
     },
     {
      "name": "popover",
      "ms": 0.19999980926513672
     },
     {
-     "name": "lightbox",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "slider",
+     "name": "fileField",
      "ms": 0.10000014305114746
     },
     {
-     "name": "fileField",
+     "name": "tabs",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "timepicker",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "otp",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "reorder",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "slider",
      "ms": 0.09999990463256836
     },
     {
-     "name": "siteIndex",
+     "name": "combobox",
      "ms": 0.09999990463256836
     },
     {
      "name": "datepicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "tagInput",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "loadMore",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "radial",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "scrollbar",
      "ms": 0.09999990463256836
     },
     {
@@ -2530,15 +2554,7 @@
      "ms": 0
     },
     {
-     "name": "combobox",
-     "ms": 0
-    },
-    {
      "name": "datetimepicker",
-     "ms": 0
-    },
-    {
-     "name": "timepicker",
      "ms": 0
     },
     {
@@ -2562,23 +2578,11 @@
      "ms": 0
     },
     {
-     "name": "otp",
-     "ms": 0
-    },
-    {
      "name": "speedDial",
      "ms": 0
     },
     {
      "name": "inlineEdit",
-     "ms": 0
-    },
-    {
-     "name": "reorder",
-     "ms": 0
-    },
-    {
-     "name": "loadMore",
      "ms": 0
     },
     {
@@ -2611,10 +2615,6 @@
     },
     {
      "name": "strength",
-     "ms": 0
-    },
-    {
-     "name": "scrollbar",
      "ms": 0
     }
    ]
@@ -2623,55 +2623,59 @@
    "page": "media.html",
    "domNodes": 448,
    "scrollbars": 1,
-   "scriptRun": 223,
-   "scriptMs": 52.473,
-   "firstLayout": 180.09999990463257,
-   "relayout": 8.000000238418579,
-   "measuring": 6.799999952316284,
-   "behaviorsTotal": 12.800000190734863,
+   "scriptRun": 45.700000047683716,
+   "scriptMs": 59.337,
+   "firstLayout": 47.299999952316284,
+   "relayout": 6.6000001430511475,
+   "measuring": 8.5,
+   "behaviorsTotal": 15.09999966621399,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.8000001907348633
+     "ms": 4.900000095367432
     },
     {
      "name": "lightbox",
-     "ms": 2
+     "ms": 2.4000000953674316
     },
     {
      "name": "carousel",
-     "ms": 0.8000001907348633
-    },
-    {
-     "name": "picker",
-     "ms": 0.7999999523162842
+     "ms": 1.2000000476837158
     },
     {
      "name": "scrollSpy",
-     "ms": 0.7000000476837158
+     "ms": 0.9000000953674316
     },
     {
      "name": "pager",
-     "ms": 0.5999999046325684
+     "ms": 0.7999999523162842
+    },
+    {
+     "name": "picker",
+     "ms": 0.6999998092651367
     },
     {
      "name": "theme",
      "ms": 0.40000009536743164
     },
     {
-     "name": "dialog",
-     "ms": 0.2999999523162842
+     "name": "stickyBar",
+     "ms": 0.39999985694885254
     },
     {
-     "name": "stickyBar",
-     "ms": 0.2999999523162842
+     "name": "dialog",
+     "ms": 0.3000001907348633
     },
     {
      "name": "mask",
-     "ms": 0.2999999523162842
+     "ms": 0.3000001907348633
     },
     {
      "name": "drawer",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "toast",
      "ms": 0.20000004768371582
     },
     {
@@ -2683,52 +2687,36 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "datetimepicker",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "toast",
-     "ms": 0.19999980926513672
-    },
-    {
      "name": "copy",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "reorder",
-     "ms": 0.19999980926513672
+     "ms": 0.10000014305114746
     },
     {
      "name": "tabs",
-     "ms": 0.10000014305114746
+     "ms": 0.09999990463256836
     },
     {
-     "name": "slider",
-     "ms": 0.10000014305114746
+     "name": "sheet",
+     "ms": 0.09999990463256836
     },
     {
-     "name": "tagInput",
-     "ms": 0.10000014305114746
+     "name": "autosize",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "progressRing",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "dismiss",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "reorder",
+     "ms": 0.09999990463256836
     },
     {
      "name": "fileField",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "stepper",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "board",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "radial",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "scrollbar",
-     "ms": 0.09999990463256836
+     "ms": 0
     },
     {
      "name": "press",
@@ -2739,11 +2727,7 @@
      "ms": 0
     },
     {
-     "name": "sheet",
-     "ms": 0
-    },
-    {
-     "name": "autosize",
+     "name": "slider",
      "ms": 0
     },
     {
@@ -2763,11 +2747,7 @@
      "ms": 0
     },
     {
-     "name": "progressRing",
-     "ms": 0
-    },
-    {
-     "name": "dismiss",
+     "name": "stepper",
      "ms": 0
     },
     {
@@ -2780,6 +2760,10 @@
     },
     {
      "name": "combobox",
+     "ms": 0
+    },
+    {
+     "name": "datetimepicker",
      "ms": 0
     },
     {
@@ -2800,6 +2784,10 @@
     },
     {
      "name": "colorpicker",
+     "ms": 0
+    },
+    {
+     "name": "tagInput",
      "ms": 0
     },
     {
@@ -2851,7 +2839,19 @@
      "ms": 0
     },
     {
+     "name": "board",
+     "ms": 0
+    },
+    {
      "name": "strength",
+     "ms": 0
+    },
+    {
+     "name": "radial",
+     "ms": 0
+    },
+    {
+     "name": "scrollbar",
      "ms": 0
     }
    ]
@@ -2860,20 +2860,28 @@
    "page": "navigation.html",
    "domNodes": 605,
    "scrollbars": 1,
-   "scriptRun": 255.60000014305115,
-   "scriptMs": 56.367,
-   "firstLayout": 211.69999980926514,
-   "relayout": 9,
-   "measuring": 9,
-   "behaviorsTotal": 12.399999618530273,
+   "scriptRun": 45.59999990463257,
+   "scriptMs": 65.578,
+   "firstLayout": 19.5,
+   "relayout": 9.59999966621399,
+   "measuring": 10.5,
+   "behaviorsTotal": 15.40000033378601,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.299999952316284
+     "ms": 4.599999904632568
     },
     {
      "name": "tabs",
-     "ms": 1.3999998569488525
+     "ms": 1.5
+    },
+    {
+     "name": "menu",
+     "ms": 1.2999999523162842
+    },
+    {
+     "name": "stepper",
+     "ms": 0.7999999523162842
     },
     {
      "name": "scrollSpy",
@@ -2881,42 +2889,34 @@
     },
     {
      "name": "picker",
-     "ms": 0.7000000476837158
-    },
-    {
-     "name": "menu",
-     "ms": 0.7000000476837158
+     "ms": 0.6000001430511475
     },
     {
      "name": "drawer",
      "ms": 0.5999999046325684
     },
     {
-     "name": "stepper",
-     "ms": 0.5999999046325684
+     "name": "pager",
+     "ms": 0.5
     },
     {
      "name": "theme",
      "ms": 0.40000009536743164
     },
     {
-     "name": "pager",
-     "ms": 0.39999985694885254
-    },
-    {
-     "name": "mask",
+     "name": "stickyBar",
      "ms": 0.2999999523162842
     },
     {
-     "name": "fileField",
+     "name": "sheet",
      "ms": 0.20000004768371582
     },
     {
-     "name": "dialog",
+     "name": "toast",
      "ms": 0.20000004768371582
     },
     {
-     "name": "stickyBar",
+     "name": "progressRing",
      "ms": 0.20000004768371582
     },
     {
@@ -2924,59 +2924,51 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "carousel",
+     "name": "reorder",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "mask",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "fileField",
      "ms": 0.19999980926513672
     },
     {
-     "name": "toast",
+     "name": "dialog",
      "ms": 0.10000014305114746
     },
     {
-     "name": "progressRing",
+     "name": "timepicker",
      "ms": 0.10000014305114746
-    },
-    {
-     "name": "reorder",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "datepicker",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "loadMore",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "consent",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "palette",
-     "ms": 0.09999990463256836
     },
     {
      "name": "radial",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "slider",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "autosize",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "copy",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "segmented",
      "ms": 0.09999990463256836
     },
     {
      "name": "press",
-     "ms": 0
-    },
-    {
-     "name": "sheet",
-     "ms": 0
-    },
-    {
-     "name": "slider",
-     "ms": 0
-    },
-    {
-     "name": "autosize",
      "ms": 0
     },
     {
@@ -2988,15 +2980,15 @@
      "ms": 0
     },
     {
-     "name": "copy",
-     "ms": 0
-    },
-    {
      "name": "tableSort",
      "ms": 0
     },
     {
      "name": "tableSelect",
+     "ms": 0
+    },
+    {
+     "name": "carousel",
      "ms": 0
     },
     {
@@ -3008,7 +3000,7 @@
      "ms": 0
     },
     {
-     "name": "segmented",
+     "name": "siteIndex",
      "ms": 0
     },
     {
@@ -3020,7 +3012,7 @@
      "ms": 0
     },
     {
-     "name": "timepicker",
+     "name": "datepicker",
      "ms": 0
     },
     {
@@ -3060,11 +3052,19 @@
      "ms": 0
     },
     {
+     "name": "loadMore",
+     "ms": 0
+    },
+    {
      "name": "infiniteList",
      "ms": 0
     },
     {
      "name": "virtualList",
+     "ms": 0
+    },
+    {
+     "name": "consent",
      "ms": 0
     },
     {
@@ -3076,7 +3076,7 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
+     "name": "palette",
      "ms": 0
     },
     {
@@ -3097,261 +3097,60 @@
    "page": "patterns.html",
    "domNodes": 1151,
    "scrollbars": 1,
-   "scriptRun": 97.90000009536743,
-   "scriptMs": 71.81700000000001,
-   "firstLayout": 52.5,
-   "relayout": 10.099999904632568,
-   "measuring": 11.700000047683716,
-   "behaviorsTotal": 19.699999570846558,
+   "scriptRun": 52.799999952316284,
+   "scriptMs": 81.236,
+   "firstLayout": 77.60000014305115,
+   "relayout": 10,
+   "measuring": 14.399999856948853,
+   "behaviorsTotal": 22.59999966621399,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 4.200000047683716
     },
     {
      "name": "combobox",
-     "ms": 2
-    },
-    {
-     "name": "datepicker",
-     "ms": 1.2000000476837158
-    },
-    {
-     "name": "popover",
-     "ms": 1.1000001430511475
+     "ms": 2.5
     },
     {
      "name": "board",
-     "ms": 0.9000000953674316
+     "ms": 1.2999999523162842
     },
     {
-     "name": "picker",
-     "ms": 0.7999999523162842
+     "name": "popover",
+     "ms": 1.0999999046325684
     },
     {
      "name": "dialog",
-     "ms": 0.7999999523162842
+     "ms": 1
+    },
+    {
+     "name": "datepicker",
+     "ms": 1
     },
     {
      "name": "scrollSpy",
-     "ms": 0.7000000476837158
-    },
-    {
-     "name": "numberStepper",
-     "ms": 0.7000000476837158
-    },
-    {
-     "name": "autosize",
-     "ms": 0.5999999046325684
-    },
-    {
-     "name": "pager",
-     "ms": 0.5999999046325684
+     "ms": 0.9000000953674316
     },
     {
      "name": "otp",
-     "ms": 0.5999999046325684
-    },
-    {
-     "name": "inlineEdit",
-     "ms": 0.5
+     "ms": 0.8999998569488525
     },
     {
      "name": "consent",
-     "ms": 0.5
-    },
-    {
-     "name": "theme",
-     "ms": 0.39999985694885254
-    },
-    {
-     "name": "stickyBar",
-     "ms": 0.2999999523162842
-    },
-    {
-     "name": "fileField",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "drawer",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "sheet",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "toast",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "carousel",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "speedDial",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "mask",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "radial",
-     "ms": 0.20000004768371582
-    },
-    {
-     "name": "datetimepicker",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "colorpicker",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "strength",
-     "ms": 0.19999980926513672
-    },
-    {
-     "name": "tabs",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "slider",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "copy",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "siteIndex",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "infiniteList",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "lightbox",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "toolbar",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "press",
-     "ms": 0
-    },
-    {
-     "name": "menu",
-     "ms": 0
-    },
-    {
-     "name": "counter",
-     "ms": 0
-    },
-    {
-     "name": "fileDrop",
-     "ms": 0
-    },
-    {
-     "name": "tableSort",
-     "ms": 0
-    },
-    {
-     "name": "tableSelect",
-     "ms": 0
-    },
-    {
-     "name": "stepper",
-     "ms": 0
-    },
-    {
-     "name": "progressRing",
-     "ms": 0
-    },
-    {
-     "name": "dismiss",
-     "ms": 0
-    },
-    {
-     "name": "pressable",
-     "ms": 0
-    },
-    {
-     "name": "segmented",
-     "ms": 0
-    },
-    {
-     "name": "timepicker",
-     "ms": 0
-    },
-    {
-     "name": "monthpicker",
-     "ms": 0
-    },
-    {
-     "name": "weekpicker",
-     "ms": 0
-    },
-    {
-     "name": "tagInput",
-     "ms": 0
-    },
-    {
-     "name": "rating",
-     "ms": 0
-    },
-    {
-     "name": "reorder",
-     "ms": 0
-    },
-    {
-     "name": "loadMore",
-     "ms": 0
-    },
-    {
-     "name": "virtualList",
-     "ms": 0
-    },
-    {
-     "name": "editor",
-     "ms": 0
-    },
-    {
-     "name": "palette",
-     "ms": 0
-    },
-    {
-     "name": "scrollbar",
-     "ms": 0
-    }
-   ]
-  },
-  {
-   "page": "selection.html",
-   "domNodes": 445,
-   "scrollbars": 1,
-   "scriptRun": 182.5,
-   "scriptMs": 49.806999999999995,
-   "firstLayout": 153.09999990463257,
-   "relayout": 5.800000190734863,
-   "measuring": 6.900000095367432,
-   "behaviorsTotal": 10.900000095367432,
-   "behaviors": [
-    {
-     "name": "siteNav",
-     "ms": 3.8999998569488525
-    },
-    {
-     "name": "scrollSpy",
      "ms": 0.8999998569488525
     },
     {
      "name": "picker",
-     "ms": 0.7000000476837158
+     "ms": 0.7999999523162842
+    },
+    {
+     "name": "numberStepper",
+     "ms": 0.7999999523162842
+    },
+    {
+     "name": "autosize",
+     "ms": 0.6000001430511475
     },
     {
      "name": "pager",
@@ -3363,15 +3162,11 @@
     },
     {
      "name": "stickyBar",
-     "ms": 0.40000009536743164
+     "ms": 0.39999985694885254
     },
     {
-     "name": "dialog",
-     "ms": 0.3000001907348633
-    },
-    {
-     "name": "mask",
-     "ms": 0.2999999523162842
+     "name": "inlineEdit",
+     "ms": 0.39999985694885254
     },
     {
      "name": "drawer",
@@ -3382,31 +3177,71 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "popover",
+     "name": "virtualList",
      "ms": 0.20000004768371582
+    },
+    {
+     "name": "palette",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "mask",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "radial",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "tabs",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "sheet",
+     "ms": 0.19999980926513672
     },
     {
      "name": "siteIndex",
      "ms": 0.19999980926513672
     },
     {
-     "name": "carousel",
-     "ms": 0.10000014305114746
+     "name": "timepicker",
+     "ms": 0.19999980926513672
     },
     {
-     "name": "reorder",
+     "name": "fileField",
      "ms": 0.10000014305114746
-    },
-    {
-     "name": "tabs",
-     "ms": 0.09999990463256836
     },
     {
      "name": "slider",
-     "ms": 0.09999990463256836
+     "ms": 0.10000014305114746
     },
     {
-     "name": "combobox",
+     "name": "stepper",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "weekpicker",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "rating",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "loadMore",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "strength",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "scrollbar",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "carousel",
      "ms": 0.09999990463256836
     },
     {
@@ -3414,16 +3249,8 @@
      "ms": 0.09999990463256836
     },
     {
-     "name": "otp",
+     "name": "colorpicker",
      "ms": 0.09999990463256836
-    },
-    {
-     "name": "radial",
-     "ms": 0.09999990463256836
-    },
-    {
-     "name": "fileField",
-     "ms": 0
     },
     {
      "name": "press",
@@ -3431,14 +3258,6 @@
     },
     {
      "name": "menu",
-     "ms": 0
-    },
-    {
-     "name": "sheet",
-     "ms": 0
-    },
-    {
-     "name": "autosize",
      "ms": 0
     },
     {
@@ -3459,6 +3278,187 @@
     },
     {
      "name": "tableSelect",
+     "ms": 0
+    },
+    {
+     "name": "progressRing",
+     "ms": 0
+    },
+    {
+     "name": "dismiss",
+     "ms": 0
+    },
+    {
+     "name": "pressable",
+     "ms": 0
+    },
+    {
+     "name": "segmented",
+     "ms": 0
+    },
+    {
+     "name": "monthpicker",
+     "ms": 0
+    },
+    {
+     "name": "tagInput",
+     "ms": 0
+    },
+    {
+     "name": "speedDial",
+     "ms": 0
+    },
+    {
+     "name": "reorder",
+     "ms": 0
+    },
+    {
+     "name": "infiniteList",
+     "ms": 0
+    },
+    {
+     "name": "toolbar",
+     "ms": 0
+    },
+    {
+     "name": "editor",
+     "ms": 0
+    },
+    {
+     "name": "lightbox",
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "page": "selection.html",
+   "domNodes": 445,
+   "scrollbars": 1,
+   "scriptRun": 34.09999966621399,
+   "scriptMs": 53.598,
+   "firstLayout": 161.40000009536743,
+   "relayout": 4.1000001430511475,
+   "measuring": 7.599999904632568,
+   "behaviorsTotal": 10.299999952316284,
+   "behaviors": [
+    {
+     "name": "siteNav",
+     "ms": 3.5
+    },
+    {
+     "name": "scrollSpy",
+     "ms": 1
+    },
+    {
+     "name": "picker",
+     "ms": 0.7000000476837158
+    },
+    {
+     "name": "stickyBar",
+     "ms": 0.5
+    },
+    {
+     "name": "pager",
+     "ms": 0.5
+    },
+    {
+     "name": "theme",
+     "ms": 0.39999985694885254
+    },
+    {
+     "name": "dialog",
+     "ms": 0.39999985694885254
+    },
+    {
+     "name": "drawer",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "toast",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "counter",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "mask",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "scrollbar",
+     "ms": 0.20000004768371582
+    },
+    {
+     "name": "popover",
+     "ms": 0.19999980926513672
+    },
+    {
+     "name": "combobox",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "lightbox",
+     "ms": 0.10000014305114746
+    },
+    {
+     "name": "tabs",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "tableSelect",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "carousel",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "siteIndex",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "datetimepicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "reorder",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "fileField",
+     "ms": 0
+    },
+    {
+     "name": "press",
+     "ms": 0
+    },
+    {
+     "name": "menu",
+     "ms": 0
+    },
+    {
+     "name": "sheet",
+     "ms": 0
+    },
+    {
+     "name": "slider",
+     "ms": 0
+    },
+    {
+     "name": "autosize",
+     "ms": 0
+    },
+    {
+     "name": "fileDrop",
+     "ms": 0
+    },
+    {
+     "name": "copy",
+     "ms": 0
+    },
+    {
+     "name": "tableSort",
      "ms": 0
     },
     {
@@ -3511,6 +3511,10 @@
     },
     {
      "name": "rating",
+     "ms": 0
+    },
+    {
+     "name": "otp",
      "ms": 0
     },
     {
@@ -3550,10 +3554,6 @@
      "ms": 0
     },
     {
-     "name": "lightbox",
-     "ms": 0
-    },
-    {
      "name": "board",
      "ms": 0
     },
@@ -3562,7 +3562,7 @@
      "ms": 0
     },
     {
-     "name": "scrollbar",
+     "name": "radial",
      "ms": 0
     }
    ]
@@ -3571,16 +3571,16 @@
    "page": "surfaces.html",
    "domNodes": 458,
    "scrollbars": 1,
-   "scriptRun": 232.09999990463257,
-   "scriptMs": 51.419,
-   "firstLayout": 180.29999995231628,
-   "relayout": 6.1000001430511475,
-   "measuring": 10.200000047683716,
-   "behaviorsTotal": 10.399999856948853,
+   "scriptRun": 39.19999980926514,
+   "scriptMs": 58.146,
+   "firstLayout": 19,
+   "relayout": 4.299999952316284,
+   "measuring": 10.700000047683716,
+   "behaviorsTotal": 10.299999952316284,
    "behaviors": [
     {
      "name": "siteNav",
-     "ms": 3.799999952316284
+     "ms": 4
     },
     {
      "name": "scrollSpy",
@@ -3588,10 +3588,6 @@
     },
     {
      "name": "picker",
-     "ms": 0.7000000476837158
-    },
-    {
-     "name": "sheet",
      "ms": 0.5999999046325684
     },
     {
@@ -3599,23 +3595,27 @@
      "ms": 0.5
     },
     {
-     "name": "pager",
-     "ms": 0.5
+     "name": "sheet",
+     "ms": 0.40000009536743164
     },
     {
-     "name": "dialog",
+     "name": "pager",
      "ms": 0.40000009536743164
     },
     {
      "name": "stickyBar",
+     "ms": 0.3000001907348633
+    },
+    {
+     "name": "dialog",
      "ms": 0.2999999523162842
     },
     {
-     "name": "siteIndex",
+     "name": "drawer",
      "ms": 0.20000004768371582
     },
     {
-     "name": "popover",
+     "name": "tabs",
      "ms": 0.20000004768371582
     },
     {
@@ -3623,19 +3623,15 @@
      "ms": 0.20000004768371582
     },
     {
-     "name": "toast",
+     "name": "popover",
      "ms": 0.19999980926513672
     },
     {
-     "name": "tabs",
+     "name": "toast",
      "ms": 0.10000014305114746
     },
     {
-     "name": "tableSelect",
-     "ms": 0.10000014305114746
-    },
-    {
-     "name": "datepicker",
+     "name": "slider",
      "ms": 0.10000014305114746
     },
     {
@@ -3647,7 +3643,23 @@
      "ms": 0.09999990463256836
     },
     {
-     "name": "drawer",
+     "name": "carousel",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "progressRing",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "datetimepicker",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "rating",
+     "ms": 0.09999990463256836
+    },
+    {
+     "name": "editor",
      "ms": 0.09999990463256836
     },
     {
@@ -3660,10 +3672,6 @@
     },
     {
      "name": "menu",
-     "ms": 0
-    },
-    {
-     "name": "slider",
      "ms": 0
     },
     {
@@ -3687,15 +3695,11 @@
      "ms": 0
     },
     {
-     "name": "carousel",
+     "name": "tableSelect",
      "ms": 0
     },
     {
      "name": "stepper",
-     "ms": 0
-    },
-    {
-     "name": "progressRing",
      "ms": 0
     },
     {
@@ -3711,11 +3715,15 @@
      "ms": 0
     },
     {
+     "name": "siteIndex",
+     "ms": 0
+    },
+    {
      "name": "combobox",
      "ms": 0
     },
     {
-     "name": "datetimepicker",
+     "name": "datepicker",
      "ms": 0
     },
     {
@@ -3740,10 +3748,6 @@
     },
     {
      "name": "numberStepper",
-     "ms": 0
-    },
-    {
-     "name": "rating",
      "ms": 0
     },
     {
@@ -3776,10 +3780,6 @@
     },
     {
      "name": "toolbar",
-     "ms": 0
-    },
-    {
-     "name": "editor",
      "ms": 0
     },
     {

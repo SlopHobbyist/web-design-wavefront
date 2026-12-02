@@ -196,7 +196,10 @@ if (runtime) {
 /* ------------------------------------------------------------- start-up */
 if (breakdown) {
   say(`### Script start-up (${breakdown.profile})`);
-  say('"Script run" is the top of `design_language.js` to the end of `UI.init()`. "First layout" is the ' +
+  say('"Script run" is the script\'s start-up as it ships, which is two tasks added together: the top of ' +
+    '`design_language.js` to its last line, by which every behavior has run, and then the reading of what they ' +
+    'left to be measured. The other columns are from loads where that reading is done on the spot, so that each ' +
+    'part is charged for its own work. "First layout" is the ' +
     'page\'s first style and layout pass, which the script forces by reading geometry. "Layout of what behaviors ' +
     'wrote" is laying out the markup and attributes the behaviors add. "Measuring" is the queue of measurements ' +
     'they leave for the end: its reads, its writes, a layout between its stages, and the scrollbars\' search for ' +

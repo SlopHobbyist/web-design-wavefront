@@ -17,6 +17,7 @@ node tests/perf/bench.mjs breakdown                  # where script start-up tim
 node tests/perf/bench.mjs coverage                   # how much of the CSS and JS a page uses
 node tests/perf/bench.mjs runtime                    # scrolling and interaction cost
 node tests/perf/bench.mjs compare                    # the kit against other frameworks
+node tests/perf/bench.mjs serve                      # no measuring: serve the pages, compressed, to another tool
 
 node tests/perf/report.mjs --write                   # regenerate the tables in TESTING.md from results/
 ```
@@ -30,7 +31,7 @@ node tests/perf/profile-style.mjs --pages index,forms,interactions --selectors
 node tests/perf/profile-style.mjs --pages forms,interactions --kit source --forced
 ```
 
-`compare-layout.mjs` is not a benchmark. It answers the question every change made for speed has to answer first: does each page still lay out as it did? It loads every showcase page from a copy of the repository without the change and from the working tree, and compares every element's class, inline style, box, scroll position and state, then opens and closes each popover in turn and compares again. It exits 1 if anything differs. The top of the file says what it cannot see.
+`compare-layout.mjs` is not a benchmark. It answers the question every change made for speed has to answer first: does each page still lay out as it did? It loads every showcase page from a copy of the repository without the change and from the working tree, and compares every element's class, inline style, box, scroll position and state, then opens and closes each popover, drawer, menu and combobox in turn and compares again. It exits 1 if anything differs. The top of the file says what it cannot see. A node that moves by itself (a spinner, a typing dot, an indeterminate progress bar) can be reported as a difference when the two copies happen to be caught at different moments. So can the number of scrollbars on screen while a popover is open, when the page is still scrolling to what took focus. Run the page again before believing one.
 
 ```sh
 mkdir ../before && git archive HEAD | tar -x -C ../before
@@ -39,6 +40,17 @@ node tests/perf/compare-layout.mjs --before ../before --pages forms,interactions
 ```
 
 To time a change, use the same copy: run its own `tests/perf/bench.mjs` and the working tree's alternately in one session. Numbers from an earlier session drift by tens of milliseconds on the same machine, which is more than most changes are worth.
+
+### Serving the pages to another tool
+
+`serve` leaves the benchmark's server running, for a tool that brings its own browser, such as Lighthouse:
+
+```sh
+node tests/perf/bench.mjs serve                      # http://127.0.0.1:5510/, gzip
+node tests/perf/bench.mjs serve --port 8080 --compression br
+```
+
+It compresses what it sends. A development server usually does not, and an audit run against one mostly measures that: the stylesheet goes over the wire at 174 KB where a host that compresses sends 28 KB, and on a simulated slow connection the first paint waits for all of it. `?kit=source` on a page's address serves it against the full files, as in the benchmark.
 
 ### Full files or minified files
 

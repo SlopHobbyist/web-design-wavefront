@@ -3260,6 +3260,32 @@ hr {
               box-shadow var(--duration-slow) var(--ease-standard),
               visibility 0s linear var(--duration-slow);
 }
+/* Hidden is not the same as free. visibility: hidden keeps every box, so
+   the browser went on styling and laying out a closed drawer's contents:
+   at the first layout, again when each web font landed, again on every
+   change of theme. The sixteen links of a navigation drawer nobody had
+   opened cost 10-30ms of layout during a page load at a 4x CPU slowdown,
+   on every page. content-visibility: hidden skips the contents until they
+   are wanted and leaves the drawer's own box where it was.
+
+   It changes hands on the same clock as visibility: at once on opening,
+   since the open state lists no transition for it, and after the slide on
+   closing. That takes allow-discrete, without which it would switch the
+   moment the drawer started to close and the drawer would slide away
+   empty; so a browser that cannot do both gets neither.
+
+   A drawn scrollbar's gutter follows: while closed there is nothing inside
+   to overflow, and the scrollbar behavior reserves the gutter on the frame
+   the drawer opens (draw() in the script). */
+@supports (content-visibility: hidden) and (transition-behavior: allow-discrete) {
+  .drawer:not(.drawer-docked):not([data-open="true"]) {
+    content-visibility: hidden;
+    transition: transform var(--duration-slow) var(--ease-standard),
+                box-shadow var(--duration-slow) var(--ease-standard),
+                visibility 0s linear var(--duration-slow),
+                content-visibility 0s linear var(--duration-slow) allow-discrete;
+  }
+}
 /* Permanently docked variant for wide viewports. */
 /* Docked, it is no longer floating, so the shadow goes and the fill does the
    separating — the same trade the rest of the language makes. */
@@ -3584,6 +3610,19 @@ hr {
               visibility var(--duration-fast);
 }
 .menu[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
+/* A closed menu's items are not laid out; see the closed drawer for why and
+   for what the guard is about. The menu's own box is still there, shrunk to
+   its padding, so it also stops adding its height to whatever it would have
+   overflowed while nobody could see it. */
+@supports (content-visibility: hidden) and (transition-behavior: allow-discrete) {
+  .menu:not([data-open="true"]) {
+    content-visibility: hidden;
+    transition: opacity var(--duration-fast) var(--ease-standard),
+                transform var(--duration-fast) var(--ease-standard),
+                visibility var(--duration-fast),
+                content-visibility var(--duration-fast) allow-discrete;
+  }
+}
 /* Placement against the .menu-anchor, so a menu does not need an inline
    style to sit under its trigger. Logical insets, so both mirror. */
 .menu-start { top: calc(100% + var(--space-1)); inset-inline-start: 0; }
@@ -5071,6 +5110,16 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   transition: opacity var(--duration-base) var(--ease-decelerate),
               transform var(--duration-base) var(--ease-decelerate),
               visibility 0s;
+}
+/* A closed popup's options are not laid out; see the closed drawer. */
+@supports (content-visibility: hidden) and (transition-behavior: allow-discrete) {
+  .combobox:not([data-open="true"]) .combobox-popup {
+    content-visibility: hidden;
+    transition: opacity var(--duration-fast) var(--ease-standard),
+                transform var(--duration-fast) var(--ease-standard),
+                visibility var(--duration-fast) step-end,
+                content-visibility var(--duration-fast) step-end allow-discrete;
+  }
 }
 /* Flipped above the field when there is no room below it. */
 .combobox-popup-above { top: auto; bottom: calc(100% + var(--space-1)); }
@@ -7388,6 +7437,14 @@ th[aria-sort="descending"] .table-sort::after { opacity: 1; transform: rotate(18
   .drawer:not(.drawer-docked):not([data-open="true"]) {
     transition: opacity var(--duration-base) var(--ease-standard),
                 visibility 0s linear var(--duration-base) !important;
+  }
+  /* Its contents stay until the fade is over, as they do after the slide. */
+  @supports (content-visibility: hidden) and (transition-behavior: allow-discrete) {
+    .drawer:not(.drawer-docked):not([data-open="true"]) {
+      transition: opacity var(--duration-base) var(--ease-standard),
+                  visibility 0s linear var(--duration-base),
+                  content-visibility 0s linear var(--duration-base) allow-discrete !important;
+    }
   }
   /* A scrollbar fading away is opacity too. Cut to nothing it blinks out,
      which draws the eye to the edge of the screen at the moment the reader

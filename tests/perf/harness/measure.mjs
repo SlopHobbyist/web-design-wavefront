@@ -107,6 +107,13 @@ const COLLECT = `(() => {
   const p = window.__perf || {};
   const marks = (name) => { const e = performance.getEntriesByName(name)[0]; return e ? e.startTime : null; };
   const start = marks('wf-script-start'), end = marks('wf-script-end');
+  /* The queue of the script's first init is the first one read, whichever
+     task it is read in. Popovers are placed again through a queue on load
+     and when the fonts land; those come after it and are not start-up. */
+  const queue = (window.__measureTimes || []).slice(0, 1);
+  /* Read in a task of its own, after the script's last line, it is not in
+     the span between the two marks and is added to it. */
+  const queueAfter = queue.length && end !== null && queue[0][0] >= end ? queue[0][1] + queue[0][2] : 0;
   return {
     ttfb: nav.responseStart,
     domInteractive: nav.domInteractive,
@@ -126,10 +133,8 @@ const COLLECT = `(() => {
     domNodes: document.getElementsByTagName('*').length,
     scrollbars: document.querySelectorAll('.scrollbar').length,
     behaviorTimes: window.__behaviorTimes || null,
-    /* Only the queue init() ran; popovers are placed again through it on
-       load and when the fonts land, after the script's own run is over. */
-    measureTimes: (window.__measureTimes || []).filter((row) => end === null || row[0] < end),
-    scriptRun: start !== null && end !== null ? end - start : null
+    measureTimes: queue,
+    scriptRun: start !== null && end !== null ? end - start + queueAfter : null
   };
 })()`;
 

@@ -8,6 +8,7 @@
      node tests/perf/bench.mjs breakdown [--pages a,b] [--cpu 4] [--runs 5]
      node tests/perf/bench.mjs compare   [--profiles desktop,fast4g,slow4g] [--runs 5]
      node tests/perf/bench.mjs sizes
+     node tests/perf/bench.mjs serve     [--port 5510] [--compression gzip|br|none]
 
    Common options:
      --preload                      load only: serve each page with the three font
@@ -353,8 +354,10 @@ async function runCoverage(options) {
 /* ---------------------------------------------------------------- breakdown */
 /* Where the script's start-up time goes, behavior by behavior.
 
-   Two passes. The first times the script as it ships, for the totals. The
-   second settles layout before each behavior starts, so that the cost of the
+   Two passes. The first times the script as it ships, for the totals: its
+   run to its last line, plus the task after it in which it reads what the
+   behaviors left to be measured. The second has that read on the spot, and
+   settles layout before each behavior starts, so that the cost of the
    page's first layout — which otherwise lands on whichever behavior happens
    to read a layout property first — is reported on its own line and each
    behavior is charged only for what it does itself. */
@@ -398,7 +401,8 @@ async function runBreakdown(options) {
         page,
         domNodes: plain[0].domNodes,
         scrollbars: plain[0].scrollbars,
-        /* As shipped: top of the script to the end of init(). */
+        /* As shipped: top of the script to its last line, plus the task in
+           which the queue of its first init is read. */
         scriptRun: median(plain.map((s) => s.scriptRun)),
         /* Time the renderer attributes to JavaScript over the whole load. */
         scriptMs: median(plain.map((s) => s.scriptMs)),
@@ -595,12 +599,33 @@ async function runSizes(options) {
   await save(options, 'sizes', { mode: 'sizes', env: await environment(null, options), files: data });
 }
 
+/* -------------------------------------------------------------------- serve */
+/* The benchmark's own server, left running, for a tool that brings its own
+   browser: Lighthouse, WebPageTest's agent, a phone on the same network
+   through a tunnel. It compresses what it sends, which a development server
+   usually does not, and an audit run against one of those is mostly a
+   measurement of that: it sees the stylesheet at 174 KB where a host that
+   compresses sends 28. */
+async function runServe(options) {
+  const port = options.port === undefined || options.port === true ? 5510 : Number(options.port);
+  const compression = options.compression || 'gzip';
+  const server = await startServer({ root: ROOT, compression, port });
+  /* The log is for the benchmark's byte counts. Nothing reads it here. */
+  setInterval(() => { server.state.log.length = 0; }, 60000).unref();
+  console.log(`Serving ${ROOT}`);
+  console.log(`  ${server.origin}/              compression: ${compression}`);
+  console.log(`  ${server.origin}/forms.html?kit=source   the same page against the full files`);
+  console.log('Ctrl+C to stop.');
+  await new Promise((stop) => process.once('SIGINT', stop));
+  await server.close();
+}
+
 /* --------------------------------------------------------------------- main */
 const options = parseArgs(process.argv.slice(2));
 const mode = options._[0] || 'load';
 const modes = {
   load: runLoad, runtime: runRuntime, coverage: runCoverage, breakdown: runBreakdown,
-  compare: runCompare, sizes: runSizes
+  compare: runCompare, sizes: runSizes, serve: runServe
 };
 
 if (!modes[mode]) {
