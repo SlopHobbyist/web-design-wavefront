@@ -32,9 +32,9 @@ More detailed information [here](USAGE.md)
 
 - This repository and most contained code is licensed under GNU GPLv3. See `./LICENSE.txt` for more info.
 - Font and icon licenses:
-  - **Sora** (`Sora.woff2`): Copyright 2019 The Sora Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Sora-OFL.txt`.
-  - **Roboto** (`Roboto.woff2`): Copyright 2011 The Roboto Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Roboto-OFL.txt`.
-  - **Roboto Mono** (`RobotoMono.woff2`): Copyright 2015 The Roboto Mono Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/RobotoMono-OFL.txt`.
+  - **Sora** (`Sora-*.woff2`): Copyright 2019 The Sora Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Sora-OFL.txt`.
+  - **Roboto** (`Roboto-*.woff2`): Copyright 2011 The Roboto Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/Roboto-OFL.txt`.
+  - **Roboto Mono** (`RobotoMono-*.woff2`): Copyright 2015 The Roboto Mono Project Authors. Licensed under SIL Open Font License 1.1. See `./assets/fonts/RobotoMono-OFL.txt`.
   - **Material Icons** (`assets/icons.svg`, and the few outlines in `design_language.css` that `ICONS.txt` lists): Copyright Google. Licensed under Apache License 2.0. See `./assets/icons-LICENSE.txt`.
 
 ## Screenshots

@@ -81,6 +81,17 @@ Why it costs what it does, from one-off variants of these pages that are not in 
 
 All of this is over HTTP/1.1. A host that speaks HTTP/2 or HTTP/3 and sends the stylesheet first might not pay the Slow 4G cost. That has not been measured, and Chrome's network throttling would not show it.
 
+**Static instances in place of the variable fonts** (2026-12-03, part 9 of `TODO.md`). The first time a font instance (a family at one weight, size and style) draws a glyph, Chrome on Windows spends about 35 µs on it, 40–50 µs for a variable font, and nothing after. A page uses 12 to 28 instances, so that is most of the first layout and of the task that runs when a web font lands. One file per weight takes a fifth to a quarter off. `node tests/perf/bench.mjs load --pages index,forms,interactions,navigation --profiles fast4g --runs 7`, the last commit against the change, alternately, two rounds; each cell is before → after, round one and round two.
+
+| Page | Cold layout ms | Cold TBT | Warm layout ms | Warm TBT | Cold fonts in | Requests | KB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| index | 201, 199 → 177, 172 | 1, 0 → 0, 0 | 202, 194 → 93, 88 | 10, 6 → 0, 0 | 947, 957 → 1171, 1154 | 7 → 10 | 179 → 185 |
+| forms | 382, 384 → 452, 351 | 89, 85 → 103, 54 | 303, 293 → 304, 244 | 129, 81 → 131, 52 | 1162, 1172 → 1235, 1149 | 7 → 10 | 187 → 203 |
+| interactions | 520, 406 → 475, 374 | 171, 116 → 155, 93 | 476, 384 → 368, 310 | 223, 185 → 60, 143 | 1414, 1276 → 1391, 1271 | 7 → 11 | 194 → 222 |
+| navigation | 297, 295 → 260, 259 | 37, 35 → 15, 10 | 304, 283 → 249, 249 | 51, 44 → 0, 0 | 1098, 1066 → 1029, 1025 | 7 → 9 | 182 → 176 |
+
+"Fonts in" on `index` reads later because a weight used only inside the closed drawer is now a file of its own, fetched when the idle-time layout reaches it; the fonts of the visible text landed when they did before. First paint is within 20 ms either way except one `forms` round (728 → 784; the other 732 → 720).
+
 ### Not measured yet
 
 - Firefox and Safari. Nothing here says anything about either.
@@ -101,13 +112,20 @@ A page links either the two full files or the two `.min` files, never both.
 
 | File | Raw | gzip | brotli |
 | --- | ---: | ---: | ---: |
-| `design_language.css` | 321.9 | 76.9 | 61.1 |
-| `design_language.min.css` | 174.9 | 28.5 | 23.3 |
+| `design_language.css` | 331.0 | 77.7 | 61.6 |
+| `design_language.min.css` | 175.9 | 28.5 | 23.3 |
 | `design_language.js` | 325.4 | 85.9 | 70.6 |
 | `design_language.min.js` | 113.4 | 33.0 | 28.5 |
-| `assets/fonts/Roboto.woff2` | 42.1 | – | – |
-| `assets/fonts/Sora.woff2` | 24.7 | – | – |
-| `assets/fonts/RobotoMono.woff2` | 32.0 | – | – |
+| `assets/fonts/Roboto-400.woff2` | 21.4 | – | – |
+| `assets/fonts/Roboto-500.woff2` | 21.6 | – | – |
+| `assets/fonts/Roboto-600.woff2` | 21.7 | – | – |
+| `assets/fonts/Roboto-700.woff2` | 21.7 | – | – |
+| `assets/fonts/Sora-400.woff2` | 14.4 | – | – |
+| `assets/fonts/Sora-500.woff2` | 14.7 | – | – |
+| `assets/fonts/Sora-600.woff2` | 14.7 | – | – |
+| `assets/fonts/Sora-700.woff2` | 14.8 | – | – |
+| `assets/fonts/RobotoMono-400.woff2` | 12.4 | – | – |
+| `assets/fonts/RobotoMono-500.woff2` | 12.7 | – | – |
 | `assets/icons.svg` | 43.2 | 13.5 | 11.6 |
 
 ### Against other frameworks: what is sent
@@ -173,57 +191,57 @@ Click to the next painted frame.
 
 | Page | Transfer | FCP | LCP | Fonts in | Load | TBT | Longest task | CLS | Warm LCP | Warm TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| accessibility | 186.7 | 104 | 104 | 125 | 115 | 0 | 60 | 0.000 | 100 | 0 |
-| buttons | 182.7 | 80 | 80 | 104 | 99 | 0 | 0 | 0.000 | 88 | 0 |
-| content | 182.8 | 100 | 100 | 124 | 97 | 0 | 0 | 0.000 | 104 | 0 |
-| data | 185.8 | 104 | 104 | 132 | 123 | 0 | 60 | 0.000 | 108 | 0 |
-| feedback | 182.7 | 72 | 72 | 92 | 88 | 0 | 0 | 0.000 | 76 | 0 |
-| forms | 186.9 | 88 | 88 | 124 | 122 | 0 | 0 | 0.000 | 104 | 0 |
-| foundations | 183.9 | 88 | 88 | 113 | 83 | 0 | 0 | 0.000 | 96 | 0 |
-| index | 178.6 | 60 | 60 | 79 | 70 | 0 | 0 | 0.005 | 72 | 0 |
-| interactions | 193.4 | 96 | 96 | 149 | 116 | 0 | 0 | 0.001 | 120 | 0 |
-| layout | 182.4 | 80 | 80 | 99 | 76 | 0 | 0 | 0.000 | 80 | 0 |
-| marketing | 183.4 | 80 | 80 | 111 | 83 | 0 | 0 | 0.000 | 92 | 0 |
-| media | 182.6 | 96 | 96 | 101 | 86 | 0 | 0 | 0.000 | 96 | 0 |
-| navigation | 182.1 | 88 | 88 | 93 | 87 | 0 | 0 | 0.000 | 84 | 0 |
-| patterns | 189.6 | 108 | 108 | 147 | 108 | 0 | 66 | 0.000 | 112 | 0 |
-| selection | 180.5 | 72 | 72 | 87 | 69 | 0 | 0 | 0.000 | 76 | 0 |
-| surfaces | 181.7 | 80 | 80 | 101 | 94 | 0 | 0 | 0.000 | 84 | 0 |
+| accessibility | 215.3 | 88 | 88 | 112 | 112 | 0 | 0 | 0.000 | 116 | 0 |
+| buttons | 211.3 | 84 | 84 | 89 | 89 | 0 | 0 | 0.000 | 104 | 0 |
+| content | 211.4 | 100 | 100 | 116 | 116 | 0 | 0 | 0.000 | 100 | 0 |
+| data | 216.1 | 96 | 96 | 114 | 114 | 0 | 0 | 0.000 | 116 | 0 |
+| feedback | 198.3 | 76 | 76 | 82 | 82 | 0 | 0 | 0.000 | 92 | 0 |
+| forms | 202.5 | 112 | 112 | 113 | 118 | 0 | 0 | 0.000 | 112 | 0 |
+| foundations | 214.5 | 104 | 104 | 103 | 102 | 0 | 0 | 0.000 | 100 | 0 |
+| index | 185.2 | 60 | 60 | 66 | 66 | 0 | 0 | 0.005 | 76 | 0 |
+| interactions | 222.0 | 96 | 96 | 132 | 130 | 0 | 0 | 0.001 | 128 | 0 |
+| layout | 189.0 | 88 | 88 | 88 | 87 | 0 | 0 | 0.000 | 92 | 0 |
+| marketing | 191.7 | 104 | 104 | 100 | 96 | 0 | 0 | 0.000 | 112 | 0 |
+| media | 211.2 | 104 | 104 | 94 | 92 | 0 | 0 | 0.000 | 104 | 0 |
+| navigation | 175.6 | 84 | 84 | 85 | 84 | 0 | 0 | 0.000 | 92 | 0 |
+| patterns | 219.9 | 112 | 112 | 129 | 127 | 0 | 64 | 0.000 | 128 | 0 |
+| selection | 188.8 | 72 | 72 | 75 | 75 | 0 | 0 | 0.000 | 88 | 0 |
+| surfaces | 190.0 | 84 | 84 | 86 | 70 | 0 | 0 | 0.000 | 96 | 0 |
 
 ### Showcase pages: Mobile, Fast 4G, 4x CPU
 
 | Page | Transfer | FCP | LCP | Fonts in | Load | TBT | Longest task | CLS | Warm LCP | Warm TBT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| accessibility | 186.7 | 780 | 780 | 1237 | 1069 | 83 | 133 | 0.000 | 448 | 97 |
-| buttons | 182.7 | 712 | 712 | 1118 | 994 | 46 | 96 | 0.000 | 368 | 72 |
-| content | 182.8 | 824 | 824 | 1281 | 1135 | 70 | 120 | 0.000 | 480 | 84 |
-| data | 185.8 | 788 | 788 | 1288 | 1104 | 90 | 140 | 0.000 | 432 | 110 |
-| feedback | 182.7 | 688 | 688 | 1074 | 967 | 36 | 86 | 0.000 | 332 | 43 |
-| forms | 186.9 | 752 | 752 | 1230 | 1058 | 116 | 153 | 0.001 | 336 | 160 |
-| foundations | 183.9 | 768 | 768 | 1232 | 1061 | 87 | 137 | 0.000 | 412 | 98 |
-| index | 178.6 | 628 | 628 | 975 | 906 | 6 | 56 | 0.000 | 276 | 15 |
-| interactions | 193.4 | 832 | 832 | 1353 | 1147 | 144 | 151 | 0.000 | 364 | 176 |
-| layout | 182.4 | 704 | 704 | 1110 | 991 | 50 | 100 | 0.000 | 356 | 58 |
-| marketing | 183.4 | 724 | 724 | 1157 | 1032 | 56 | 105 | 0.000 | 404 | 86 |
-| media | 182.6 | 720 | 720 | 1110 | 999 | 42 | 92 | 0.000 | 372 | 56 |
-| navigation | 182.1 | 684 | 684 | 1086 | 974 | 43 | 93 | 0.000 | 348 | 53 |
-| patterns | 189.6 | 824 | 824 | 1364 | 1151 | 119 | 167 | 0.000 | 384 | 187 |
-| selection | 180.5 | 648 | 648 | 1029 | 935 | 33 | 83 | 0.000 | 304 | 43 |
-| surfaces | 181.7 | 696 | 696 | 1092 | 994 | 36 | 86 | 0.000 | 340 | 59 |
+| accessibility | 215.3 | 748 | 748 | 1213 | 1193 | 37 | 87 | 0.000 | 496 | 0 |
+| buttons | 211.3 | 704 | 704 | 1162 | 1148 | 0 | 0 | 0.000 | 280 | 0 |
+| content | 211.4 | 784 | 784 | 1236 | 1226 | 0 | 0 | 0.000 | 352 | 0 |
+| data | 216.1 | 748 | 748 | 1205 | 1186 | 51 | 101 | 0.000 | 504 | 0 |
+| feedback | 198.3 | 656 | 656 | 1022 | 946 | 1 | 51 | 0.000 | 372 | 0 |
+| forms | 202.5 | 704 | 704 | 1130 | 1014 | 52 | 140 | 0.001 | 344 | 47 |
+| foundations | 214.5 | 732 | 732 | 1195 | 1172 | 0 | 0 | 0.000 | 288 | 0 |
+| index | 185.2 | 616 | 616 | 1161 | 893 | 0 | 0 | 0.000 | 204 | 0 |
+| interactions | 222.0 | 796 | 796 | 1259 | 1224 | 84 | 109 | 0.000 | 364 | 138 |
+| layout | 189.0 | 700 | 700 | 1040 | 975 | 13 | 63 | 0.000 | 388 | 0 |
+| marketing | 191.7 | 716 | 716 | 1109 | 1022 | 21 | 71 | 0.000 | 268 | 0 |
+| media | 211.2 | 704 | 704 | 1145 | 1135 | 8 | 58 | 0.000 | 288 | 0 |
+| navigation | 175.6 | 656 | 656 | 1005 | 930 | 9 | 59 | 0.000 | 368 | 0 |
+| patterns | 219.9 | 800 | 800 | 1277 | 1250 | 80 | 130 | 0.000 | 404 | 119 |
+| selection | 188.8 | 644 | 644 | 998 | 936 | 2 | 52 | 0.000 | 220 | 0 |
+| surfaces | 175.3 | 700 | 700 | 1018 | 977 | 2 | 52 | 0.000 | 392 | 0 |
 
 ### Showcase pages: slow and unstable networks
 
 | Conditions | Page | FCP | LCP | Fonts in | Load | TBT | CLS | Warm LCP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile, Slow 4G, 4x CPU | index | 1760 | 1760 | 2959 | 2902 | 0 | 0.000 | 288 |
-| Mobile, Slow 4G, 4x CPU | forms | 1876 | 1876 | 3177 | 3014 | 116 | 0.001 | 344 |
-| Mobile, Slow 4G, 4x CPU | interactions | 1948 | 1948 | 3280 | 3104 | 134 | 0.000 | 372 |
-| Mobile, 3G, 6x CPU | index | 5812 | 5812 | 9976 | 9880 | 31 | 0.000 | 444 |
-| Mobile, 3G, 6x CPU | forms | 6004 | 6004 | 10340 | 10068 | 239 | 0.001 | 368 |
-| Mobile, 3G, 6x CPU | interactions | 6112 | 6112 | 10486 | 10180 | 310 | 0.000 | 468 |
-| Mobile, Slow 4G + stalls, 4x CPU | index | 1692 | 1692 | 4584 | 4559 | 0 | 0.000 | 276 |
-| Mobile, Slow 4G + stalls, 4x CPU | forms | 1812 | 1812 | 4697 | 4661 | 106 | 0.001 | 340 |
-| Mobile, Slow 4G + stalls, 4x CPU | interactions | 1920 | 1920 | 4772 | 4729 | 143 | 0.000 | 376 |
+| Mobile, Slow 4G, 4x CPU | index | 1736 | 1736 | 3559 | 2801 | 0 | 0.000 | 212 |
+| Mobile, Slow 4G, 4x CPU | forms | 1856 | 1856 | 3204 | 3166 | 49 | 0.001 | 344 |
+| Mobile, Slow 4G, 4x CPU | interactions | 1904 | 1904 | 3589 | 3560 | 70 | 0.000 | 364 |
+| Mobile, 3G, 6x CPU | index | 5768 | 5768 | 12094 | 9557 | 0 | 0.000 | 304 |
+| Mobile, 3G, 6x CPU | forms | 5980 | 5980 | 10517 | 10410 | 159 | 0.001 | 328 |
+| Mobile, 3G, 6x CPU | interactions | 6084 | 6084 | 11968 | 11914 | 195 | 0.000 | 432 |
+| Mobile, Slow 4G + stalls, 4x CPU | index | 1668 | 1668 | 5308 | 4512 | 0 | 0.000 | 212 |
+| Mobile, Slow 4G + stalls, 4x CPU | forms | 1772 | 1772 | 4710 | 4680 | 59 | 0.001 | 352 |
+| Mobile, Slow 4G + stalls, 4x CPU | interactions | 1852 | 1852 | 4819 | 4769 | 73 | 0.000 | 348 |
 
 ### Showcase pages, sources against minified files: Mobile, Fast 4G, 4x CPU
 

@@ -135,7 +135,7 @@ export function preloadFonts(html, path) {
   if (/<link rel="preload"[^>]*\bas="font"/.test(html.slice(0, html.indexOf('</head>')))) {
     throw new Error(`${path}: asked for ?preload=fonts, but the page preloads fonts already`);
   }
-  const tags = ['Roboto', 'Sora', 'RobotoMono'].map((name) =>
+  const tags = ['Roboto-400', 'Sora-600', 'RobotoMono-400'].map((name) =>
     `<link rel="preload" href="${link[1]}assets/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`);
   const at = link.index + link[0].length;
   return `${html.slice(0, at)}\n${tags.join('\n')}${html.slice(at)}`;

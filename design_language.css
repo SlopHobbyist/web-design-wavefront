@@ -45,29 +45,82 @@
    ========================================================================= */
 
 /* --- Self-hosted faces ---------------------------------------------------- */
-/* Three files, variable weight axes, swap display. Self-hosted rather than
-   fetched so the kit renders identically offline and nothing blocks on a
-   third-party origin. */
+/* One file per weight, swap display. Self-hosted rather than fetched so the
+   kit renders identically offline and nothing blocks on a third-party origin.
+   Static instances rather than one variable file per family: the browser
+   makes a font instance for every weight a page uses, and making one from a
+   variable font costs it far more than opening a file that already is that
+   weight (TODO.md, part 9). A page downloads only the weights it sets, and a
+   weight between two of these is drawn in the nearer one. */
 @font-face {
   font-family: 'Sora';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/Sora.woff2') format('woff2');
+  src: url('assets/fonts/Sora-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/Sora-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/Sora-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/Sora-700.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Roboto';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/Roboto.woff2') format('woff2');
+  src: url('assets/fonts/Roboto-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/Roboto-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/Roboto-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/Roboto-700.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Roboto Mono';
   font-style: normal;
-  font-weight: 400 500;
+  font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/RobotoMono.woff2') format('woff2');
+  src: url('assets/fonts/RobotoMono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/RobotoMono-500.woff2') format('woff2');
 }
 /* Icons are not a face. They are symbols in assets/icons.svg; see .icon. */
 

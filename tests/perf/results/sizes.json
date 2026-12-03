@@ -1,7 +1,7 @@
 {
  "mode": "sizes",
  "env": {
-  "date": "2026-12-02T02:34:54.673Z",
+  "date": "2026-12-03T08:53:34.390Z",
   "browser": null,
   "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
   "cores": 24,
@@ -12,15 +12,15 @@
  "files": [
   {
    "file": "design_language.css",
-   "raw": 329598,
-   "gzip": 78707,
-   "br": 62566
+   "raw": 338979,
+   "gzip": 79519,
+   "br": 63110
   },
   {
    "file": "design_language.min.css",
-   "raw": 179115,
-   "gzip": 29171,
-   "br": 23851
+   "raw": 180085,
+   "gzip": 29233,
+   "br": 23907
   },
   {
    "file": "design_language.js",
@@ -35,22 +35,64 @@
    "br": 29165
   },
   {
-   "file": "assets/fonts/Roboto.woff2",
-   "raw": 43136,
-   "gzip": 43136,
-   "br": 43136
+   "file": "assets/fonts/Roboto-400.woff2",
+   "raw": 21888,
+   "gzip": 21888,
+   "br": 21888
   },
   {
-   "file": "assets/fonts/Sora.woff2",
-   "raw": 25284,
-   "gzip": 25284,
-   "br": 25284
+   "file": "assets/fonts/Roboto-500.woff2",
+   "raw": 22144,
+   "gzip": 22144,
+   "br": 22144
   },
   {
-   "file": "assets/fonts/RobotoMono.woff2",
-   "raw": 32796,
-   "gzip": 32796,
-   "br": 32796
+   "file": "assets/fonts/Roboto-600.woff2",
+   "raw": 22172,
+   "gzip": 22172,
+   "br": 22172
+  },
+  {
+   "file": "assets/fonts/Roboto-700.woff2",
+   "raw": 22260,
+   "gzip": 22260,
+   "br": 22260
+  },
+  {
+   "file": "assets/fonts/Sora-400.woff2",
+   "raw": 14792,
+   "gzip": 14792,
+   "br": 14792
+  },
+  {
+   "file": "assets/fonts/Sora-500.woff2",
+   "raw": 15064,
+   "gzip": 15064,
+   "br": 15064
+  },
+  {
+   "file": "assets/fonts/Sora-600.woff2",
+   "raw": 15024,
+   "gzip": 15024,
+   "br": 15024
+  },
+  {
+   "file": "assets/fonts/Sora-700.woff2",
+   "raw": 15136,
+   "gzip": 15136,
+   "br": 15136
+  },
+  {
+   "file": "assets/fonts/RobotoMono-400.woff2",
+   "raw": 12724,
+   "gzip": 12724,
+   "br": 12724
+  },
+  {
+   "file": "assets/fonts/RobotoMono-500.woff2",
+   "raw": 13016,
+   "gzip": 13016,
+   "br": 13016
   },
   {
    "file": "assets/icons.svg",

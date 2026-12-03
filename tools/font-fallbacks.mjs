@@ -54,11 +54,13 @@ const textFaces = (family, web) => [
   { family, web, weight: [651, 700], at: 700, measure: 'Arial Bold', src: SANS.bold }
 ];
 
-/* Where each web font is, to read which characters it has. */
+/* Where each web font is, to read which characters it has. Each family is
+   one file per weight, all with the same characters, so the regular one is
+   read. */
 const FILES = {
-  'Sora': 'assets/fonts/Sora.woff2',
-  'Roboto': 'assets/fonts/Roboto.woff2',
-  'Roboto Mono': 'assets/fonts/RobotoMono.woff2'
+  'Sora': 'assets/fonts/Sora-400.woff2',
+  'Roboto': 'assets/fonts/Roboto-400.woff2',
+  'Roboto Mono': 'assets/fonts/RobotoMono-400.woff2'
 };
 
 const FACES = [

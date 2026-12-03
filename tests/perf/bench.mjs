@@ -579,8 +579,12 @@ async function runSizes(options) {
   const files = [
     'design_language.css', 'design_language.min.css',
     'design_language.js', 'design_language.min.js',
-    'assets/fonts/Roboto.woff2', 'assets/fonts/Sora.woff2',
-    'assets/fonts/RobotoMono.woff2', 'assets/icons.svg'
+    'assets/fonts/Roboto-400.woff2', 'assets/fonts/Roboto-500.woff2',
+    'assets/fonts/Roboto-600.woff2', 'assets/fonts/Roboto-700.woff2',
+    'assets/fonts/Sora-400.woff2', 'assets/fonts/Sora-500.woff2',
+    'assets/fonts/Sora-600.woff2', 'assets/fonts/Sora-700.woff2',
+    'assets/fonts/RobotoMono-400.woff2', 'assets/fonts/RobotoMono-500.woff2',
+    'assets/icons.svg'
   ];
   const rows = [];
   const data = [];
