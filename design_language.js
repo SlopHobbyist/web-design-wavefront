@@ -7324,7 +7324,15 @@
   }
 
   function closeAllMenus() {
-    $$('.menu[data-open="true"]').forEach(function (menu) { menu.dataset.open = 'false'; });
+    $$('.menu[data-open="true"]').forEach(function (menu) {
+      menu.dataset.open = 'false';
+      /* Focus on an item would be lost as the menu hides, so it goes back to
+         the trigger. An outside click has already moved it elsewhere. The page
+         may have been scrolled since, and closing a menu is no reason to
+         scroll it back. */
+      var trigger = menu.id && $('[data-menu="' + menu.id + '"]');
+      if (trigger && menu.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+    });
     $$('[data-menu]').forEach(function (trigger) { trigger.setAttribute('aria-expanded', 'false'); });
   }
 

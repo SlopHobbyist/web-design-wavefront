@@ -3662,7 +3662,16 @@ hr {
               transform var(--duration-fast) var(--ease-standard),
               visibility var(--duration-fast);
 }
-.menu[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
+/* Visible at once on opening, with only the fade and the slide to come. The
+   script moves focus to the first item as it opens the menu, and nothing that
+   is still hidden can take it. visibility is left out of the list rather than
+   given 0s, so there is no duration for the reduced-motion rule to put back. */
+.menu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-property: opacity, transform;
+}
 /* A closed menu's items are not laid out; see the closed drawer for why and
    for what the guard is about. The menu's own box is still there, shrunk to
    its padding, so it also stops adding its height to whatever it would have

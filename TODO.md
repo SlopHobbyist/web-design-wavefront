@@ -225,7 +225,7 @@ Open:
 Noticed, not changed:
 
 - The Lighthouse report for the home page (mobile, performance 85, first paint 3.2 s) was taken against a development server that does not compress. That is what it measured. With the benchmark's Slow 4G, which is the connection Lighthouse simulates, `index` paints at 3.24 s when nothing is compressed and at 1.75 s with gzip, and sends 440 KB against 178 KB. `bench.mjs serve` is there so the report can be taken again against a server that compresses.
-- A menu opened with a click does not move focus to its first item, though the script asks for it. The menu is still `visibility: hidden` at that moment, because its rule transitions `visibility` in both directions, and an element that is not visible cannot take focus. The popover and the combobox popup list `visibility 0s` in their open state and do not have this. It was so before this part.
+- A menu opened with a click did not move focus to its first item, though the script asked for it. The menu was still `visibility: hidden` at that moment, because its rule transitioned `visibility` in both directions, and an element that is not visible cannot take focus. It was so before this part. Fixed since: an open menu leaves `visibility` out of its transition, and closing it with Escape or by choosing an item returns focus to its trigger.
 - With reduced motion on, opening the navigation drawer leaves focus outside it; without it, focus moves in. Seen in Chrome while following the drawer open and closed, and not traced. It was so before this part.
 
 ## 9. Fonts: what a font costs on arrival, and static instances
